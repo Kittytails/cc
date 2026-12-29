@@ -64,6 +64,8 @@ button{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-c
 .nav button.on::after{background:#9cb2cd}
 
 /* 分区子界面 */
+/* Content 框顶着上面那条线，滑上去的字在线那里截断 */
+.to.body textarea:not(.doc){height:50px;max-height:none;margin:0;padding:13px 16px 13px 0}
 /* 子页面只能上下滑 */
 .sheet{overflow-x:hidden}
 .sheet,.sheet :not(input){touch-action:pan-y}
@@ -348,8 +350,20 @@ document.addEventListener('focusout',e=>{if(e.target.matches('.doc'))setTimeout(
 
 /* 弹窗里打字、主页面搜索时整页固定：滑动全部拦下，弹窗里能滚的内容由这里代为滚动。
    不能放过任何一下，苹果一旦开始自己滚，滚到头就会带着整页走 */
-let tx=0,ty=0;
-document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+let tx=0,ty=0,fling=null,raf=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;cancelAnimationFrame(raf);fling=null},{passive:true});
+/* 代为滚动的地方，松手后也顺着滑一段 */
+document.addEventListener('touchend',e=>{
+  const f=fling;fling=null;
+  if(!f||e.timeStamp-f.at>80)return;
+  let v=f.v,last=performance.now();
+  const step=now=>{
+    const ms=Math.min(now-last,40);last=now;
+    const was=f.n.scrollTop;f.n.scrollTop-=v*ms;v*=Math.pow(.996,ms);
+    if(Math.abs(v)>.03&&f.n.scrollTop!==was)raf=requestAnimationFrame(step);
+  };
+  raf=requestAnimationFrame(step);
+},{passive:true});
 document.addEventListener('touchmove',e=>{
   const a=document.activeElement,main=$('mask').hidden;
   if(e.touches.length>1||!typing(a)||main&&a!==$('q'))return;
@@ -366,7 +380,7 @@ document.addEventListener('touchmove',e=>{
     return;
   }
   for(let n=e.target;n&&n!==$('mask');n=n.parentElement){
-    if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY)&&(dy>0?n.scrollTop>0:n.scrollTop+n.clientHeight<n.scrollHeight-1)){n.scrollTop-=dy;return}
+    if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY)&&(dy>0?n.scrollTop>0:n.scrollTop+n.clientHeight<n.scrollHeight-1)){n.scrollTop-=dy;const ms=fling&&fling.n===n?Math.max(e.timeStamp-fling.at,8):16;fling={n,v:dy/ms,at:e.timeStamp};return}
   }
 },{passive:false});
 /* 键盘挡住的部分在弹窗底部垫出来，下面的行在弹窗里就能滑到 */
@@ -396,13 +410,16 @@ document.addEventListener('touchend',e=>{
   e.preventDefault();t.style.transform='translateY(-2000px)';t.focus({preventScroll:true});setTimeout(()=>t.style.transform='',100);
 },{passive:false});
 /* Content 最高只到键盘上沿，字多了在框里滑 */
+let kb=400;
+const fitTo=(t,bottom)=>t.style.maxHeight=Math.max(96,bottom-t.parentNode.getBoundingClientRect().top-8)+'px';
 function cap(){
   const t=document.activeElement,vv=window.visualViewport;
   if(!vv||!t||!content(t)||innerHeight-vv.height<150)return;
-  t.style.maxHeight=Math.max(96,Math.min(216,vv.offsetTop+vv.height-t.parentNode.getBoundingClientRect().top-21))+'px';
+  kb=innerHeight-vv.height;fitTo(t,vv.offsetTop+vv.height);
 }
 if(window.visualViewport)visualViewport.addEventListener('resize',cap);
-document.addEventListener('focusin',e=>{if(content(e.target))setTimeout(cap,350)});
+/* 键盘还没出来就先按上次的高度收短，苹果看到框被挡住会把页面往上顶 */
+document.addEventListener('focusin',e=>{if(content(e.target)){if(navigator.maxTouchPoints)fitTo(e.target,innerHeight-kb);setTimeout(cap,350)}});
 document.addEventListener('focusout',e=>{if(content(e.target))setTimeout(()=>{if(document.activeElement!==e.target)e.target.style.maxHeight=''},250)});
 
 /* 打开添加、编辑页前记下主页面停在哪，关掉后回到原处。
@@ -435,7 +452,7 @@ const mark=b=>{
 tabs.forEach(b=>b.onclick=()=>{mark(b);if(b!==tabs[2]){render();scrollTo(0,0)}});
 
 /* 版本与更新：对比仓库网页和当前页面的更新时间，有新的就刷新 */
-const VERSION='1.0.40';
+const VERSION='1.0.41';
 $('ver').textContent=VERSION;
 $('upd').onclick=async()=>{
   const b=$('upd'),say=t=>b.textContent=t;
@@ -2379,7 +2396,12 @@ function compose(item){
     adopt();persist();render();
   }
   function auto(){if(!box.url)return;clearTimeout(draftTimer);draftTimer=setTimeout(keep,300)}
-  function grow(f){f.style.height='24px';f.style.height=Math.min(f.scrollHeight||24,216)+'px'}
+  function grow(f){
+    if(f!==text){f.style.height='24px';f.style.height=Math.min(f.scrollHeight||24,216)+'px';return}
+    /* Content 最长到离屏幕底 134px 的地方 */
+    const at=f.scrollTop,max=Math.max(216,innerHeight-134-f.parentNode.getBoundingClientRect().top);
+    f.style.height='50px';f.style.height=Math.min(f.scrollHeight||50,max)+'px';f.scrollTop=at;
+  }
   /* 标签：打字回车新建；右边菜单选用过的；点已加的标签去掉 */
   const row=q('.tags'),tin=row.querySelector('input'),used=q('.used'),pickTag=used.querySelector('select');
   let tags=item&&item.tags?[...item.tags]:[];
@@ -2602,6 +2624,8 @@ function compose(item){
   $('mask').classList.add('compose');$('mask').hidden=false;
   if(box.note)grow(box.note);
   if(item)update();
+  /* 页面滑上来以后位置才量得准 */
+  if(!text.hidden)$('sheet').parentNode.getAnimations().forEach(a=>a.finished.then(()=>grow(text),()=>{}));
 }
 $('add').onclick=()=>compose();
 $('flt').onclick=openSections;
