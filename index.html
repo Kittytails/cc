@@ -64,6 +64,8 @@ button{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-c
 .nav button.on::after{background:#9cb2cd}
 
 /* 分区子界面 */
+/* 添加、编辑页在 Content 里打字时升高，输入框留在键盘上面，苹果就不用把整页往上顶 */
+.mask .stage.typing{top:calc(env(safe-area-inset-top) + 20px)}
 .mask{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.4);box-shadow:0 0 0 100px rgba(0,0,0,.4)}
 .stage{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top) + 150px);max-width:600px;margin:0 auto;animation:up .38s cubic-bezier(.2,.85,.25,1)}
 .stage::before{content:"";position:absolute;top:-10px;left:16px;right:16px;height:24px;border-radius:12px 12px 0 0;background:#dedee0}
@@ -381,6 +383,33 @@ if(window.visualViewport)visualViewport.addEventListener('resize',pad);
 document.addEventListener('focusin',e=>{if(typing(e.target))setTimeout(pad,300)});
 document.addEventListener('focusout',e=>{if(typing(e.target))setTimeout(pad,50)});
 
+/* 添加、编辑页打字时升高；晚一点降回去，免得点「完成」时按钮先跑掉 */
+let lower;
+const content=n=>n.matches('.to.body textarea:not(.doc)');
+document.addEventListener('focusin',e=>{if(content(e.target)){clearTimeout(lower);document.querySelector('.stage').classList.add('typing')}});
+document.addEventListener('focusout',e=>{if(content(e.target))lower=setTimeout(()=>document.querySelector('.stage').classList.remove('typing'),250)});
+
+/* 打开添加、编辑页前记下主页面停在哪，关掉后回到原处。
+   滑下去了的话认住最上面那一条，上面多了新内容也不会错位 */
+let spot=null,backs=[];
+function remember(){
+  backs.forEach(clearTimeout);
+  const bar=document.querySelector('.bar').getBoundingClientRect(),stuck=scrollY>document.querySelector('.hd').offsetHeight;
+  const n=stuck&&!$('list').hidden&&[...$('list').children].find(c=>c.getBoundingClientRect().bottom>bar.bottom+1);
+  spot={y:scrollY,ts:n&&n.dataset.ts,top:n&&n.getBoundingClientRect().top};
+}
+function goBack(){
+  const s=spot;if(!s)return;spot=null;
+  const put=()=>{
+    const n=s.ts&&$('list').querySelector('[data-ts="'+s.ts+'"]');
+    scrollTo(0,n?scrollY+n.getBoundingClientRect().top-s.top:s.y);
+  };
+  /* 键盘收起有快有慢，苹果可能又挪一次，所以隔一会儿再放一次 */
+  backs=[0,450,1000].map(t=>setTimeout(put,t));
+}
+/* 手指已经在滑了就不再拉回去 */
+document.addEventListener('touchstart',()=>backs.forEach(clearTimeout),{passive:true});
+
 /* 底栏 */
 const tabs=[...document.querySelectorAll('.nav button')];
 const mark=b=>{
@@ -390,7 +419,7 @@ const mark=b=>{
 tabs.forEach(b=>b.onclick=()=>{mark(b);if(b!==tabs[2]){render();scrollTo(0,0)}});
 
 /* 版本与更新：对比仓库网页和当前页面的更新时间，有新的就刷新 */
-const VERSION='1.0.36';
+const VERSION='1.0.38';
 $('ver').textContent=VERSION;
 $('upd').onclick=async()=>{
   const b=$('upd'),say=t=>b.textContent=t;
@@ -423,7 +452,7 @@ function confirmDel(btn,run){
 let draftTimer,flush=()=>{};
 addEventListener('pagehide',()=>flush());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
-function close(){clearTimeout(draftTimer);flush=()=>{};dropSub();discard=true;clearTimeout(closing);const busy=typing(document.activeElement);$('sheet').scrollTop=0;$('mask').hidden=true;if(busy)settle()}
+function close(){clearTimeout(draftTimer);flush=()=>{};dropSub();discard=true;clearTimeout(closing);const busy=typing(document.activeElement);$('sheet').scrollTop=0;$('mask').hidden=true;document.querySelector('.stage').classList.remove('typing');goBack();if(busy)settle()}
 function pick(i){only='';cur=i;persist();close();mark(tabs[0]);render();scrollTo(0,0)}
 
 /* 保存：存在本机浏览器的 IndexedDB 里，整份一起读写 */
@@ -564,7 +593,7 @@ function render(){
     :ITEMS.filter(x=>x.sec===LIBS[cur]&&(saved?x.fav:!only||(x.tags||[]).includes(only)));
   $('list').replaceChildren(...found.map(x=>{
     const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
-    const d=el('article',''),p=el('p',''),foot=el('div','');d.className='item';
+    const d=el('article',''),p=el('p',''),foot=el('div','');d.className='item';d.dataset.ts=x.ts;
     const act=(cls,text,fn)=>{const n=el('button',text);n.type='button';n.className=cls;n.onclick=e=>{e.stopPropagation();fn(n)};return n};
     foot.append(act('copy','复制',async n=>{n.textContent=await copy(x.body)?'已复制':'复制失败';setTimeout(()=>n.textContent='复制',1500)}),act('fav',x.fav?'已收藏':'收藏',()=>{x.fav=!x.fav;persist();render()}),act('edit','编辑',()=>compose(x)));
     d.append(p);
@@ -2264,6 +2293,7 @@ function openSections(){
   $('mask').hidden=false;
 }
 function compose(item){
+  remember();
   clearTimeout(closing);clearTimeout(draftTimer);flush=()=>{};
   $('sheet').onpointerdown=null;
   $('sheet').setAttribute('aria-label',item?'编辑内容':'新增内容');
@@ -2328,7 +2358,7 @@ function compose(item){
     const i=ITEMS.findIndex(x=>x.ts===ts);
     if(!item&&(!siteOn()||!filled())){if(i<0)return;ITEMS.splice(i,1)}
     else if(i>=0)Object.assign(ITEMS[i],data());
-    else if(!item){ITEMS.unshift({...data(),ts});only=''}
+    else if(!item)ITEMS.unshift({...data(),ts});
     else return;
     adopt();persist();render();
   }
@@ -2414,7 +2444,7 @@ function compose(item){
     commit();
     const body=item&&item.file?item.body:text.value.trim();
     if(box.url)keep();
-    if(siteOn()){close();if(!item)mark(tabs[0]);render();return}
+    if(siteOn()){close();render();return}
     let made;
     if(opened&&area.value!==opened.text){
       save.disabled=true;
@@ -2439,9 +2469,7 @@ function compose(item){
       ITEMS.unshift(...add);
     }
     else if(!old){const now=Date.now();ITEMS.unshift(...links(body).map((b,i)=>({sec:sel.value,body:b,tags:[...tags],ts:now+i})))}
-    if(!item)only='';
     adopt();persist();close();
-    if(!item)mark(tabs[0]);
     render();
   };
   q('.cancel').onclick=()=>{
