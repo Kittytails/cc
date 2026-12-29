@@ -64,8 +64,9 @@ button{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-c
 .nav button.on::after{background:#9cb2cd}
 
 /* 分区子界面 */
-/* 添加、编辑页在 Content 里打字时升高，输入框留在键盘上面，苹果就不用把整页往上顶 */
-.mask .stage.typing{top:calc(env(safe-area-inset-top) + 20px)}
+/* 子页面只能上下滑 */
+.sheet{overflow-x:hidden}
+.sheet,.sheet :not(input){touch-action:pan-y}
 .mask{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.4);box-shadow:0 0 0 100px rgba(0,0,0,.4)}
 .stage{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top) + 150px);max-width:600px;margin:0 auto;animation:up .38s cubic-bezier(.2,.85,.25,1)}
 .stage::before{content:"";position:absolute;top:-10px;left:16px;right:16px;height:24px;border-radius:12px 12px 0 0;background:#dedee0}
@@ -376,6 +377,8 @@ function pad(){
   if(vv&&a===$('q')&&innerHeight>vv.height)$('app').style.paddingBottom='calc(var(--nbb) + '+(82+innerHeight-vv.height)+'px)';
   box.style.paddingBottom='';
   if(!vv||$('mask').hidden||!typing(a)||!box.contains(a)||a.matches('.doc'))return;
+  /* 添加、编辑页的 Tag 和 Content 本来就在键盘上面：不垫，页面也就没得往上滑 */
+  if(a.matches('.to.body textarea,.tags input')){box.scrollTop=0;return}
   const over=box.getBoundingClientRect().bottom-(vv.offsetTop+vv.height);
   if(over>0)box.style.paddingBottom=(parseFloat(getComputedStyle(box).paddingBottom)+over)+'px';
 }
@@ -383,11 +386,24 @@ if(window.visualViewport)visualViewport.addEventListener('resize',pad);
 document.addEventListener('focusin',e=>{if(typing(e.target))setTimeout(pad,300)});
 document.addEventListener('focusout',e=>{if(typing(e.target))setTimeout(pad,50)});
 
-/* 添加、编辑页打字时升高；晚一点降回去，免得点「完成」时按钮先跑掉 */
-let lower;
+/* 添加、编辑页点 Tag 和 Content：和字体页的打字栏一个办法，聚焦那一下先挪到屏幕外面，苹果就不会把整页往上顶 */
 const content=n=>n.matches('.to.body textarea:not(.doc)');
-document.addEventListener('focusin',e=>{if(content(e.target)){clearTimeout(lower);document.querySelector('.stage').classList.add('typing')}});
-document.addEventListener('focusout',e=>{if(content(e.target))lower=setTimeout(()=>document.querySelector('.stage').classList.remove('typing'),250)});
+let sx=0,sy=0;
+document.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{
+  const t=e.target,c=e.changedTouches[0];
+  if(document.activeElement===t||!(content(t)||t.matches('.tags input'))||Math.hypot(c.clientX-sx,c.clientY-sy)>10)return;
+  e.preventDefault();t.style.transform='translateY(-2000px)';t.focus({preventScroll:true});setTimeout(()=>t.style.transform='',100);
+},{passive:false});
+/* Content 最高只到键盘上沿，字多了在框里滑 */
+function cap(){
+  const t=document.activeElement,vv=window.visualViewport;
+  if(!vv||!t||!content(t)||innerHeight-vv.height<150)return;
+  t.style.maxHeight=Math.max(96,Math.min(216,vv.offsetTop+vv.height-t.parentNode.getBoundingClientRect().top-21))+'px';
+}
+if(window.visualViewport)visualViewport.addEventListener('resize',cap);
+document.addEventListener('focusin',e=>{if(content(e.target))setTimeout(cap,350)});
+document.addEventListener('focusout',e=>{if(content(e.target))setTimeout(()=>{if(document.activeElement!==e.target)e.target.style.maxHeight=''},250)});
 
 /* 打开添加、编辑页前记下主页面停在哪，关掉后回到原处。
    滑下去了的话认住最上面那一条，上面多了新内容也不会错位 */
@@ -419,7 +435,7 @@ const mark=b=>{
 tabs.forEach(b=>b.onclick=()=>{mark(b);if(b!==tabs[2]){render();scrollTo(0,0)}});
 
 /* 版本与更新：对比仓库网页和当前页面的更新时间，有新的就刷新 */
-const VERSION='1.0.38';
+const VERSION='1.0.40';
 $('ver').textContent=VERSION;
 $('upd').onclick=async()=>{
   const b=$('upd'),say=t=>b.textContent=t;
@@ -452,7 +468,7 @@ function confirmDel(btn,run){
 let draftTimer,flush=()=>{};
 addEventListener('pagehide',()=>flush());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
-function close(){clearTimeout(draftTimer);flush=()=>{};dropSub();discard=true;clearTimeout(closing);const busy=typing(document.activeElement);$('sheet').scrollTop=0;$('mask').hidden=true;document.querySelector('.stage').classList.remove('typing');goBack();if(busy)settle()}
+function close(){clearTimeout(draftTimer);flush=()=>{};dropSub();discard=true;clearTimeout(closing);const busy=typing(document.activeElement);$('sheet').scrollTop=0;$('mask').hidden=true;goBack();if(busy)settle()}
 function pick(i){only='';cur=i;persist();close();mark(tabs[0]);render();scrollTo(0,0)}
 
 /* 保存：存在本机浏览器的 IndexedDB 里，整份一起读写 */
