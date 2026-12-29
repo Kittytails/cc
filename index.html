@@ -390,7 +390,7 @@ const mark=b=>{
 tabs.forEach(b=>b.onclick=()=>{mark(b);if(b!==tabs[2]){render();scrollTo(0,0)}});
 
 /* 版本与更新：对比仓库网页和当前页面的更新时间，有新的就刷新 */
-const VERSION='1.0.33';
+const VERSION='1.0.36';
 $('ver').textContent=VERSION;
 $('upd').onclick=async()=>{
   const b=$('upd'),say=t=>b.textContent=t;
@@ -692,8 +692,9 @@ function editDocx({xml,lines},text){
     const nx=after(i,p);
     if(nx)return nx.br.remove();
     const keep=['drawing','pict','object','sectPr','fldChar','footnoteReference'].some(n=>p.getElementsByTagNameNS(WNS,n).length);
+    const paged=[...p.getElementsByTagNameNS(WNS,'br')].some(n=>n.getAttributeNS(WNS,'type'));
     const cell=p.parentNode.localName==='tc'&&[...p.parentNode.children].filter(n=>n.localName==='p').length<2;
-    if(!keep&&!cell)p.remove();
+    if(!keep&&!paged&&!cell)p.remove();
   };
   /* 找出哪些行没变 */
   const n=lines.length,m=next.length;let head=0,tail=0;
@@ -1099,26 +1100,40 @@ function openImport(data,add,after){
   q('.save').onclick=()=>{restore(data,merge?add:null);close();if(after)after()};
   $('mask').hidden=false;
 }
+/* 读备份要一会儿：这期间开着别的页面就先等着，关掉了再弹，免得盖掉正在写的内容 */
+const free=()=>new Promise(ok=>{
+  const m=$('mask');if(m.hidden)return ok();
+  const o=new MutationObserver(()=>{if(m.hidden){o.disconnect();ok()}});
+  o.observe(m,{attributeFilter:['hidden']});
+});
+/* 等的时候内容可能增删过，所以弹出前才算要新增哪些 */
+async function showImport(data){
+  await free();
+  const add=await fresh(data.items);
+  if(!$('mask').hidden)return showImport(data);
+  openImport(data,add);
+}
 $('in').onclick=()=>{if(!db)return alert('读不到保存的内容，现在不能导入');$('infile').click()};
 $('infile').onchange=async()=>{
   const f=$('infile').files[0];if(!f)return;
   $('infile').value='';
   const bad=()=>alert('这个文件读不出来，或者不是本工具导出的备份');
   const row=$('in'),busy=on=>{row.disabled=on;row.textContent=on?'正在读取…':'导入备份'};
-  let data,add,open;
+  let data,open;
   busy(true);
   try{
     const magic=await f.slice(0,4).text();
     if(magic==='CBK1')open=async pass=>unpack(await unseal(await f.arrayBuffer(),pass));
     else if(magic==='CBK2'&&(await bytesOf(f.slice(4,5)))[0]&1)open=pass=>readParts(f,pass);
-    else{data=magic==='CBK2'?await readParts(f):await unpack(f);add=await fresh(data.items)}
+    else data=magic==='CBK2'?await readParts(f):await unpack(f);
   }catch(e){busy(false);return bad()}
-  if(!open){busy(false);return openImport(data,add)}
+  if(!open){busy(false);return showImport(data)}
   const go=async pass=>{const d=await open(pass);return [d,await fresh(d.items)]};
   /* 先用本机记着的云备份密码试，打不开再问 */
   const c=await cloudRead();
-  if(c&&c.pass)try{const r=await go(c.pass);busy(false);return openImport(...r)}catch(e){}
+  if(c&&c.pass)try{const d=await open(c.pass);busy(false);return showImport(d)}catch(e){}
   busy(false);
+  await free();
   askPass(go);
 };
 function askPass(open,after){
@@ -1138,14 +1153,14 @@ function askPass(open,after){
     save.disabled=true;
     if(after)keepAlive();
     try{const r=await open(pass.value);if(save.isConnected&&!$('mask').hidden)openImport(...r,after)}
-    catch(e){alert(e&&e.tip||'这个文件读不出来')}
+    catch(e){if(!(e&&e.tip===''))alert(e&&e.tip||'这个文件读不出来')}
     save.disabled=false;
   };
   $('mask').hidden=false;
 }
 /* 云备份：内容在手机上用密码加密，再传到 GitHub 的私有仓库。
    令牌和密码只记在本机（和内容分开放，不进备份文件） */
-const CLOUD_FILE='collection.backup',CLOUD_PART=5*1048576,CLOUD_WAIT=5000,CLOUD_AT_ONCE=4;
+const CLOUD_FILE='collection.backup',CLOUD_PART=5*1048576,CLOUD_WAIT=5000,CLOUD_AT_ONCE=4,CLOUD_UP=10;
 /* 仓库累计快到 5GB 就换新仓库（删掉的旧文件也算在历史里） */
 const REPO_MAX=5120*1048576,REPO_NAME='collection-backup';
 let progress='';
@@ -1292,14 +1307,17 @@ async function cloudPut(c,name,blob,sha){
 }
 async function cloudGet(c,name){
   /* c.ref：恢复以前的版本时，从那一次的记录里读 */
-  const r=await gh(c,'/repos/'+c.repo+'/contents/'+name+(c.ref?'?ref='+c.ref:''),{},'application/vnd.github.raw+json');
-  if(!r.ok)throw {tip:'下载失败'};
-  return r.arrayBuffer();
+  for(let i=1;;i++){
+    const r=await gh(c,'/repos/'+c.repo+'/contents/'+name+(c.ref?'?ref='+c.ref:''),{},'application/vnd.github.raw+json');
+    if(!r.ok)throw {tip:'下载失败'};
+    /* 内容读到一半断开也重下 */
+    try{return await r.arrayBuffer()}catch(e){if(i>=3)throw {tip:'下载中断，再点一次会接着下'};await sleep(i*1000)}
+  }
 }
 /* 同时做几件事，最多 CLOUD_AT_ONCE 个；有一个失败就不再开新的 */
-async function pool(list,run){
+async function pool(list,run,size=CLOUD_AT_ONCE){
   let next=0,error;
-  await Promise.all(Array.from({length:CLOUD_AT_ONCE},async()=>{
+  await Promise.all(Array.from({length:size},async()=>{
     while(!error&&next<list.length)try{await run(list[next++])}catch(e){error=error||e}
   }));
   if(error)throw error;
@@ -1360,8 +1378,8 @@ async function sendParts(c,todo,alive){
       /* 实际发出去的是转成文字后的大小 */
       sent+=sealed.size*4/3;
       show(Math.round(sent/1024/Math.max((Date.now()-began)/1000,1)));
-      if(ready.length>=CLOUD_AT_ONCE)await flush();
-    });
+      if(ready.length>=CLOUD_UP)await flush();
+    },CLOUD_UP);
   /* 中途出错也把已经传完的提交上，下次不用重传 */
   }catch(e){await flush().catch(()=>{});throw e}
   await flush();
@@ -1397,9 +1415,10 @@ async function print(file){
   if(!prints.has(file))prints.set(file,await hex(await file.arrayBuffer()));
   return prints.get(file);
 }
-async function partNames(pass,file){
-  const id=(await hex(new TextEncoder().encode(pass+'\n'+await print(file)+'\n'+CLOUD_PART))).slice(0,32);
-  return Array.from({length:Math.ceil(file.size/CLOUD_PART)},(v,i)=>'part-'+id+'-'+i);
+/* old：1.0.30 及以前按 20MB 分块的名字 */
+async function partNames(pass,file,old){
+  const id=(await hex(new TextEncoder().encode(pass+'\n'+await print(file)+(old?'':'\n'+CLOUD_PART)))).slice(0,32);
+  return Array.from({length:Math.ceil(file.size/(old?20*1048576:CLOUD_PART))},(v,i)=>'part-'+id+'-'+i);
 }
 /* 云端的样子：一个目录文件（全部文字和设置），字体和世界书原文件另外切成小块。
    块的名字由内容和密码算出，传过的不再传，断了下次接着传 */
@@ -1418,14 +1437,14 @@ async function cloudIndex(pass){
 }
 const dropCache=()=>kv('readwrite',o=>o.delete(IDBKeyRange.bound('dl:','dl;',false,true))).catch(()=>{});
 /* 云端内容变回条目；以前整份上传的旧备份也认 */
-async function cloudItems(c,step=()=>{}){
+async function cloudItems(c,step){
   const plain=await unseal(await cloudGet(c,CLOUD_FILE),c.pass);
   if(!(await plain.slice(0,40).text()).includes('collection-cloud'))return unpack(plain);
   const data=JSON.parse(await plain.text());
   check({...data,app:'collection-backup'});
   const items=[],got=new Map();
   /* 手机上已经有的文件不再下载 */
-  for(const x of ITEMS)if(x.file)got.set((await partNames(c.pass,x.file)).join(),x.file);
+  for(const x of ITEMS)if(x.file)for(const old of [false,true])got.set((await partNames(c.pass,x.file,old)).join(),x.file);
   const need=new Map(data.items.filter(m=>m.file&&!got.has(m.file.parts.join())).map(m=>[m.file.parts.join(),m.file.parts.length]));
   const total=[...need.values()].reduce((a,n)=>a+n,0);let done=0;
   for(const m of data.items){
@@ -1510,7 +1529,7 @@ async function look(c,text){
   try{
     const {app,libs,items}=JSON.parse(await (await unseal(buf,c.pass)).text());
     seen.same=app==='collection-cloud'&&JSON.stringify({app,libs,items})===new TextDecoder().decode(text);
-    seen.count=items.length;seen.newest=items.reduce((n,x)=>Math.max(n,x.ts||0),0);
+    seen.count=items.length;
   }catch(e){}
   return seen;
 }
@@ -1535,8 +1554,15 @@ function hush(){
 }
 /* 系统只让在点按的当下开始第一次播放；放过一次以后，自动备份也能接着放 */
 let unlocked=false;
+/* 锁屏和控制中心的播放器：用主屏幕图标 */
+function nowPlaying(){
+  if(!navigator.mediaSession||!window.MediaMetadata)return;
+  const data=atob(document.querySelector('link[rel="apple-touch-icon"]').href.split(',')[1]);
+  const src=URL.createObjectURL(new Blob([Uint8Array.from(data,ch=>ch.charCodeAt(0))],{type:'image/png'}));
+  navigator.mediaSession.metadata=new MediaMetadata({title:'Stash',artist:'云备份',artwork:[{src,sizes:'180x180',type:'image/png'}]});
+}
 function keepAlive(){
-  if(!quiet){quiet=new Audio(hush());quiet.loop=true}
+  if(!quiet){quiet=new Audio(hush());quiet.loop=true;nowPlaying()}
   quiet.play().then(()=>{unlocked=true;rest()}).catch(()=>{});
 }
 document.addEventListener('click',()=>{if(cloud&&!unlocked)keepAlive()},true);
@@ -1609,7 +1635,7 @@ async function cloudUp(manual,cover,check){
       /* 删不掉也不影响这次备份 */
       try{await cleanup(c,have,new Set(files.flatMap(f=>f.parts)))}catch(e){}
     }
-    c.hash=hash;c.error='';c.conflict=false;c.other=null;delete c.tooBig;
+    c.hash=hash;c.error='';c.conflict=false;c.other=null;
   }catch(e){if(c)c.error=e&&e.tip||'备份失败'}
   finally{
     /* 期间被关掉或改过设置的，不把旧设置写回去 */
@@ -1619,6 +1645,8 @@ async function cloudUp(manual,cover,check){
     cloudBusy=false;progress='';cloudPaint();
     const next=cloudAgain;cloudAgain=null;
     /* 忙的时候点过按钮的，接着照做；只是内容又改了的，等一下再传 */
+    /* 网络、限流这类失败，两分钟后自己再试；令牌和仓库的问题不试 */
+    if(!next&&c&&c.error&&!c.conflict&&cloud&&cloud.id===c.id&&/连不上|频繁|失败|超时/.test(c.error))cloudSoon(120000);
     if(next){if(next.manual||next.cover||next.check)cloudUp(next.manual,!!cloud&&next.cover===cloud.id,next.check);else cloudSoon(1000)}
     rest();
   }
@@ -1629,8 +1657,11 @@ async function cloudDown(b,say,repo,ref){
   while(cloudBusy)await sleep(300);
   let sha,data;
   const open=async pass=>{
+    if(restoring)throw {tip:'上一次下载还没结束，稍等一下'};
     restoring=true;jobs.add('down');stayOn();
-    try{const d=await cloudItems({...from,pass},say);return [d,await fresh(d.items)]}
+    /* 页面关掉就不再下了，下过的部分留着下次用 */
+    const step=n=>{if($('mask').hidden)throw {tip:''};say(n)};
+    try{const d=await cloudItems({...from,pass},step);return [d,await fresh(d.items)]}
     finally{restoring=false;jobs.delete('down');stayOn();rest()}
   };
   /* 点了「完成」导入才算认下云端这份；取消的话仍然不会自动盖掉它 */
@@ -1696,7 +1727,7 @@ async function openCloud(){
       /* 只列前 100 个，原来用的仓库排在后面时也要留着，免得悄悄换掉 */
       if(old&&t===old.token&&!list.includes(old.repo))list.unshift(old.repo);
       const mine=list.filter(n=>/\/collection-backup\d*$/.test(n)).sort((a,b)=>+b.match(/\d*$/)[0]-+a.match(/\d*$/)[0])[0];
-      repos(list,sel.value||(old&&old.repo)||mine);
+      repos(list,[sel.value,old&&old.repo,mine].find(n=>list.includes(n)));
     }catch(e){if(n===asked){repos([]);em.textContent=e&&e.tip||'查找失败'}}
   };
   token.onchange=find;
@@ -1716,7 +1747,7 @@ async function openCloud(){
     button('now','立即备份',()=>{keepAlive();cloudUp(true)});
     const restoreFrom=async(b,label,repo,ref)=>{
       keepAlive();b.disabled=true;label('正在下载…');
-      try{await cloudDown(b,n=>label('正在下载'+n),repo,ref)}catch(e){alert(e&&e.tip||'恢复失败，手机上的内容没动')}
+      try{await cloudDown(b,n=>label('正在下载'+n),repo,ref)}catch(e){if(!(e&&e.tip===''))alert(e&&e.tip||'恢复失败，手机上的内容没动')}
       b.disabled=false;label('从云端恢复');rest();
     };
     const down=button('now','从云端恢复',b=>{if(!b.querySelector('select'))restoreFrom(b,t=>b.textContent=t)});
@@ -1744,7 +1775,7 @@ async function openCloud(){
       b.disabled=false;b.textContent='验证备份';
     });
     button('now cover','用手机上的覆盖云端',b=>twice(b,()=>{delete b.dataset.ask;b.textContent='用手机上的覆盖云端';b.hidden=true;keepAlive();cloudUp(true,true)}));
-    button('now','关闭云备份',b=>twice(b,async()=>{clearTimeout(cloudTimer);cloud=null;await cloudWrite();cloudPaint();close()})).classList.remove('t1');
+    button('now','关闭云备份',b=>twice(b,async()=>{clearTimeout(cloudTimer);cloud=null;await cloudWrite();await dropCache();cloudPaint();close()})).classList.remove('t1');
   }
   cloudPaint();
   /* 旧提示可能过时了（比如仓库删掉重建过），打开时重新查 */
@@ -2353,11 +2384,13 @@ function compose(item){
     const list=[...file.files],f=list[0];if(!f)return;
     file.value='';
     if(whole()){
-      const fonts=sel.value==='字体';
+      const into=sel.value,fonts=into==='字体';
       try{
         if(!list.every(n=>(fonts?FONT:/\.(docx|txt|json)$/i).test(n.name)))throw 0;
-        picked=await Promise.all(list.map(async n=>({name:n.name,file:new Blob([await n.arrayBuffer()],{type:n.type})})));
-        if(gone())return;
+        const got=await Promise.all(list.map(async n=>({name:n.name,file:new Blob([await n.arrayBuffer()],{type:n.type})})));
+        /* 读的时候页面关了或换了分区：这次选的不要了 */
+        if(gone()||sel.value!==into)return;
+        picked=got;
       }catch(e){alert(fonts?'只能导入读得出来的字体文件（ttf、otf、woff、woff2）':'只能导入读得出来的 Word（.docx）、TXT 和 JSON 文件');return}
       let box=q('.fname');
       if(!box){text.insertAdjacentHTML('beforebegin','<span class="fname"></span>');box=q('.fname')}
@@ -2380,16 +2413,18 @@ function compose(item){
   save.onclick=async()=>{
     commit();
     const body=item&&item.file?item.body:text.value.trim();
-    const old=item&&ITEMS.find(x=>x.ts===item.ts);
     if(box.url)keep();
     if(siteOn()){close();if(!item)mark(tabs[0]);render();return}
-    if(old&&opened&&area.value!==opened.text){
+    let made;
+    if(opened&&area.value!==opened.text){
       save.disabled=true;
-      let made;
       try{made=await opened.save(area.value)}catch(e){alert(e&&e.tip||'没有存上，原文件没动');save.disabled=false;return}
       if(gone())return;
-      old.file=made;
     }
+    /* 等写文件的工夫，另一个页面可能换过数据，所以到这里才找；被删掉了就放回来再改 */
+    let old=item&&ITEMS.find(x=>x.ts===item.ts);
+    if(item&&!old)ITEMS.unshift(old={...item});
+    if(made)old.file=made;
     if(old&&old.file){
       /* 文件名：编辑时不显示后缀，保存时补回去；留空就用原来的 */
       const ext=(item.name.match(/\.[^.]+$/)||[''])[0];
@@ -2403,7 +2438,7 @@ function compose(item){
       if(body)links(body).forEach(b=>add.push({sec:sel.value,body:b,tags:[...tags],ts:now+add.length}));
       ITEMS.unshift(...add);
     }
-    else if(!old){const now=item?item.ts:Date.now();ITEMS.unshift(...(item?[body]:links(body)).map((b,i)=>({...item,sec:sel.value,body:b,tags:[...tags],ts:now+i})))}
+    else if(!old){const now=Date.now();ITEMS.unshift(...links(body).map((b,i)=>({sec:sel.value,body:b,tags:[...tags],ts:now+i})))}
     if(!item)only='';
     adopt();persist();close();
     if(!item)mark(tabs[0]);
