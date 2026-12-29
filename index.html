@@ -390,7 +390,7 @@ const mark=b=>{
 tabs.forEach(b=>b.onclick=()=>{mark(b);if(b!==tabs[2]){render();scrollTo(0,0)}});
 
 /* 版本与更新：对比仓库网页和当前页面的更新时间，有新的就刷新 */
-const VERSION='1.0.32';
+const VERSION='1.0.33';
 $('ver').textContent=VERSION;
 $('upd').onclick=async()=>{
   const b=$('upd'),say=t=>b.textContent=t;
@@ -1145,7 +1145,7 @@ function askPass(open,after){
 }
 /* 云备份：内容在手机上用密码加密，再传到 GitHub 的私有仓库。
    令牌和密码只记在本机（和内容分开放，不进备份文件） */
-const CLOUD_FILE='collection.backup',CLOUD_PART=5*1048576,CLOUD_WAIT=5000,CLOUD_AT_ONCE=3;
+const CLOUD_FILE='collection.backup',CLOUD_PART=5*1048576,CLOUD_WAIT=5000,CLOUD_AT_ONCE=4;
 /* 仓库累计快到 5GB 就换新仓库（删掉的旧文件也算在历史里） */
 const REPO_MAX=5120*1048576,REPO_NAME='collection-backup';
 let progress='';
@@ -1336,7 +1336,7 @@ async function commitFiles(c,entries){
 /* 上传文件块：每传完一组就提交一次，中途断了只丢这一组 */
 async function sendParts(c,todo,alive){
   let done=0;
-  const show=()=>{progress=' '+done+'/'+todo.length;cloudPaint()};
+  const show=speed=>{progress=' '+done+'/'+todo.length+(speed?' · '+(speed<1024?speed+'KB':(speed/1024).toFixed(1)+'MB')+'/秒':'');cloudPaint()};
   const sealPart=async p=>seal(await bytesOf(p.blob),c.pass,p.raw);
   if(!todo.length)return;
   show();
@@ -1347,17 +1347,24 @@ async function sendParts(c,todo,alive){
     await alive();await cloudPut(c,todo[0].name,sealed);c.used+=sealed.size;done++;show();
     rest=todo.slice(1);
   }
-  for(let at=0;at<rest.length;at+=CLOUD_AT_ONCE){
-    await alive();
-    const ready=[];
-    await pool(rest.slice(at,at+CLOUD_AT_ONCE),async p=>{
+  let ready=[],saving=Promise.resolve(),sent=0;
+  const began=Date.now();
+  const flush=()=>{const batch=ready.splice(0);if(batch.length)saving=saving.then(async()=>{await alive();await commitFiles(c,batch)});return saving};
+  try{
+    await pool(rest,async p=>{
+      await alive();
       const sealed=await sealPart(p);
       await alive();
       ready.push([p.name,await putBlob(c,sealed)]);
-      c.used+=sealed.size;done++;show();
+      c.used+=sealed.size;done++;
+      /* 实际发出去的是转成文字后的大小 */
+      sent+=sealed.size*4/3;
+      show(Math.round(sent/1024/Math.max((Date.now()-began)/1000,1)));
+      if(ready.length>=CLOUD_AT_ONCE)await flush();
     });
-    await alive();await commitFiles(c,ready);
-  }
+  /* 中途出错也把已经传完的提交上，下次不用重传 */
+  }catch(e){await flush().catch(()=>{});throw e}
+  await flush();
 }
 /* 用不到的旧块过一天再删：另一台设备可能正要引用它 */
 const KEEP_OLD=86400000;
@@ -1526,11 +1533,13 @@ function hush(){
   for(let i=0;i<rate;i++)v.setInt16(44+i*2,i%2,true);
   return URL.createObjectURL(new Blob([v],{type:'audio/wav'}));
 }
-/* 系统只让在点按的当下开始播放 */
+/* 系统只让在点按的当下开始第一次播放；放过一次以后，自动备份也能接着放 */
+let unlocked=false;
 function keepAlive(){
   if(!quiet){quiet=new Audio(hush());quiet.loop=true}
-  quiet.play().catch(()=>{});
+  quiet.play().then(()=>{unlocked=true;rest()}).catch(()=>{});
 }
+document.addEventListener('click',()=>{if(cloud&&!unlocked)keepAlive()},true);
 function rest(){if(!jobs.size&&!cloudBusy&&quiet)quiet.pause()}
 document.addEventListener('visibilitychange',stayOn);
 function cloudSoon(wait=CLOUD_WAIT){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudUp(),wait)}
@@ -1590,7 +1599,7 @@ async function cloudUp(manual,cover,check){
         cloud=c;await cloudWrite();
         have=[];sha='';todo=pending();
       }
-      if(todo.length){jobs.add('up');stayOn()}
+      jobs.add('up');stayOn();keepAlive();
       await sendParts(c,todo,alive);
       /* 目录最后传：中途断了，云端原来那份还是完整的 */
       const index=await seal(text,c.pass);
