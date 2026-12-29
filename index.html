@@ -422,6 +422,17 @@ if(window.visualViewport)visualViewport.addEventListener('resize',cap);
 document.addEventListener('focusin',e=>{if(content(e.target)){if(navigator.maxTouchPoints)fitTo(e.target,innerHeight-kb);setTimeout(cap,350)}});
 document.addEventListener('focusout',e=>{if(content(e.target))setTimeout(()=>{if(document.activeElement!==e.target)e.target.style.maxHeight=''},250)});
 
+/* 兜底：不管从哪条路聚焦（︿﹀ 切换、长按粘贴、再点一次），打 Tag、Content 时页面被顶走了就放回去 */
+const pinned=()=>{const a=document.activeElement;return !!spot&&!$('mask').hidden&&!!a&&(content(a)||a.matches('.tags input'))};
+let pinT;
+function pin(){
+  clearTimeout(pinT);
+  pinT=setTimeout(()=>{if(pinned()&&(Math.abs(scrollY-spot.y)>1||window.visualViewport&&visualViewport.offsetTop>1))scrollTo(0,spot.y)},60);
+}
+addEventListener('scroll',pin,{passive:true});
+if(window.visualViewport){visualViewport.addEventListener('scroll',pin);visualViewport.addEventListener('resize',pin)}
+document.addEventListener('focusin',()=>{setTimeout(pin,350);setTimeout(pin,800)});
+
 /* 打开添加、编辑页前记下主页面停在哪，关掉后回到原处。
    滑下去了的话认住最上面那一条，上面多了新内容也不会错位 */
 let spot=null,backs=[];
@@ -452,7 +463,7 @@ const mark=b=>{
 tabs.forEach(b=>b.onclick=()=>{mark(b);if(b!==tabs[2]){render();scrollTo(0,0)}});
 
 /* 版本与更新：对比仓库网页和当前页面的更新时间，有新的就刷新 */
-const VERSION='1.0.41';
+const VERSION='1.0.42';
 $('ver').textContent=VERSION;
 $('upd').onclick=async()=>{
   const b=$('upd'),say=t=>b.textContent=t;
@@ -2401,6 +2412,7 @@ function compose(item){
     /* Content 最长到离屏幕底 134px 的地方 */
     const at=f.scrollTop,max=Math.max(216,innerHeight-134-f.parentNode.getBoundingClientRect().top);
     f.style.height='50px';f.style.height=Math.min(f.scrollHeight||50,max)+'px';f.scrollTop=at;
+    cap();
   }
   /* 标签：打字回车新建；右边菜单选用过的；点已加的标签去掉 */
   const row=q('.tags'),tin=row.querySelector('input'),used=q('.used'),pickTag=used.querySelector('select');
@@ -2417,6 +2429,7 @@ function compose(item){
     const head=new Option('用过的标签','');head.disabled=true;
     pickTag.replaceChildren(head,...rest.map(t=>new Option(t,t)));
     pickTag.selectedIndex=0;used.hidden=!rest.length;
+    cap();
   };
   const addTag=v=>{
     v=v.trim();if(!v)return;
