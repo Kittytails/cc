@@ -1,0 +1,2379 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stash">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>Stash</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+:root{--ink:#111;--page:#fff;--nbb:max(calc(env(safe-area-inset-bottom) - 3px),10px)}
+*{box-sizing:border-box;touch-action:pan-x pan-y}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--page)}
+body{color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC",sans-serif;font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#fff;z-index:10;pointer-events:none}
+button,input,select{font:inherit;color:inherit;margin:0;-webkit-appearance:none;appearance:none;border-radius:0}
+button{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+::placeholder{color:#a3a3a3;opacity:1}
+::selection{background:#111;color:#fff}
+/* 比屏幕高 1px：页面短时苹果收起键盘后可能不还原高度，底部会抬高 */
+#app{max-width:600px;margin:0 auto;min-height:calc(100vh + 1px);padding-top:env(safe-area-inset-top);padding-bottom:calc(var(--nbb) + 82px)}
+
+/* 顶栏 */
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 20px 10px}
+.hdt{flex:1;min-width:0;margin:0;text-align:center;font-size:19px;line-height:1.2;font-weight:700;letter-spacing:.3px}
+#flt,#add{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+#flt{background:rgba(118,118,128,.12);color:#222}
+#flt:active{background:rgba(118,118,128,.24)}
+#add{background:#111;color:#fff}
+#add:active{background:#3a3a3a}
+#flt svg,#add svg,.sph svg{fill:none;stroke:currentColor;stroke-linecap:round}
+#flt svg{width:20px;height:20px;stroke-width:1.8;stroke-linejoin:round}
+#add svg{width:19px;height:19px;stroke-width:2.1}
+
+/* 搜索栏 */
+.bar{position:sticky;top:env(safe-area-inset-top);z-index:9;padding:6px 20px 14px;background:#fff;box-shadow:0 .5px 0 rgba(0,0,0,.08)}
+.srow{display:flex;align-items:center}
+.sbox{position:relative;flex:1;min-width:0}
+#q{display:block;width:100%;height:44px;padding:0 38px 0 36px;border:0;border-radius:22px;background:rgba(118,118,128,.12);font-size:16.5px;line-height:1.5;caret-color:var(--ink);outline:0;-webkit-tap-highlight-color:transparent}
+#q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.sph{position:absolute;inset:0;display:flex;align-items:center;gap:5px;padding-left:calc(50% - var(--ph,96px));white-space:nowrap;color:#8a8a8e;font-size:16.5px;line-height:1;pointer-events:none;transition:padding .32s ease}
+.sph svg{flex:none;width:16px;height:16px;stroke-width:2}
+.sbox:focus-within .sph,.sbox:has(#q:not(:placeholder-shown)) .sph{padding-left:16px;gap:7px}
+.sbox:has(#q:not(:placeholder-shown)) .sph span{display:none}
+#qcan{flex:none;color:#8a8a8e;max-width:0;padding:0;overflow:hidden;white-space:nowrap;opacity:0;visibility:hidden;min-height:44px;font-size:16.5px;font-weight:500;transition:max-width .32s ease,padding .32s ease,opacity .2s ease,visibility 0s .32s}
+#qcan:active{opacity:.5}
+#list>.none{grid-column:1/-1;padding:48px 20px;text-align:center;color:#8a8a8e;font-size:15px}
+.bar:has(#q:focus) #qcan,.bar:has(#q:not(:placeholder-shown)) #qcan{max-width:100px;padding:0 2px 0 20px;opacity:1;visibility:visible;transition:max-width .32s ease,padding .32s ease,opacity .32s ease .08s}
+
+/* 底栏 */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:12;display:grid;grid-template-columns:repeat(3,1fr);max-width:600px;margin:0 auto;padding:6px 8px max(env(safe-area-inset-bottom),8px);background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-top:.5px solid rgba(0,0,0,.12)}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:48px;color:#8a8a8e;font-size:15px;font-weight:500;line-height:1.2;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.nav button::after{content:"";width:5px;height:5px;border-radius:50%}
+.nav button.on{color:#111;font-weight:800}
+.nav button.on::after{background:#9cb2cd}
+
+/* 分区子界面 */
+.mask{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.4);box-shadow:0 0 0 100px rgba(0,0,0,.4)}
+.stage{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top) + 150px);max-width:600px;margin:0 auto;animation:up .38s cubic-bezier(.2,.85,.25,1)}
+.stage::before{content:"";position:absolute;top:-10px;left:16px;right:16px;height:24px;border-radius:12px 12px 0 0;background:#dedee0}
+.sheet{position:relative;height:100%;overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:12px 12px 0 0;box-shadow:0 -2px 24px rgba(0,0,0,.14);padding-bottom:env(safe-area-inset-bottom)}
+.top{position:sticky;top:0;z-index:1;background:#f7f7f7}
+.shd{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;min-height:66px;padding:0 8px;border-bottom:.5px solid rgba(60,60,67,.29)}
+.shd h2{grid-area:1/2;margin:0;text-align:center;font-size:17px;font-weight:600}
+.shd button{grid-area:1/3;min-height:44px;font-size:17px;color:#9cb2cd}
+.to{position:relative;display:flex;align-items:center;gap:6px;min-height:50px;padding-left:16px;font-size:16px;color:#8a8a8e}
+.to::after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:.5px solid rgba(60,60,67,.29)}
+.to.t1::after{left:16px}
+.stamp{padding:2px 8px;border-radius:6px;background:rgba(118,118,128,.12)}
+.chip{position:relative;display:inline-flex}
+.chip em{padding:2px 8px;border-radius:6px;background:rgba(118,118,128,.12);color:#9cb2cd;font-style:normal}
+.chip select{position:absolute;inset:-8px -6px;width:calc(100% + 12px);height:calc(100% + 16px);opacity:0;font-size:16px}
+.chip.t{border-radius:6px;background:rgba(118,118,128,.12)}
+.chip.t em{visibility:hidden;white-space:pre;min-width:3em;background:none}
+.chip input{position:absolute;inset:0;width:100%;padding:0 8px;border:0;background:transparent;color:#9cb2cd;font-size:16px;outline:0}
+.plus{flex:none;margin-left:auto;margin-right:6px;width:44px;height:44px;display:grid;place-items:center;color:#9cb2cd}
+.plus svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.plus.ask{width:auto;min-width:44px;padding:0 6px;color:#ff3b30;font-size:16px}
+html:has(.mask:not([hidden])){overflow:hidden}
+/* 主屏幕打开时，状态栏跟着网页底色走：弹窗打开时底色换成遮罩后的灰，页面本身保持原色 */
+#app{background:var(--page)}
+html:has(.mask:not([hidden])),html:has(.mask:not([hidden])) body{background:#999}
+@media (prefers-color-scheme:dark){html:has(.mask:not([hidden])),html:has(.mask:not([hidden])) body{background:#111}}
+/* iOS 26 起状态栏取屏幕顶边固定元素的颜色：弹窗打开时放一条不透明的灰边，颜色和遮罩后的页面一样。
+   要用真的元素，伪元素系统认不到 */
+#edge{position:fixed;top:0;left:0;right:0;height:8px;background:#999;z-index:21}
+@media (prefers-color-scheme:dark){#edge{background:#111}}
+@keyframes up{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.stage{animation:none}#qcan,.bar #qcan,.sph{transition:none}}
+
+.to textarea{flex:1;min-width:0;height:24px;max-height:216px;margin:13px 0;padding:0 16px 0 0;border:0;background:none;outline:0;resize:none;font:inherit;color:var(--ink);font-size:16px;line-height:24px}
+.to.body{align-items:flex-start}
+.to.body>span:first-child{line-height:50px}
+.to.body .plus{margin-top:3px}
+.shd button.cancel{grid-area:1/1}
+.shd button.save:disabled{opacity:.3}
+.item{padding:18px 20px 12px;border-bottom:1px solid rgba(128,128,128,.12);scroll-margin-top:calc(env(safe-area-inset-top) + 72px)}
+.item p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6}
+.item div{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;line-height:20px}
+.item div button{padding:8px 0 8px 12px;font-size:13px;line-height:20px}
+.item div .copy{margin-left:auto}
+.item button{color:#9cb2cd}
+.item p i{font-style:normal}
+.tail{white-space:nowrap}
+.item p i,.item p button{color:#b4b4b9}
+.item p button{font-size:14px;margin-left:2px;line-height:inherit;vertical-align:baseline}
+/* 世界书文件：一排三个缩略图 */
+#list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-content:start}
+#list>.item{grid-column:1/-1}
+#list>.item.dir{grid-column:span 2;padding:20px 4px 12px;border:0}
+#list>.dir:nth-child(3n+1){padding-left:12px}
+#list>.dir:nth-child(3n){padding-right:12px}
+.item .file{display:flex;flex-direction:column;align-items:center;width:100%;color:var(--ink);text-align:center}
+.page{display:block;flex:none;width:63px;height:84px;padding:2px 3px 0;overflow:hidden;border:1px solid #e7e7e8;border-radius:4px;background:#fff;color:#333;text-align:left}
+.page span{display:block;width:330px;transform:scale(.1667);transform-origin:0 0;font-size:12px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.file b{margin-top:6px;max-width:100%;font-size:14px;font-weight:500;line-height:18px;white-space:pre-line;overflow-wrap:anywhere}
+.file small{margin-top:1px;font-size:12px;line-height:18px;color:#8a8a8e}
+/* 字体：文件夹，尺寸按 iOS「文件」截图 */
+#list>.item.dir.font{padding:28px 0 16px}
+#list>.item.dir.font:nth-child(3n+1){padding-left:6px}
+#list>.item.dir.font:nth-child(3n){padding-right:6px}
+.folder{flex:none;width:77.33px;height:62px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20232%20186%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27b%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%239ab0cb%27/%3E%3Cstop%20offset%3D%27.2%27%20stop-color%3D%27%238aa0bd%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%27f%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23a9bed7%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2391a8c5%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill%3D%27url%28%23b%29%27%20d%3D%27M0%2018Q0%200%2018%200H66C80%200%2082%2015%2096%2015H214Q232%2015%20232%2033V168Q232%20186%20214%20186H18Q0%20186%200%20168Z%27/%3E%3Crect%20x%3D%278%27%20y%3D%2724%27%20width%3D%27216%27%20height%3D%2740%27%20rx%3D%2714%27%20fill%3D%27%23fff%27/%3E%3Crect%20y%3D%2734%27%20width%3D%27232%27%20height%3D%27152%27%20rx%3D%2718%27%20fill%3D%27url%28%23f%29%27/%3E%3Cpath%20d%3D%27M14%2035.5H218%27%20stroke%3D%27%23b8cae0%27%20stroke-width%3D%273%27/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 .5px 1px rgba(0,0,0,.22));display:flex;align-items:center;justify-content:center;padding-top:11px;overflow:hidden;color:#fff;font-size:17px;line-height:1.2;white-space:nowrap}
+.font .file b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:8px;padding:0 6px;white-space:normal}
+.big{padding:24px 20px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;font-size:40px;line-height:1.6}
+/* 打字栏：固定在底栏上面，键盘弹出时贴着键盘 */
+.try{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 53px);z-index:4;display:block;width:100%;max-width:600px;height:56px;margin:0 auto;padding:0 20px;border:0;border-top:.5px solid rgba(128,128,128,.24);background:var(--page);outline:0;text-align:center;font-size:18px;color:var(--ink)}
+.stage:has(.big){top:calc(env(safe-area-inset-top) + 20px)}
+.sheet:has(.try){padding-bottom:calc(env(safe-area-inset-bottom) + 109px)}
+.sheet:has(.try:focus) .dock{display:none}
+.big.no{font-size:15px;color:#8a8a8e}
+.to input.lname{flex:1;min-width:0;height:50px;padding:0;border:0;background:none;outline:0;font-size:16px;color:var(--ink)}
+.to textarea.doc{width:100%;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 188px);max-height:none;margin:0;padding-top:12px;font-size:16px}
+/* 世界书编辑页：升高；标题栏不动，Content 行吸在标题栏下面 */
+.stage:has(.doc){top:calc(env(safe-area-inset-top) + 20px)}
+.sheet:has(.doc) .top{position:static;min-height:100%}
+.sheet:has(.doc) :is(.shd,.to.body){position:sticky;z-index:2;background:#f7f7f7}
+.sheet:has(.doc) .shd{top:0}
+.sheet:has(.doc) .to.body{top:66px}
+.sheet:has(.doc){background:#f7f7f7}
+/* 网站页：下面不留白 */
+.sheet:has(.sf:not([hidden])){background:#f7f7f7}
+.sheet:has(.doc) .to:has(.doc)::after{display:none}
+.sheet:has(.doc) .fname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;max-width:600px;margin:0 auto;padding:4px 10px calc(env(safe-area-inset-bottom) + 4px);background:#f7f7f7;border-top:.5px solid rgba(60,60,67,.29)}
+.dock button,.dock .out{min-height:44px;padding:0 10px;font-size:17px;color:#9cb2cd}
+.dock .out{position:relative;display:flex;align-items:center}
+.out select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+/* 条目设置页：行和线沿用添加页的 .to */
+.stage>.sub{position:absolute;inset:0;z-index:5;background:#f7f7f7}
+.sub .shd h2{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sub .to{width:100%;padding-right:16px;text-align:left}
+.sub .bar2{justify-content:flex-end;gap:18px}
+.bar2 button{min-height:44px;color:#9cb2cd}
+.bar2 button:first-child:nth-last-child(2){margin-right:auto}
+.it b{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:400;color:var(--ink)}
+.sub .to input{flex:1;min-width:0;height:44px;padding:0;border:0;background:none;outline:0;font-size:16px;color:var(--ink)}
+.sub .apply{color:#9cb2cd}
+.sub .apply:disabled{opacity:.3}
+.dot{flex:none;width:20px;height:20px;border:1.5px solid #c4c4c8;border-radius:50%}
+.dot.on{border:6px solid #9cb2cd}
+.sw{flex:none;position:relative;width:51px;height:31px;margin-left:auto;border-radius:16px;background:rgba(118,118,128,.24)}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.18);transition:transform .2s}
+.sw[aria-checked="true"]{background:#9cb2cd}
+.sw[aria-checked="true"]::after{transform:translateX(20px)}
+/* 打字时收起底栏，免得挡住键盘上面的正文 */
+.sheet:has(.doc:focus) .dock{display:none}
+.sheet:has(.dock){padding-bottom:calc(env(safe-area-inset-bottom) + 53px)}
+.fname{flex:1;min-width:0;padding:13px 0;line-height:24px;color:var(--ink);overflow-wrap:anywhere;white-space:pre-line}
+.to input.fname{width:0;height:50px;padding:0;border:0;background:none;outline:0;text-overflow:ellipsis}
+
+/* 标签 */
+.to.tags{flex-wrap:wrap;gap:6px;padding-top:9px;padding-bottom:9px}
+.tags .used{height:32px}
+.tg{padding:2px 8px;border-radius:6px;background:rgba(118,118,128,.12);color:#9cb2cd;line-height:1.6;overflow-wrap:anywhere;position:relative;max-width:100%;font-size:16px;text-align:left}
+.tg i{font-style:normal;color:#b4b4b9}
+.tg::before{content:"";position:absolute;inset:-8px -3px}
+.tags input{flex:1;width:0;min-width:4em;height:32px;padding:0;border:0;background:none;outline:0;font-size:16px;color:var(--ink)}
+.used{position:relative}
+.used select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+.item .tags{flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;color:#9cb2cd}
+.item .tags span{color:#b4b4b9;font-size:13px;line-height:20px;overflow-wrap:anywhere}
+.item .tags::before{content:"";width:13px;height:13px;margin-right:-6px;position:relative;top:-1px;background:#9cb2cd;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-6-4.5L6 21z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-6-4.5L6 21z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+.picks{background:#f7f7f7}
+.picks .to{width:100%;padding-right:16px;text-align:left;color:var(--ink);overflow-wrap:anywhere}
+.picks .to.now{color:#9cb2cd}
+.picks span{margin-left:auto;padding-left:12px;color:#8a8a8e}
+
+/* 设置页 */
+#set .to{display:flex;justify-content:space-between;width:100%;padding-right:20px;text-align:left}
+#set span{color:#8a8a8e}
+#upd,#out,#in,#cloud{color:#9cb2cd}
+
+/* 深色模式 */
+@media (prefers-color-scheme:dark){
+.try{background:#1c1c1e}
+.sheet:has(.doc){background:#252527}
+  .sheet:has(.sf:not([hidden])){background:#252527}
+.stage>.sub{background:#252527}
+.sheet:has(.doc) :is(.shd,.to.body){background:#252527}
+:root{color-scheme:dark;--ink:#eee;--page:#1c1c1c}
+body::before,.bar{background:#1c1c1c}
+.bar{box-shadow:0 .5px 0 rgba(255,255,255,.14)}
+#flt{background:rgba(118,118,128,.24);color:#e2e2e2}
+#flt:active{background:rgba(118,118,128,.36)}
+#add{background:#eee;color:#111}
+#add:active{background:#c6c6c6}
+#q{background:rgba(118,118,128,.24);caret-color:#9cb2cd}
+.sph{color:#8f8f8f}
+.nav{background:rgba(28,28,28,.92);border-top-color:rgba(255,255,255,.14)}
+.nav button.on{color:#eee}
+.stage::before{background:#2e2e30}
+.sheet{background:#1c1c1e}
+.page{border-color:#3a3a3c}
+.top,.picks{background:#252527}
+.shd,.to::after{border-color:rgba(84,84,88,.65)}
+.plus.ask{color:#ff453a}
+.dock{background:#252527;border-color:rgba(84,84,88,.65)}
+.item{border-color:rgba(128,128,128,.18)}
+.item p i,.item p button,.tg i,.item .tags span{color:#66666b}
+::selection{background:#eee;color:#111}
+}
+/* 网站：石墨渐变小文件夹，一行一个 */
+#list>.item.site{grid-column:1/-1;position:relative;display:flex;align-items:center;gap:14px;min-height:68px;margin:0;padding:0 16px;border:0}
+#list>.item.site::after{content:"";position:absolute;left:16px;right:0;bottom:0;border-bottom:.5px solid rgba(60,60,67,.29)}
+#list>.item.site:last-child::after{left:0}
+#list .sname{display:flex;flex:1;min-width:0;align-items:center;gap:14px;padding:10px 0;color:var(--ink);text-align:left}
+.sname::before{content:"";flex:none;width:52px;height:39px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20140%20104%27%3E%3ClinearGradient%20id%3D%27b%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232c2c2e%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23636366%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%27f%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2359595d%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2398989d%27/%3E%3C/linearGradient%3E%3Cpath%20fill%3D%27url%28%23b%29%27%20d%3D%27M12.5%2092V20Q12.5%2010.5%2022%2010.5H49Q54.5%2010.5%2058.5%2014.5L60.5%2016.5Q64.5%2020.5%2070%2020.5H114Q123.5%2020.5%20123.5%2030V42.5Z%27/%3E%3Cpath%20fill%3D%27url%28%23f%29%27%20d%3D%27M22%20101.5Q12.5%20101.5%2012.5%2092L28%2050Q30%2042.5%2038%2042.5H129C135%2042.5%20138%2046.5%20136.5%2052L125%2094Q123%20101.5%20115%20101.5Z%27/%3E%3C/svg%3E") center/contain no-repeat}
+#list .stext{display:flex;align-items:baseline;gap:10px;flex:1;min-width:0;margin:0}
+.stext span,.stext small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.stext span{flex:0 1 auto;min-width:0;max-width:65%;font-size:16px;font-weight:400;line-height:20px}
+.stext span:only-child{max-width:100%}
+.stext small{flex:1;min-width:0;font-size:14px;line-height:20px;color:#8a8a8e}
+#list .item.site .snote{flex:none;margin:0}
+.scopy{position:relative;flex:none;font-size:13px;line-height:18px;color:#9cb2cd}
+.scopy select{position:absolute;inset:-12px -10px;width:calc(100% + 20px);height:calc(100% + 24px);opacity:0;font-size:16px}
+.scopy.done{color:var(--ink)}
+@media (prefers-color-scheme:dark){.sname::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20140%20104%27%3E%3ClinearGradient%20id%3D%27b%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%238e8e93%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23aeaeb2%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%27f%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23c7c7cc%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23f2f2f7%27/%3E%3C/linearGradient%3E%3Cpath%20fill%3D%27url%28%23b%29%27%20d%3D%27M12.5%2092V20Q12.5%2010.5%2022%2010.5H49Q54.5%2010.5%2058.5%2014.5L60.5%2016.5Q64.5%2020.5%2070%2020.5H114Q123.5%2020.5%20123.5%2030V42.5Z%27/%3E%3Cpath%20fill%3D%27url%28%23f%29%27%20d%3D%27M22%20101.5Q12.5%20101.5%2012.5%2092L28%2050Q30%2042.5%2038%2042.5H129C135%2042.5%20138%2046.5%20136.5%2052L125%2094Q123%20101.5%20115%20101.5Z%27/%3E%3C/svg%3E")}#list>.item.site::after{border-color:rgba(84,84,88,.65)}}
+.sf>span{flex:none}
+.to.t1.end::after{left:0}
+.sf input{flex:1;min-width:0;height:50px;padding:0 10px 0 0;border:0;background:none;outline:0;font-size:16px;color:var(--ink)}
+.sf input.secret{-webkit-text-security:disc}
+.sf .act{flex:none;min-height:44px;padding:0 6px;font-size:14px;color:#9cb2cd}
+.sf .act:last-child{margin-right:10px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="hd">
+    <button type="button" id="flt" aria-label="选择分区" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M7.5 12h9M10.5 17h3"/></svg></button>
+    <h1 class="hdt">Collection</h1>
+    <button type="button" id="add" aria-label="新增"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  </header>
+  <div class="bar">
+    <div class="srow">
+      <div class="sbox"><input id="q" type="search" placeholder=" " aria-label="Search your collection" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div class="sph" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search your collection</span></div></div>
+      <button type="button" id="qcan">Cancel</button>
+    </div>
+  </div>
+  <div id="list"></div>
+  <div id="set" hidden>
+    <div class="to t1">版本<span id="ver"></span></div>
+    <button type="button" class="to t1" id="upd">拉取最新版</button>
+    <button type="button" class="to t1" id="out">导出备份</button>
+    <button type="button" class="to t1" id="in">导入备份</button>
+    <button type="button" class="to" id="cloud">云备份<span></span></button>
+    <input type="file" id="infile" hidden>
+  </div>
+</div>
+<nav class="nav">
+  <button type="button" class="on">Library</button>
+  <button type="button">Saved</button>
+  <button type="button">More</button>
+</nav>
+<div id="edge" hidden></div>
+<div class="mask" id="mask" hidden><div class="stage"><div class="sheet" id="sheet" role="dialog"></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+
+/* 搜索框 */
+/* 量出图标加文字的一半宽度，让它居中，点搜索框时能平滑滑到左边 */
+{const t=document.querySelector('.sph span');if(t.offsetWidth)t.parentNode.style.setProperty('--ph',(21+t.offsetWidth)/2+'px')}
+const clearSearch=()=>{if(!$('q').value)return;$('q').value='';render();scrollTo(0,0)};
+/* 搜全部分区：名字、文件名、正文、网站备注、标签。拼音还没选字时不搜 */
+const hit=(x,k)=>[x.site?x.name||host(x.body)||host(x.site.api||'')||'未命名':isFont(x)?fontName(x):x.file?x.name:x.body,x.site&&x.site.note,...(x.tags||[])].some(v=>v&&v.toLowerCase().includes(k));
+const seek=e=>{if(e.isComposing)return;if(tabs[2].classList.contains('on'))mark(tabs[0]);render();scrollTo(0,0)};
+$('q').addEventListener('input',seek);
+$('q').addEventListener('compositionend',seek);
+$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('q').blur()};
+$('qcan').addEventListener('pointerdown',e=>e.preventDefault());
+$('qcan').onclick=()=>{clearSearch();$('q').blur()};
+
+/* 禁止放大：双指捏合和双击 */
+['gesturestart','gesturechange','dblclick'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+
+/* iOS 收起键盘后有时底栏停在半空，像手指滑一下那样把页面挪 1px 再挪回来。
+   两步要隔开画面帧，挤在一起等于没动；键盘收起有快有慢，所以分几次做 */
+let settling=[];
+const nudge=()=>{
+  /* 弹窗开着时挪页面，状态栏下沿会闪一条白线，所以跳过 */
+  if(!$('mask').hidden)return;
+  if(document.activeElement===$('q'))return;
+  const app=$('app'),y=scrollY;
+  app.style.minHeight='calc(100vh + 80px)';scrollTo(0,y+1);
+  /* 页面实际挪了多少，内容就反向补多少，看起来不动 */
+  app.style.position='relative';app.style.top=(scrollY-y)+'px';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{scrollTo(0,y);app.style.minHeight=app.style.position=app.style.top=''}));
+};
+/* 页面还比屏幕短时：把根高度先改短再改回整屏，让苹果重新量一次 */
+const settle=()=>{settling.forEach(clearTimeout);settling=[100,400,900].map(t=>setTimeout(nudge,t))};
+/* 只有打字框会弹键盘，别的地方不用挪页面，免得抖 */
+const typing=n=>!!n&&n.matches('input:not([type=file]),textarea');
+document.addEventListener('focusout',e=>{if(typing(e.target))settle()});
+/* 可见高度一下变高很多，就是键盘收起来了 */
+if(window.visualViewport){
+  let was=visualViewport.height;
+  visualViewport.addEventListener('resize',()=>{const h=visualViewport.height;if(h-was>150)settle();was=h});
+}
+
+/* 键盘弹出时，让正在编辑的文件内容停在键盘上面 */
+function fit(){
+  const t=document.querySelector('.doc');if(!t)return;
+  t.style.height='';t.style.marginBottom='';
+  if(document.activeElement!==t)return;
+  $('sheet').scrollTop=$('sheet').scrollHeight;
+  const vv=window.visualViewport;if(!vv)return;
+  const full=t.offsetHeight,h=Math.max(160,Math.min(full,vv.offsetTop+vv.height-t.getBoundingClientRect().top-8));
+  t.style.height=h+'px';t.style.marginBottom=(full-h)+'px';
+}
+if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+document.addEventListener('focusin',e=>{if(e.target.matches('.doc'))setTimeout(fit,300)});
+document.addEventListener('focusout',e=>{if(e.target.matches('.doc'))setTimeout(fit,50)});
+
+/* 弹窗里打字、主页面搜索时整页固定：滑动全部拦下，弹窗里能滚的内容由这里代为滚动。
+   不能放过任何一下，苹果一旦开始自己滚，滚到头就会带着整页走 */
+let tx=0,ty=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchmove',e=>{
+  const a=document.activeElement,main=$('mask').hidden;
+  if(e.touches.length>1||!typing(a)||main&&a!==$('q'))return;
+  const dx=e.touches[0].clientX-tx,dy=e.touches[0].clientY-ty;
+  tx+=dx;ty+=dy;
+  /* 很长的一行字左右滑，照常 */
+  if(Math.abs(dx)>Math.abs(dy)&&typing(e.target)&&e.target.scrollWidth>e.target.clientWidth)return;
+  if(e.cancelable)e.preventDefault();
+  if(main){
+    /* 搜索时只滚到最后一条露在键盘上面为止，内容不够长就完全不动 */
+    const vv=window.visualViewport,end=($('set').hidden?$('list'):$('set')).getBoundingClientRect().bottom;
+    const by=dy>0?-dy:Math.min(-dy,Math.max(0,end-(vv?vv.offsetTop+vv.height:innerHeight)));
+    if(by)scrollTo(0,scrollY+by);
+    return;
+  }
+  for(let n=e.target;n&&n!==$('mask');n=n.parentElement){
+    if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY)&&(dy>0?n.scrollTop>0:n.scrollTop+n.clientHeight<n.scrollHeight-1)){n.scrollTop-=dy;return}
+  }
+},{passive:false});
+/* 键盘挡住的部分在弹窗底部垫出来，下面的行在弹窗里就能滑到 */
+function pad(){
+  const box=$('sheet'),vv=window.visualViewport,a=document.activeElement;
+  /* 搜索时页面底部垫出键盘的高度，结果才滚得上来 */
+  $('app').style.paddingBottom='';
+  if(vv&&a===$('q')&&innerHeight>vv.height)$('app').style.paddingBottom='calc(var(--nbb) + '+(82+innerHeight-vv.height)+'px)';
+  box.style.paddingBottom='';
+  if(!vv||$('mask').hidden||!typing(a)||!box.contains(a)||a.matches('.doc'))return;
+  const over=box.getBoundingClientRect().bottom-(vv.offsetTop+vv.height);
+  if(over>0)box.style.paddingBottom=(parseFloat(getComputedStyle(box).paddingBottom)+over)+'px';
+}
+if(window.visualViewport)visualViewport.addEventListener('resize',pad);
+document.addEventListener('focusin',e=>{if(typing(e.target))setTimeout(pad,300)});
+document.addEventListener('focusout',e=>{if(typing(e.target))setTimeout(pad,50)});
+
+/* 底栏 */
+const tabs=[...document.querySelectorAll('.nav button')];
+const mark=b=>{
+  tabs.forEach(t=>t.classList.toggle('on',t===b));
+  $('set').hidden=b!==tabs[2];$('list').hidden=b===tabs[2];
+};
+tabs.forEach(b=>b.onclick=()=>{mark(b);if(b!==tabs[2]){render();scrollTo(0,0)}});
+
+/* 版本与更新：对比仓库网页和当前页面的更新时间，有新的就刷新 */
+const VERSION='1.0.29';
+$('ver').textContent=VERSION;
+$('upd').onclick=async()=>{
+  const b=$('upd'),say=t=>b.textContent=t;
+  b.disabled=true;say('正在拉取…');
+  try{
+    const r=await fetch(location.href.split('#')[0],{cache:'reload'});
+    if(!r.ok||!(await r.text()).includes('const VERSION='))throw 0;
+    const t=r.headers.get('last-modified');
+    if(!t||Date.parse(t)!==Date.parse(document.lastModified))return location.reload();
+    say('已经是最新版');
+  }catch(e){say('拉取失败，稍后再试')}
+  setTimeout(()=>{say('拉取最新版');b.disabled=false},2000);
+};
+
+/* 分区 */
+/* 分区从 1 开始，第 0 位空着 */
+const ORDER=['字体','美化','番外','网站','世界书'];
+const LIBS=['',...ORDER];
+let cur=1,closing,discard=false,only='';
+const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="'+d+'"/></svg>';
+function confirmDel(btn,run){
+  const icon=btn.innerHTML,reset=()=>{btn.classList.remove('ask');btn.innerHTML=icon};
+  $('sheet').onpointerdown=e=>{if(!btn.contains(e.target))reset()};
+  btn.onclick=()=>{
+    if(btn.classList.contains('ask'))return run();
+    btn.classList.add('ask');btn.textContent='删除';
+  };
+}
+/* 网站页边填边存：切到后台时把还没存的先存上 */
+let draftTimer,flush=()=>{};
+addEventListener('pagehide',()=>flush());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+function close(){clearTimeout(draftTimer);flush=()=>{};dropSub();discard=true;clearTimeout(closing);const busy=typing(document.activeElement);$('sheet').scrollTop=0;$('mask').hidden=true;if(busy)settle()}
+function pick(i){only='';cur=i;persist();close();mark(tabs[0]);render();scrollTo(0,0)}
+
+/* 保存：存在本机浏览器的 IndexedDB 里，整份一起读写 */
+let db,failed=false;
+const peers=window.BroadcastChannel?new BroadcastChannel('collection'):null;
+const openDB=()=>new Promise((ok,no)=>{
+  const r=indexedDB.open('collection',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('kv');
+  r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);
+});
+function saveFail(){
+  if(failed)return;
+  failed=true;alert('没有存上，关掉页面会丢失刚才的改动。请先把重要内容复制出来。');
+}
+function persist(){
+  unready();
+  if(!db)return;
+  try{
+    const t=db.transaction('kv','readwrite');
+    t.objectStore('kv').put({v:2,cur,libs:[...LIBS],items:ITEMS.map(({sec,body,ts,fav,tags,name,file,rules,site})=>({sec,body,ts,fav,tags,name,file,rules,site}))},'data');
+    if(t.commit)t.commit();
+    t.oncomplete=()=>{failed=false;cloudSoon();if(peers)peers.postMessage(1)};t.onabort=saveFail;
+  }catch(e){saveFail()}
+}
+/* 旧版存的分区：去掉主页、网页改名网站、加上字体、重新排序 */
+function upgrade(data){
+  const fix=n=>n==='网页'?'网站':n;
+  const names=[...new Set(['字体',...data.libs.slice(1).map(fix)])];
+  const rank=n=>ORDER.includes(n)?ORDER.indexOf(n):ORDER.length;
+  data.libs=['',...names.sort((a,b)=>rank(a)-rank(b))];
+  data.items.forEach(x=>x.sec=fix(x.sec));
+}
+function sink(){const i=LIBS.indexOf('世界书');if(i>0)LIBS.push(...LIBS.splice(i,1))}
+function adopt(){ITEMS.forEach(x=>{if(!LIBS.slice(1).includes(x.sec))x.sec=LIBS[1]})}
+const read=conn=>new Promise((ok,no)=>{
+  const r=conn.transaction('kv').objectStore('kv').get('data');
+  r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);
+});
+function fill(data,sec){
+  LIBS.splice(0,LIBS.length,...data.libs);ITEMS.splice(0,ITEMS.length,...data.items);
+  if(LIBS.length<2)LIBS.push('字体');
+  const name=sec===undefined?LIBS[data.cur||1]:sec;
+  sink();cur=Math.max(LIBS.indexOf(name),1);adopt();render();
+}
+/* 苹果浏览器里，存过一次以后，之前读出来的文件可能就打不开了。所以读出来先整个放进内存 */
+async function solid(data){
+  /* 一个一个读，同时读会占很多内存 */
+  for(const x of data.items)if(x.file)try{x.file=new Blob([await x.file.arrayBuffer()],{type:x.file.type})}catch(e){}
+  return data;
+}
+if(peers)peers.onmessage=async()=>{
+  if(!db)return;
+  const data=await solid(await read(db));
+  if(!$('mask').hidden&&!$('mask').classList.contains('compose'))close();
+  unready();fill(data,LIBS[cur]);
+};
+/* 读完之前不让新增和改分区，免得空内容盖掉已存的 */
+async function load(){
+  const lock=v=>{$('add').disabled=$('flt').disabled=v};
+  lock(true);
+  try{
+    const conn=await openDB();
+    const data=await read(conn);
+    const old=data&&data.v!==2;
+    if(old)upgrade(data);
+    if(data)fill(await solid(data));
+    db=conn;
+    if(old)persist();
+    cloudRead().then(c=>{cloudPaint();if(c)return cloudWrite()});cloudSoon(3000);
+    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  }catch(e){
+    alert('读不到保存的内容。现在新增的东西关掉后会丢失，可以先刷新试试。');
+  }
+  lock(false);
+}
+
+/* 已添加的内容 */
+const ITEMS=[];
+const LIMIT=150;
+/* 折叠时最后一行只剩几个字，就退到上一段末尾 */
+function fold(chars){
+  const cut=chars.slice(0,LIMIT).join(''),i=cut.lastIndexOf('\n');
+  const head=i>0&&Array.from(cut.slice(i+1)).length<10?cut.slice(0,i):cut;
+  return head.replace(/[\s。，、；：.,;:]+$/,'');
+}
+/* 字体：字体文件，或字体分区里单独一个网址 */
+const FONT=/\.(ttf|otf|woff2?)$/i,LINK=/^https?:\/\/\S+$/i;
+const isFont=x=>!x.site&&(x.file?FONT.test(x.name):x.sec==='字体'&&LINK.test(x.body));
+/* 网站：补上 https:// 再打开；列表里只显示域名 */
+const href=v=>/^https?:\/\//i.test(v)?v:'https://'+v;
+const host=v=>{try{return new URL(href(v)).hostname.replace(/^www\./,'')}catch(e){return v}};
+function go(v){Object.assign(document.createElement('a'),{href:href(v),target:'_blank',rel:'noopener noreferrer'}).click()}
+function fontName(x){
+  let n=x.name;
+  if(!n){n=x.body.replace(/[?#].*$/,'').replace(/\/+$/,'').split('/').pop();try{n=decodeURIComponent(n)}catch(e){}}
+  return n.replace(FONT,'')||n;
+}
+/* 用字体本身在文件夹上写几个字；读不出来就空着 */
+const faces=new Map();let faceNo=0;
+function face(x){
+  const key=x.file||x.body.trim();
+  if(!faces.has(key)){
+    const name='font-'+(++faceNo);
+    faces.set(key,(async()=>{
+      const f=new FontFace(name,x.file?await x.file.arrayBuffer():'url('+JSON.stringify(key)+')');
+      await f.load();document.fonts.add(f);return name;
+    })().catch(()=>{faces.delete(key);return ''}));
+  }
+  return faces.get(key);
+}
+const COPIES=[['url','官网'],['backup','备用官网'],['api','API'],['api2','备用 API'],['key','API 密钥'],['invite','邀请链接']];
+/* 网站：文件夹、名字和备注，右边是复制 */
+function siteRows(x){
+  const open=document.createElement('button'),name=document.createElement('span'),text=document.createElement('div');
+  open.type='button';open.className='sname';open.onclick=()=>compose(x);
+  name.textContent=x.name||host(x.body)||host(x.site.api||'')||'未命名';text.className='stext';text.append(name);open.append(text);
+  if(x.site.note)text.append(Object.assign(document.createElement('small'),{textContent:x.site.note}));
+  const foot=document.createElement('div');foot.className='snote';
+  const list=COPIES.filter(([k])=>x.site[k]);
+  if(list.length){
+    const box=document.createElement('label'),word=document.createElement('span'),sel=document.createElement('select');
+    box.className='scopy';word.textContent='复制';sel.setAttribute('aria-label','复制');
+    sel.append(new Option('选择要复制的内容',''),...list.map(([k,t])=>new Option(t,k)));
+    sel.onchange=async()=>{
+      const k=sel.value;sel.value='';if(!k)return;
+      if(await copy(x.site[k])){word.textContent='已复制';box.classList.add('done');setTimeout(()=>{word.textContent='复制';box.classList.remove('done')},1200)}
+      else alert('复制失败，请进编辑页复制');
+    };
+    box.append(word,sel);foot.append(box);
+  }
+  return [open,foot];
+}
+function render(){
+  const saved=tabs[1].classList.contains('on');
+  if(only&&!tagsHere().includes(only))only='';
+  const key=$('q').value.trim().toLowerCase();
+  const found=key?ITEMS.filter(x=>(!saved||x.fav)&&hit(x,key)).sort((a,b)=>LIBS.indexOf(a.sec)-LIBS.indexOf(b.sec))
+    :ITEMS.filter(x=>x.sec===LIBS[cur]&&(saved?x.fav:!only||(x.tags||[]).includes(only)));
+  $('list').replaceChildren(...found.map(x=>{
+    const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
+    const d=el('article',''),p=el('p',''),foot=el('div','');d.className='item';
+    const act=(cls,text,fn)=>{const n=el('button',text);n.type='button';n.className=cls;n.onclick=e=>{e.stopPropagation();fn(n)};return n};
+    foot.append(act('copy','复制',async n=>{n.textContent=await copy(x.body)?'已复制':'复制失败';setTimeout(()=>n.textContent='复制',1500)}),act('fav',x.fav?'已收藏':'收藏',()=>{x.fav=!x.fav;persist();render()}),act('edit','编辑',()=>compose(x)));
+    d.append(p);
+    /* 超过 150 字先折叠，点这一条展开或收起 */
+    const chars=Array.from(x.body),long=chars.length>LIMIT&&!x.site&&!x.file&&!isFont(x);
+    const more=long?el('button',''):null;
+    const paint=()=>{
+      p.textContent=long&&!x.open?fold(chars):x.body;
+      if(!more)return;
+      more.textContent=x.open?'Less':'More';more.setAttribute('aria-expanded',!!x.open);
+      if(x.open)return p.append(more);
+      /* 省略号和 More 绑在一起，放不下就一起换行 */
+      const tail=el('span','');tail.className='tail';
+      tail.append(el('i','…'),more);p.append(document.createElement('wbr'),tail);
+    };
+    if(long){
+      more.type='button';
+      d.onclick=()=>{
+        if(String(getSelection()))return;
+        x.open=!x.open;paint();
+        if(!x.open)d.scrollIntoView({block:'nearest'});
+      };
+    }
+    paint();
+    if(x.tags&&x.tags.length){const t=el('div','');t.className='tags';t.append(...x.tags.map(n=>el('span',n)));d.append(t)}
+    d.append(foot);
+    if(x.site){
+      d.className='item site';d.replaceChildren(...siteRows(x));
+    }else if(isFont(x)){
+      const row=el('button',''),icon=el('span','');
+      row.type='button';row.className='file';icon.className='folder';icon.setAttribute('aria-hidden','true');
+      face(x).then(n=>{if(n){icon.style.fontFamily='"'+n+'"';icon.textContent='预览Aa'}});
+      row.append(icon,el('b',fontName(x)));
+      row.onclick=()=>compose(x);
+      d.className='item dir font';d.replaceChildren(row);
+    }else if(x.file){
+      const row=el('button',''),page=el('span',''),words=el('span','');
+      row.type='button';row.className='file';page.className='page';page.setAttribute('aria-hidden','true');
+      page.append(words);peek(x).then(t=>words.textContent=t);
+      row.append(page,el('b',short(x.name)),el('small',size(x.file.size)));
+      row.setAttribute('aria-label',x.name+' '+size(x.file.size));
+      row.onclick=()=>compose(x);
+      d.className='item dir';d.replaceChildren(row);
+    }
+    return d;
+  }));
+  if(key&&!found.length)$('list').append(Object.assign(document.createElement('div'),{className:'none',textContent:'No results'}));
+}
+/* docx 是压缩包：拆开，正文在 word/document.xml */
+const DOC='word/document.xml',WNS='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+async function openDocx(blob){
+  const buf=await blob.arrayBuffer(),v=new DataView(buf),files=[];
+  let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;
+  let p=v.getUint32(e+16,true);
+  for(let n=v.getUint16(e+10,true);n>0;n--){
+    const len=v.getUint16(p+28,true),at=v.getUint32(p+42,true),from=at+30+v.getUint16(at+26,true)+v.getUint16(at+28,true);
+    files.push({name:new Uint8Array(buf,p+46,len),method:v.getUint16(p+10,true),flag:v.getUint16(p+8,true),time:v.getUint32(p+12,true),crc:v.getUint32(p+16,true),size:v.getUint32(p+24,true),data:new Uint8Array(buf,from,v.getUint32(p+20,true))});
+    p+=46+len+v.getUint16(p+30,true)+v.getUint16(p+32,true);
+  }
+  const doc=files.find(f=>new TextDecoder().decode(f.name)===DOC);
+  let data=new Blob([doc.data]);
+  if(doc.method)data=await new Response(data.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();
+  const xml=new DOMParser().parseFromString(await data.text(),'application/xml');
+  /* 一行 = 一个段落，段内的换行也算一行 */
+  const lines=[],inPara=n=>{while((n=n.parentNode)&&n.nodeType===1)if(n.localName==='p'&&n.namespaceURI===WNS)return n;return null};
+  for(const para of xml.getElementsByTagNameNS(WNS,'p')){
+    if(inPara(para))continue;
+    let line={p:para,br:null,nodes:[]};
+    for(const n of para.getElementsByTagNameNS(WNS,'*')){
+      if(n.parentNode.localName!=='r'||inPara(n)!==para)continue;
+      if(n.localName==='t'||n.localName==='tab')line.nodes.push(n);
+      else if(n.localName==='br'&&!n.getAttributeNS(WNS,'type')){lines.push(line);line={p:para,br:n,nodes:[]}}
+    }
+    lines.push(line);
+  }
+  /* 一个段落都没有的空文档：补一个空段，不然打进去的字没处放 */
+  if(!lines.length){const p=xml.createElementNS(WNS,'w:p');xml.getElementsByTagNameNS(WNS,'body')[0].prepend(p);lines.push({p,br:null,nodes:[]})}
+  lines.forEach(l=>l.text=l.nodes.map(n=>n.localName==='t'?n.textContent.replace(/[\r\n]/g,' '):'\t').join(''));
+  return {files,doc,xml,lines};
+}
+/* 只改动过的地方：没动的段落原样不碰，改过的段落只换掉不同的那几个字 */
+function editDocx({xml,lines},text){
+  const next=text.split('\n'),el=n=>xml.createElementNS(WNS,'w:'+n);
+  const touched=new Set();
+  const setText=(t,s)=>{t.textContent=s;t.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');touched.add(t)};
+  const newRun=(line,s)=>{
+    const r=el('r'),t=el('t'),old=line.p.getElementsByTagNameNS(WNS,'rPr');
+    const pr=[...old].find(n=>n.parentNode.localName==='r');if(pr)r.append(pr.cloneNode(true));
+    setText(t,s);r.append(t);return r;
+  };
+  const change=(line,s)=>{
+    const o=line.text;let a=0,b=0;
+    while(a<o.length&&a<s.length&&o[a]===s[a])a++;
+    while(b<o.length-a&&b<s.length-a&&o[o.length-1-b]===s[s.length-1-b])b++;
+    const end=o.length-b;let ins=s.slice(a,s.length-b),at=0;
+    /* 插入点旁边没有文字节点（空行、制表符中间）时，就地补一个，免得新字跑到段尾 */
+    let to0=0,prev=null,found=false;
+    for(const n of line.nodes){
+      const from=to0;to0+=n.localName==='t'?n.textContent.length:1;
+      if(n.localName==='t'&&from<=a&&a<=to0){found=true;break}
+      if(to0<=a)prev=n;
+    }
+    if(ins&&!found){
+      const t=el('t');setText(t,ins);ins='';
+      const br=[...line.p.getElementsByTagNameNS(WNS,'br')].find(n=>n.parentNode.localName==='r'&&!n.getAttributeNS(WNS,'type'));
+      if(prev)prev.after(t);
+      else if(line.br)line.br.after(t);
+      else if(line.nodes.length)line.nodes[0].before(t);
+      else if(br)br.before(t);
+      else{const r=newRun(line,'');r.lastChild.replaceWith(t);line.p.append(r)}
+    }
+    for(const n of line.nodes){
+      const str=n.localName==='t'?n.textContent:'\t',from=at,to=at+=str.length;
+      if(n.localName!=='t'){if(from>=a&&to<=end)n.remove();continue}
+      const here=ins&&from<=a&&a<=to;
+      if(here||(from<end&&to>a)){setText(n,str.slice(0,Math.max(a-from,0))+(here?ins:'')+str.slice(Math.max(end-from,0)));if(here)ins=''}
+    }
+  };
+  /* 同一段里下一个还没删掉的换行 */
+  const after=(i,p)=>lines.slice(i+1).find(l=>l.p===p&&l.br.parentNode);
+  const remove=i=>{
+    const line=lines[i],p=line.p;
+    line.nodes.forEach(n=>n.remove());
+    if(line.br)return line.br.remove();
+    const nx=after(i,p);
+    if(nx)return nx.br.remove();
+    const keep=['drawing','pict','object','sectPr','fldChar','footnoteReference'].some(n=>p.getElementsByTagNameNS(WNS,n).length);
+    const cell=p.parentNode.localName==='tc'&&[...p.parentNode.children].filter(n=>n.localName==='p').length<2;
+    if(!keep&&!cell)p.remove();
+  };
+  /* 找出哪些行没变 */
+  const n=lines.length,m=next.length;let head=0,tail=0;
+  while(head<n&&head<m&&lines[head].text===next[head])head++;
+  while(tail<n-head&&tail<m-head&&lines[n-1-tail].text===next[m-1-tail])tail++;
+  const h=n-head-tail,w=m-head-tail,L=Array.from({length:h+1},()=>new Int32Array(w+1));
+  for(let i=h-1;i>=0;i--)for(let j=w-1;j>=0;j--)L[i][j]=lines[head+i].text===next[head+j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const hunks=[];
+  for(let i=0,j=0,open=null;i<h||j<w;){
+    if(i<h&&j<w&&lines[head+i].text===next[head+j]){i++;j++;open=null;continue}
+    if(!open)hunks.push(open={i:head+i,old:0,add:[]});
+    if(j>=w||(i<h&&L[i+1][j]>=L[i][j+1])){open.old++;i++}else{open.add.push(next[head+j]);j++}
+  }
+  /* 从后往前改，前面的位置不受影响 */
+  hunks.reverse().forEach(({i,old,add})=>{
+    const same=Math.min(old,add.length);
+    for(let k=old-1;k>=same;k--)remove(i+k);
+    const rest=add.slice(same);
+    if(rest.length){
+      const k=i+same-1,line=lines[Math.max(k,0)];
+      const nx=k>=0&&after(k,line.p);
+      if(nx){
+        /* 直接插在下一个换行前面：同一个文字块里前后都有字时顺序也对 */
+        rest.forEach(s=>{const t=el('t');setText(t,s);nx.br.before(el('br'),t)});
+      }else{
+        const made=rest.map(s=>{
+          const p=el('p'),pr=[...line.p.children].find(c=>c.localName==='pPr');
+          if(pr){const c=pr.cloneNode(true);[...c.getElementsByTagNameNS(WNS,'sectPr')].forEach(x=>x.remove());p.append(c)}
+          p.append(newRun(line,s));return p;
+        });
+        if(k<0)line.p.before(...made);else line.p.after(...made);
+      }
+    }
+    for(let k=same-1;k>=0;k--)change(lines[i+k],add[k]);
+  });
+  /* 打进去的制表符换成 Word 自己的制表符 */
+  touched.forEach(t=>{
+    if(!t.textContent.includes('\t'))return;
+    t.textContent.split('\t').forEach((s,i)=>{
+      if(i)t.before(el('tab'));
+      if(s){const n=el('t');setText(n,s);t.before(n)}
+    });
+    t.remove();
+  });
+}
+const crc=b=>{let c=~0;for(const x of b){c^=x;for(let k=0;k<8;k++)c=c>>>1^(0xedb88320&-(c&1))}return ~c>>>0};
+async function packDocx({files,doc,xml},type){
+  let s=new XMLSerializer().serializeToString(xml);
+  if(!s.startsWith('<?xml'))s='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+s;
+  const raw=new TextEncoder().encode(s);
+  doc.size=raw.length;doc.crc=crc(raw);doc.method=window.CompressionStream?8:0;
+  doc.data=doc.method?new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()):raw;
+  const out=[],dir=[];let at=0,dirSize=0;
+  const head=(len,sig)=>{const v=new DataView(new ArrayBuffer(len));v.setUint32(0,sig,true);return v};
+  const common=(v,o,f)=>{v.setUint16(o,20,true);v.setUint16(o+2,f.flag&~8,true);v.setUint16(o+4,f.method,true);v.setUint32(o+6,f.time,true);v.setUint32(o+10,f.crc,true);v.setUint32(o+14,f.data.length,true);v.setUint32(o+18,f.size,true);v.setUint16(o+22,f.name.length,true)};
+  for(const f of files){
+    const l=head(30,0x04034b50),c=head(46,0x02014b50);
+    common(l,4,f);common(c,6,f);c.setUint16(4,20,true);c.setUint32(42,at,true);
+    out.push(l,f.name,f.data);dir.push(c,f.name);
+    at+=30+f.name.length+f.data.length;dirSize+=46+f.name.length;
+  }
+  const end=head(22,0x06054b50);
+  end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,dirSize,true);end.setUint32(16,at,true);
+  return new Blob([...out,...dir,end],{type});
+}
+/* JSON 世界书：按条目显示成「━━━ 标题」加正文；保存时只改标题和正文，别的设置原样留着。认不出条目的就按原文显示 */
+function openJson(raw,type){
+  let data,list;
+  try{data=JSON.parse(raw);list=Array.isArray(data)?[...data]:Object.values(data.entries||(data.character_book||data.data.character_book).entries)}catch(e){return null}
+  const bodyKey=x=>x&&typeof x.content==='string'?'content':x&&typeof x.body==='string'?'body':'';
+  if(!list.length||!list.every(bodyKey))return null;
+  list.sort((a,b)=>(a.displayIndex||0)-(b.displayIndex||0));
+  const MARK='━━━ ',titleKey=x=>typeof x.comment==='string'?'comment':'name',titleOf=x=>String(x[titleKey(x)]||'');
+  /* 世界书条目多一行设置：【常驻】或【触发词：…】【优先级 n】【深度 n】 */
+  const lt=Array.isArray(data)&&list.every(x=>x.bindings);
+  const set=lt||list.every(x=>'constant' in x||'key' in x||'keys' in x);
+  const keyName=x=>lt?'keywords':'key' in x?'key':'keys';
+  const orderName=x=>typeof x.order==='number'?'order':typeof x.insertion_order==='number'?'insertion_order':'';
+  const deep=x=>x.extensions&&typeof x.extensions.depth==='number'?x.extensions:x;
+  const isOn=x=>lt?x.trigger!=='keyword':!!x.constant;
+  const words=x=>[].concat(x[keyName(x)]||[]).join('，');
+  const rows=set?list.map(x=>({
+    title:()=>titleOf(x),
+    read:()=>({on:isOn(x),words:words(x),order:!lt&&orderName(x)?x[orderName(x)]:null,depth:typeof deep(x).depth==='number'?deep(x).depth:null}),
+    write:v=>{
+      if(v.on!==isOn(x)){
+        if(!lt)x.constant=v.on;
+        else if(v.on)delete x.trigger;
+        else x.trigger='keyword';
+      }
+      if(!v.on&&(v.words!==words(x)||(lt&&!x.keywords)))x[keyName(x)]=splitKeys(v.words);
+      if(v.order!==null)x[orderName(x)]=v.order;
+      if(v.depth!==null)deep(x).depth=v.depth;
+    }
+  })):null;
+  /* 标题带换行、正文自带标记行时，分条显示会认错，按原文显示 */
+  if(list.some(x=>/[\r\n]/.test(titleOf(x))||('\n'+x[bodyKey(x)]).includes('\n'+MARK)))return null;
+  const text=list.map(x=>MARK+titleOf(x)+'\n'+x[bodyKey(x)].replace(/\r\n?/g,'\n')).join('\n\n');
+  const save=t=>{
+    const parts=('\n'+t).split('\n'+MARK).slice(1);
+    if(parts.length!==list.length||!t.startsWith(MARK))throw {tip:'没有存上：「━━━」开头的标题行不能增减，原文件没动'};
+    parts.forEach((part,i)=>{
+      const x=list[i],n=part.indexOf('\n'),title=n<0?part:part.slice(0,n);
+      let body=n<0?'':part.slice(n+1);
+      if(i<parts.length-1)body=body.replace(/\n$/,'');
+      if(title!==titleOf(x))x[titleKey(x)]=title;
+      if(body!==x[bodyKey(x)].replace(/\r\n?/g,'\n'))x[bodyKey(x)]=body;
+    });
+    const indent=(raw.match(/\n([ \t]+)\S/)||[])[1];
+    return new Blob([JSON.stringify(data,null,indent)],{type});
+  };
+  return {text,save,rows};
+}
+/* 读出可以编辑的文字，save 把改好的文字变回原来的文件格式 */
+async function openText(x){
+  if(/\.docx$/i.test(x.name)){
+    const d=await openDocx(x.file);
+    return {text:d.lines.map(l=>l.text).join('\n'),save:t=>{editDocx(d,t);return packDocx(d,x.file.type)}};
+  }
+  const raw=decode(await x.file.arrayBuffer()),crlf=raw.includes('\r\n');
+  const json=/\.json$/i.test(x.name)&&openJson(raw,x.file.type);
+  if(json)return json;
+  return {text:raw.replace(/\r\n?/g,'\n'),save:t=>new Blob([crlf?t.replace(/\n/g,'\r\n'):t],{type:x.file.type})};
+}
+const peeks=new WeakMap();
+function peek(x){
+  if(!peeks.has(x.file))peeks.set(x.file,openText(x).then(d=>d.text.slice(0,1200),()=>{peeks.delete(x.file);return ''}));
+  return peeks.get(x.file);
+}
+/* 长文件名分两行，中间省略，保留后缀 */
+function short(name){
+  const c=Array.from(name);if(c.length<=9)return name;
+  const d=c.indexOf('—'),at=d>0&&d<=8?d:7,rest=c.slice(at);
+  return c.slice(0,at).join('')+'\n'+(rest.length>9?(d>0&&d<=8?'——':'')+'…'+c.slice(-6).join(''):rest.join(''));
+}
+/* 有些内置浏览器不给用 clipboard，退回旧办法 */
+async function copy(text){
+  try{await navigator.clipboard.writeText(text);return true}catch(e){}
+  const t=document.createElement('textarea');t.value=text;t.readOnly=true;t.style.cssText='position:fixed;opacity:0';
+  document.body.append(t);t.select();t.setSelectionRange(0,text.length);
+  const ok=document.execCommand('copy');t.remove();return ok;
+}
+/* 长按 Library：选当前分区里看哪个标签 */
+const tagsHere=()=>[...new Set(ITEMS.filter(x=>x.sec===LIBS[cur]).flatMap(x=>x.tags||[]))];
+function openTags(){
+  clearTimeout(closing);
+  $('sheet').onpointerdown=null;
+  $('sheet').setAttribute('aria-label','选择标签');
+  $('mask').classList.remove('compose');
+  $('sheet').innerHTML='<div class="top"><div class="shd"><h2>Choose Tag</h2><button type="button" class="cancel">取消</button><button type="button" class="save">完成</button></div></div><div class="picks"></div>';
+  const q=s=>$('sheet').querySelector(s);
+  const all=['',...tagsHere()];
+  all.forEach((t,i)=>{
+    const b=document.createElement('button');b.type='button';
+    b.className='to'+(i<all.length-1?' t1':'')+(t===only?' now':'');
+    b.textContent=t||'全部';
+    const num=document.createElement('span');
+    num.textContent=ITEMS.filter(x=>x.sec===LIBS[cur]&&(!t||(x.tags||[]).includes(t))).length;
+    b.append(num);
+    /* 长按松手时带出的那一下点击不算数 */
+    let down=false;
+    b.onpointerdown=()=>down=true;
+    b.onclick=e=>{if(!down&&e.detail)return;only=t;close();render();scrollTo(0,0)};
+    q('.picks').append(b);
+  });
+  q('.cancel').onclick=q('.save').onclick=close;
+  $('mask').hidden=false;
+}
+let holdT,held=false,holdX,holdY;
+const lib=tabs[0],unhold=()=>clearTimeout(holdT),tapLib=lib.onclick;
+lib.onpointerdown=e=>{
+  held=false;holdX=e.clientX;holdY=e.clientY;unhold();
+  holdT=setTimeout(()=>{held=true;mark(lib);render();scrollTo(0,0);openTags()},500);
+};
+lib.onpointermove=e=>{if(Math.hypot(e.clientX-holdX,e.clientY-holdY)>10)unhold()};
+lib.onpointerup=lib.onpointercancel=lib.onpointerleave=unhold;
+lib.oncontextmenu=e=>e.preventDefault();
+lib.onclick=e=>{if(held){held=false;return}tapLib(e)};
+function decode(buf){
+  const [a,b]=new Uint8Array(buf),wide=a===255&&b===254?'utf-16le':a===254&&b===255?'utf-16be':'';
+  try{return new TextDecoder(wide||'utf-8',{fatal:true}).decode(buf)}catch(e){return new TextDecoder('gb18030').decode(buf)}
+}
+/* 世界书：整个文件原样存下来，导出时拿回原文件 */
+const size=n=>n<1024?n+' B':n<1048576?Math.round(n/1024)+' KB':(n/1048576).toFixed(1)+' MB';
+/* 能调出系统分享就用分享（可存到「文件」），不行就直接下载 */
+function send(x){
+  const f=new File([x.file],x.name,{type:x.file.type});
+  const down=()=>{
+    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=x.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  };
+  if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]}).catch(e=>{if(e.name!=='AbortError')down()});
+  down();
+}
+/* 整体备份：分区和全部内容存成一个文件，字体和世界书的原文件也装在里面 */
+const toText=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.slice(r.result.indexOf(',')+1));r.onerror=()=>no(r.error);r.readAsDataURL(blob)});
+/* 导出用分块格式：一次只在内存里放几兆 */
+async function writeParts(pass){
+  const list=[...ITEMS],libs=LIBS.slice(1),enc=new TextEncoder();
+  async function* plain(){
+    const json=v=>{const b=enc.encode(JSON.stringify(v));return [u32(b.length),b]};
+    yield* json({app:'collection-backup',libs,count:list.length});
+    for(const {sec,body,ts,fav,tags,name,file,rules,site} of list){
+      yield* json({sec,body,ts,fav,tags,name,rules,site,file:file&&{type:file.type,size:file.size}});
+      if(file)for(let o=0;o<file.size;o+=PART)yield await bytesOf(file.slice(o,o+PART));
+    }
+  }
+  const zip=window.CompressionStream?2:0;
+  let stream=flow(plain()),key=null;
+  if(zip)stream=stream.pipeThrough(new CompressionStream('gzip'));
+  const out=['CBK2',new Uint8Array([zip|(pass?1:0)])];
+  if(pass){const salt=crypto.getRandomValues(new Uint8Array(16));out.push(salt);key=await keyFrom(pass,salt)}
+  let held=[],len=0,i=0;
+  const put=async last=>{
+    let b=await bytesOf(new Blob(held));held=[];len=0;
+    if(key){
+      const iv=crypto.getRandomValues(new Uint8Array(12));
+      b=new Uint8Array(await new Blob([iv,await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:tag(i,last)},key,b)]).arrayBuffer());
+    }
+    i++;out.push(new Blob([u32(b.length),new Uint8Array([last]),b]));
+  };
+  const r=stream.getReader();
+  for(;;){
+    const {done,value}=await r.read();
+    if(done)break;
+    held.push(value);len+=value.length;
+    if(len>=PART)await put(0);
+  }
+  await put(1);
+  return new Blob(out,{type:'application/octet-stream'});
+}
+/* 开着云备份就用云备份密码加密导出 */
+let ready=null;
+function unready(){if(ready){ready=null;$('out').textContent='导出备份'}}
+$('out').onclick=async()=>{
+  if(ready){const x=ready;unready();return send(x)}
+  if(!db)return alert('读不到保存的内容，现在导不出备份');
+  const b=$('out');b.disabled=true;b.textContent='正在导出…';
+  try{
+    const d=new Date(),two=n=>String(n).padStart(2,'0');
+    const name='储存工具备份'+d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())+'.';
+    const c=await cloudRead();
+    const out={name:name+'backup',file:await writeParts(c&&c.pass)};
+    /* 加密花的时间长了，系统不让直接弹分享菜单，要再点一下 */
+    if(navigator.userActivation&&!navigator.userActivation.isActive){ready=out;b.disabled=false;b.textContent='保存备份文件';return}
+    await send(out);
+  }catch(e){alert('导出失败，稍后再试')}
+  b.disabled=false;b.textContent='导出备份';
+};
+/* 分块备份 CBK2：开头 4 字节 + 标记 1 字节（1 加密，2 压缩）+ 盐 16（加密时），
+   后面一块一块：长度 4 + 是否末块 1 + 内容（加密时是 iv 12 + 密文）。
+   拼起来解压后是：[长度 4][JSON] 打头，每条内容 [长度 4][JSON][文件原始字节] */
+const PART=4*1048576;
+const u32=n=>{const b=new Uint8Array(4);new DataView(b.buffer).setUint32(0,n);return b};
+const num=b=>new DataView(b.buffer,b.byteOffset,4).getUint32(0);
+const tag=(i,last)=>new Uint8Array([...u32(i),last]);
+const bytesOf=async b=>new Uint8Array(await b.arrayBuffer());
+/* 一次给一块的数据流 */
+const flow=gen=>new ReadableStream({async pull(c){const {done,value}=await gen.next();if(done)c.close();else c.enqueue(value)}});
+function puller(stream){
+  const r=stream.getReader();let buf=new Uint8Array(0);
+  const some=async max=>{
+    while(!buf.length){const {done,value}=await r.read();if(done)return null;buf=value}
+    const out=buf.subarray(0,max);buf=buf.subarray(out.length);return out;
+  };
+  const exact=async n=>{const out=new Uint8Array(n);for(let at=0;at<n;){const c=await some(n-at);if(!c)throw 0;out.set(c,at);at+=c.length}return out};
+  return {some,exact};
+}
+async function readParts(file,pass){
+  const flags=(await bytesOf(file.slice(4,5)))[0];
+  let at=5,key=null;
+  if(flags&1){key=await keyFrom(pass,await bytesOf(file.slice(5,21)));at=21}
+  async function* frames(){
+    for(let i=0;;i++){
+      const h=await bytesOf(file.slice(at,at+5));
+      if(h.length<5)throw {tip:'备份文件不完整'};
+      const len=num(h),last=h[4];
+      let b=await bytesOf(file.slice(at+5,at+5+len));
+      if(b.length<len)throw {tip:'备份文件不完整'};
+      at+=5+len;
+      if(key)try{b=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12),additionalData:tag(i,last)},key,b.subarray(12)))}
+        catch(e){throw {tip:'密码不对，或者文件损坏了'}}
+      yield b;
+      if(last)return;
+    }
+  }
+  let stream=flow(frames());
+  if(flags&2)stream=stream.pipeThrough(new DecompressionStream('gzip'));
+  const p=puller(stream),json=async()=>JSON.parse(new TextDecoder().decode(await p.exact(num(await p.exact(4)))));
+  const head=await json();
+  check(head);
+  const items=[];
+  for(let i=0;i<head.count;i++){
+    const m=await json(),info=m.file;
+    let blob;
+    if(info){
+      const parts=[];
+      for(let left=info.size;left>0;){const c=await p.some(left);if(!c)throw {tip:'备份文件不完整'};parts.push(new Blob([c]));left-=c.length}
+      blob=new Blob(parts,{type:info.type});
+    }
+    items.push(entry(m,blob));
+  }
+  if(await p.some(1))throw 0;
+  return {libs:[...new Set(head.libs)],items};
+}
+const str=v=>typeof v==='string';
+function check(head){if(head.app!=='collection-backup'||!head.libs.length||!head.libs.every(str))throw 0}
+function entry({sec,body,ts,fav,tags,name,rules,site},file){
+  if(!str(sec)||!str(body)||(file&&!str(name)))throw 0;
+  const x={sec,body,ts,fav,tags,name,rules,site};
+  if(file)x.file=file;
+  return x;
+}
+/* 旧格式（一整个 JSON）：边读边切，一次只解析一条 */
+async function unpack(file){
+  const r=file.stream().pipeThrough(new TextDecoderStream()).getReader();
+  const MARK='"items":[',items=[];
+  let head=null,pre='',pieces=[],depth=0,inStr=false,skip=false,ended=false,tail='';
+  for(;;){
+    let {done,value:t}=await r.read();
+    if(done)break;
+    if(!head){
+      pre+=t;
+      const i=pre.indexOf(MARK);
+      if(i<0){if(pre.length>1048576)throw 0;continue}
+      head=JSON.parse(pre.slice(0,i+MARK.length)+']}');check(head);
+      t=pre.slice(i+MARK.length);pre='';
+    }
+    if(ended){tail+=t;continue}
+    let from=0,i=0;
+    if(skip&&t.length){skip=false;i=1}
+    const out=/["{}\]]/g,inn=/["\\]/g;
+    while(i<t.length){
+      const re=inStr?inn:out;re.lastIndex=i;
+      const m=re.exec(t);
+      if(!m)break;
+      const c=m[0];i=m.index+1;
+      if(inStr){if(c==='"')inStr=false;else if(i<t.length)i++;else skip=true}
+      else if(c==='"')inStr=true;
+      else if(c==='{'){if(!depth++)from=m.index}
+      else if(c==='}'){
+        if(!--depth){
+          pieces.push(t.slice(from,i));
+          const d=JSON.parse(pieces.join(''));pieces=[];
+          items.push(entry(d,d.file&&fromText(d.file)));
+        }
+      }else if(!depth){ended=true;tail=t.slice(i);break}
+    }
+    if(depth)pieces.push(t.slice(from));
+  }
+  if(!head||!ended||tail.trim()!=='}')throw 0;
+  return {libs:[...new Set(head.libs)],items};
+}
+function fromText({type,data}){
+  const s=atob(data),b=new Uint8Array(s.length);
+  for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);
+  return new Blob([b],{type});
+}
+/* 加进现有内容：和手机里一模一样的跳过；返回要新增的那些。文件用指纹比，不把原文留在内存里 */
+async function fresh(items){
+  const mark=async f=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('');
+  const sign=async x=>JSON.stringify([x.ts,x.sec,x.body,x.name||'',x.site||0,x.file?await mark(x.file):0]);
+  const have=new Set();
+  for(const x of ITEMS)have.add(await sign(x));
+  const add=[];
+  for(const x of items)if(!have.has(await sign(x)))add.push(x);
+  return add;
+}
+function restore(data,add){
+  if(add){
+    data.libs.forEach(n=>{if(!LIBS.includes(n))LIBS.push(n)});
+    /* 每条靠收录时间认，撞上了就错开一点；按时间插进去，原来的顺序不动 */
+    const used=new Set(ITEMS.map(x=>x.ts));
+    add.forEach(x=>{
+      while(used.has(x.ts))x.ts++;
+      used.add(x.ts);
+      const i=ITEMS.findIndex(y=>y.ts<x.ts);
+      ITEMS.splice(i<0?ITEMS.length:i,0,x);
+    });
+    const name=LIBS[cur];sink();cur=LIBS.indexOf(name);
+  }else{
+    LIBS.splice(1,LIBS.length,...data.libs);ITEMS.splice(0,ITEMS.length,...data.items);
+    sink();cur=1;only='';
+  }
+  adopt();persist();render();
+}
+/* 选完备份文件后：选怎么导入，点「完成」才动手 */
+function openImport(data,add,after){
+  clearTimeout(closing);
+  $('sheet').onpointerdown=null;
+  $('sheet').setAttribute('aria-label','导入备份');
+  $('mask').classList.remove('compose');
+  $('sheet').innerHTML='<div class="top"><div class="shd"><h2>Import Backup</h2><button type="button" class="cancel">取消</button><button type="button" class="save" disabled>完成</button></div></div><div class="picks"></div>';
+  const q=s=>$('sheet').querySelector(s);
+  let merge;
+  const rows=[['整个替换',data.items.length,false],['加进现有内容',ITEMS.length+add.length,true]].map(([label,n,value],i)=>{
+    const b=document.createElement('button');b.type='button';b.className='to'+(i?'':' t1');b.textContent=label;
+    b.append(Object.assign(document.createElement('span'),{textContent:'导入后 '+n+' 条'}));
+    b.onclick=()=>{merge=value;rows.forEach(r=>r.classList.toggle('now',r===b));q('.save').disabled=false};
+    q('.picks').append(b);return b;
+  });
+  q('.cancel').onclick=close;
+  q('.save').onclick=()=>{restore(data,merge?add:null);close();if(after)after()};
+  $('mask').hidden=false;
+}
+$('in').onclick=()=>{if(!db)return alert('读不到保存的内容，现在不能导入');$('infile').click()};
+$('infile').onchange=async()=>{
+  const f=$('infile').files[0];if(!f)return;
+  $('infile').value='';
+  const bad=()=>alert('这个文件读不出来，或者不是本工具导出的备份');
+  const row=$('in'),busy=on=>{row.disabled=on;row.textContent=on?'正在读取…':'导入备份'};
+  let data,add,open;
+  busy(true);
+  try{
+    const magic=await f.slice(0,4).text();
+    if(magic==='CBK1')open=async pass=>unpack(await unseal(await f.arrayBuffer(),pass));
+    else if(magic==='CBK2'&&(await bytesOf(f.slice(4,5)))[0]&1)open=pass=>readParts(f,pass);
+    else{data=magic==='CBK2'?await readParts(f):await unpack(f);add=await fresh(data.items)}
+  }catch(e){busy(false);return bad()}
+  if(!open){busy(false);return openImport(data,add)}
+  const go=async pass=>{const d=await open(pass);return [d,await fresh(d.items)]};
+  /* 先用本机记着的云备份密码试，打不开再问 */
+  const c=await cloudRead();
+  if(c&&c.pass)try{const r=await go(c.pass);busy(false);return openImport(...r)}catch(e){}
+  busy(false);
+  askPass(go);
+};
+function askPass(open,after){
+  clearTimeout(closing);
+  $('sheet').onpointerdown=null;
+  $('sheet').setAttribute('aria-label','导入备份');
+  $('mask').classList.add('compose');
+  $('sheet').innerHTML='<div class="top"><div class="shd"><h2>Import Backup</h2><button type="button" class="cancel">取消</button><button type="button" class="save">完成</button></div>'
+    +'<div class="to t1 sf"><span>密码:</span><input class="pass secret" aria-label="备份密码" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><button type="button" class="act show">显示</button></div></div><div class="picks"></div>';
+  const q=s=>$('sheet').querySelector(s);
+  const pass=q('.pass'),save=q('.save');
+  pass.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)pass.blur()};
+  q('.show').onclick=e=>e.target.textContent=pass.classList.toggle('secret')?'显示':'隐藏';
+  q('.cancel').onclick=close;
+  save.onclick=async()=>{
+    if(!pass.value)return;
+    save.disabled=true;
+    try{const r=await open(pass.value);if(save.isConnected&&!$('mask').hidden)openImport(...r,after)}
+    catch(e){alert(e&&e.tip||'这个文件读不出来')}
+    save.disabled=false;
+  };
+  $('mask').hidden=false;
+}
+/* 云备份：内容在手机上用密码加密，再传到 GitHub 的私有仓库。
+   令牌和密码只记在本机（和内容分开放，不进备份文件） */
+const CLOUD_FILE='collection.backup',CLOUD_PART=20*1048576,CLOUD_WAIT=20000;
+/* 仓库累计快到 5GB 就换新仓库（删掉的旧文件也算在历史里） */
+const REPO_MAX=5120*1048576,REPO_NAME='collection-backup';
+let progress='';
+let cloud=null,cloudTimer,cloudBusy=false,cloudAgain=null,restoring=false;
+const kv=(mode,run)=>new Promise((ok,no)=>{const t=db.transaction('kv',mode),r=run(t.objectStore('kv'));t.oncomplete=()=>ok(r.result);t.onabort=()=>no(t.error)});
+/* 令牌和密码加密后再存；钥匙由浏览器保管，读不出原文 */
+async function lockKey(){
+  const get=()=>kv('readonly',o=>o.get('lock'));
+  let k=await get();
+  if(k)return k;
+  k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  /* 两个页面同时生成时，只认先存进去的那把 */
+  try{await kv('readwrite',o=>o.add(k,'lock'))}catch(e){}
+  return get();
+}
+async function cloudRead(){
+  const c=await kv('readonly',o=>o.get('cloud'));
+  if(!c)return cloud=null;
+  const {lock,...rest}=c;
+  /* 以前没加密的设置直接读，下次保存时就加密了 */
+  if(!lock)return cloud=rest;
+  try{
+    const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:lock.iv},await lockKey(),lock.data);
+    return cloud={...rest,...JSON.parse(new TextDecoder().decode(text))};
+  }catch(e){return cloud=null}
+}
+async function cloudWrite(){
+  if(!cloud)return kv('readwrite',o=>o.delete('cloud'));
+  const {token,pass,...rest}=cloud,iv=crypto.getRandomValues(new Uint8Array(12));
+  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},await lockKey(),new TextEncoder().encode(JSON.stringify({token,pass})));
+  return kv('readwrite',o=>o.put({...rest,lock:{iv,data}},'cloud'));
+}
+function cloudPaint(){
+  const t=!cloud?'未开启':cloudBusy?'正在备份'+(progress||'…'):cloud.error||cloud.warn||(cloud.at?'上次 '+when(cloud.at):'还没备份');
+  $('cloud').querySelector('span').textContent=t;
+  const s=document.querySelector('.cloudstate');if(s)s.textContent=t;
+  const c=document.querySelector('.cover');if(c)c.hidden=!(cloud&&cloud.conflict);
+  /* 冲突时把两边摆出来 */
+  const other=cloud&&cloud.conflict&&cloud.other;
+  document.querySelectorAll('.side').forEach((n,i)=>{
+    n.hidden=!other;if(!other)return;
+    const newest=ITEMS.reduce((m,x)=>Math.max(m,x.ts||0),0);
+    n.querySelector('span').textContent=i
+      ?ITEMS.length+' 条'+(newest?'，最新收录 '+when(newest):'')
+      :(other.count===undefined?'密码不同，条数读不出':other.count+' 条')+(other.at?'，'+when(other.at)+' 备份':'');
+  });
+}
+const when=n=>{const d=new Date(n),two=v=>String(v).padStart(2,'0');return (d.getMonth()+1)+'月'+d.getDate()+'日 '+two(d.getHours())+':'+two(d.getMinutes())};
+const sleep=n=>new Promise(ok=>setTimeout(ok,n));
+/* 断网、限流、仓库忙：等一下再试，试 4 次 */
+async function gh(c,path,opt={},accept='application/vnd.github+json'){
+  for(let i=1;;i++){
+    let r;
+    try{r=await fetch('https://api.github.com'+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+c.token,Accept:accept}})}
+    catch(e){if(i<4){await sleep(i*1000);continue}throw {tip:'连不上 GitHub'}}
+    const after=+r.headers.get('retry-after');
+    const limit=r.status===429||r.status===403&&(after>0||r.headers.get('x-ratelimit-remaining')==='0');
+    if((limit||r.status===409)&&i<4){await sleep(Math.min(after||i*2,60)*1000);continue}
+    if(r.status===401)throw {tip:'令牌失效或填错了'};
+    if(limit)throw {tip:'请求太频繁，过一会儿再备份'};
+    if(r.status===403)throw {tip:'令牌没有权限'};
+    return r;
+  }
+}
+/* GitHub 给文件内容算的版本号 */
+async function blobSha(blob){
+  const data=await new Blob(['blob '+blob.size+'\0',blob]).arrayBuffer();
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',data)),n=>n.toString(16).padStart(2,'0')).join('');
+}
+/* 仓库里现有的文件；空仓库返回空列表 */
+async function cloudList(c){
+  const r=await gh(c,'/repos/'+c.repo+'/contents/');
+  if(r.status===404){
+    if((await gh(c,'/repos/'+c.repo)).ok)return [];
+    throw {tip:'找不到这个仓库'};
+  }
+  if(!r.ok)throw {tip:'读取仓库失败'};
+  return r.json();
+}
+/* 换过的仓库：原来的名字后面接 2、3… */
+const baseOf=repo=>repo.replace(new RegExp('(/'+REPO_NAME+')\\d+$'),'$1');
+const seqOf=(repo,base)=>repo===base?1:repo.startsWith(base)&&/^\d+$/.test(repo.slice(base.length))?+repo.slice(base.length):0;
+async function series(c){
+  const base=c.base||baseOf(c.repo),found=[];
+  for(let page=1;page<=5;page++){
+    const r=await gh(c,'/user/repos?per_page=100&page='+page);
+    if(!r.ok)break;
+    const list=await r.json();
+    found.push(...list.map(x=>x.full_name).filter(n=>seqOf(n,base)));
+    if(list.length<100)break;
+  }
+  return [...new Set([...found,c.repo])].sort((a,b)=>seqOf(b,base)-seqOf(a,base));
+}
+/* 建下一个仓库；重名的如果是空的私有仓库就直接用 */
+async function nextRepo(c){
+  const base=c.base||baseOf(c.repo),short=base.split('/')[1];
+  for(let n=Math.max(seqOf(c.repo,base),1)+1,end=n+10;n<end;n++){
+    const r=await gh(c,'/user/repos',{method:'POST',body:JSON.stringify({name:short+n,private:true})});
+    if(r.ok)return {base,repo:(await r.json()).full_name};
+    if(r.status!==422)break;
+    const repo=base+n,info=await gh(c,'/repos/'+repo);
+    if(info.ok&&(await info.json()).private&&!(await cloudList({...c,repo})).length)return {base,repo};
+  }
+  throw {tip:'仓库快满了，令牌建不了新仓库'};
+}
+/* 这次再传 need 字节会不会超；超了换仓库。内容本身很大时放宽，免得每次都换 */
+async function makeRoom(c,need,total){
+  const r=await gh(c,'/repos/'+c.repo);
+  const used=Math.max(c.used||0,r.ok?((await r.json()).size||0)*1024:0);
+  c.used=used;c.warn='';
+  if(used+need<=Math.max(REPO_MAX,total*2))return false;
+  let next;
+  try{next=await nextRepo(c)}
+  /* 建不了就先接着用原来的，内容照样备份上 */
+  catch(e){c.warn='仓库快满了，令牌建不了新仓库';return false}
+  Object.assign(c,next,{sha:'',hash:'',pending:'',used:0});
+  return true;
+}
+/* 目录文件的版本号；还没有备份时是空 */
+const shaOf=list=>{const f=list.find(f=>f.name===CLOUD_FILE);return f?f.sha:''};
+async function cloudPut(c,name,blob,sha){
+  const r=await gh(c,'/repos/'+c.repo+'/contents/'+name,{method:'PUT',body:JSON.stringify({message:'backup',content:await toText(blob),sha:sha||undefined})});
+  if(r.ok)return (await r.json()).content.sha;
+  if(r.status===422||r.status===409){
+    /* 文件块重名就是传过了（列表装不下时会碰到） */
+    if(name.startsWith('part-'))return '';
+    /* 目录其实已经传上去了，只是上次没收到回应 */
+    const mine=await blobSha(blob);
+    if(shaOf(await cloudList(c))===mine)return mine;
+  }
+  throw {tip:'上传失败（'+r.status+'）'};
+}
+async function cloudGet(c,name){
+  /* c.ref：恢复以前的版本时，从那一次的记录里读 */
+  const r=await gh(c,'/repos/'+c.repo+'/contents/'+name+(c.ref?'?ref='+c.ref:''),{},'application/vnd.github.raw+json');
+  if(!r.ok)throw {tip:'下载失败'};
+  return r.arrayBuffer();
+}
+const hex=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+/* 每个文件算一次指纹就记住 */
+const prints=new WeakMap();
+async function print(file){
+  if(!prints.has(file))prints.set(file,await hex(await file.arrayBuffer()));
+  return prints.get(file);
+}
+async function partNames(pass,file){
+  const id=(await hex(new TextEncoder().encode(pass+'\n'+await print(file)))).slice(0,32);
+  return Array.from({length:Math.ceil(file.size/CLOUD_PART)},(v,i)=>'part-'+id+'-'+i);
+}
+/* 云端的样子：一个目录文件（全部文字和设置），字体和世界书原文件另外切成小块。
+   块的名字由内容和密码算出，传过的不再传，断了下次接着传 */
+async function cloudIndex(pass){
+  const libs=LIBS.slice(1),list=[...ITEMS],items=[],files=new Map();
+  for(const {sec,body,ts,fav,tags,name,file,rules,site} of list){
+    let ref;
+    if(file){
+      const parts=await partNames(pass,file);
+      ref={type:file.type,size:file.size,parts};
+      files.set(parts.join(),{file,parts});
+    }
+    items.push({sec,body,ts,fav,tags,name,rules,site,file:ref});
+  }
+  return {text:new TextEncoder().encode(JSON.stringify({app:'collection-cloud',libs,items})),files:[...files.values()]};
+}
+/* 云端内容变回条目；以前整份上传的旧备份也认 */
+async function cloudItems(c,step=()=>{}){
+  const plain=await unseal(await cloudGet(c,CLOUD_FILE),c.pass);
+  if(!(await plain.slice(0,40).text()).includes('collection-cloud'))return unpack(plain);
+  const data=JSON.parse(await plain.text());
+  check({...data,app:'collection-backup'});
+  const items=[],got=new Map();
+  /* 手机上已经有的文件不再下载 */
+  for(const x of ITEMS)if(x.file)got.set((await partNames(c.pass,x.file)).join(),x.file);
+  const need=new Map(data.items.filter(m=>m.file&&!got.has(m.file.parts.join())).map(m=>[m.file.parts.join(),m.file.parts.length]));
+  const total=[...need.values()].reduce((a,n)=>a+n,0);let done=0;
+  for(const m of data.items){
+    const info=m.file;
+    let file;
+    if(info){
+      const key=info.parts.join();
+      if(!got.has(key)){
+        const parts=[];
+        for(const name of info.parts){step(' '+(++done)+'/'+total);parts.push(await unseal(await cloudGet(c,name),c.pass))}
+        got.set(key,new Blob(parts));
+      }
+      file=got.get(key).slice(0,info.size,info.type);
+      if(file.size!==info.size)throw {tip:'云端备份不完整'};
+    }
+    items.push(entry(m,file));
+  }
+  return {libs:[...new Set(data.libs)],items};
+}
+const through=async(bytes,stream)=>new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+/* 算密钥很慢：同一个密码和盐只算一次 */
+const keys=new Map(),salts=new Map();
+function keyFrom(pass,salt){
+  const id=Array.from(salt).join()+'\n'+pass;
+  if(!keys.has(id))keys.set(id,derive(pass,salt).catch(e=>{keys.delete(id);throw e}));
+  return keys.get(id);
+}
+async function derive(pass,salt){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+/* 文件格式：CBK1 + 是否压缩 1 字节 + 盐 16 + iv 12 + 密文 */
+async function seal(bytes,pass){
+  const zip=window.CompressionStream?1:0;
+  if(zip)bytes=await through(bytes,new CompressionStream('gzip'));
+  /* 这次打开页面期间沿用同一个盐，每份的 iv 仍然各不相同 */
+  if(!salts.has(pass))salts.set(pass,crypto.getRandomValues(new Uint8Array(16)));
+  const salt=salts.get(pass),iv=crypto.getRandomValues(new Uint8Array(12));
+  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyFrom(pass,salt),bytes);
+  return new Blob([new TextEncoder().encode('CBK1'),new Uint8Array([zip]),salt,iv,data]);
+}
+async function unseal(buf,pass){
+  const b=new Uint8Array(buf);
+  if(new TextDecoder().decode(b.subarray(0,4))!=='CBK1')throw {tip:'云端那个文件不是本工具的备份'};
+  let out;
+  try{out=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(21,33)},await keyFrom(pass,b.subarray(5,21)),b.subarray(33)))}
+  catch(e){throw {tip:'密码不对，或者文件损坏了'}}
+  if(b[4])out=await through(out,new DecompressionStream('gzip'));
+  return new Blob([out]);
+}
+/* 备份记录：每传一次目录文件就有一条，新的在前 */
+async function commits(c,n){
+  const r=await gh(c,'/repos/'+c.repo+'/commits?path='+CLOUD_FILE+'&per_page='+n);
+  return r.ok?(await r.json()).map(x=>({ref:x.sha,at:Date.parse(x.commit.committer.date)})):[];
+}
+/* 可恢复的版本：最近 8 次，再往前每天留最后一次，最多 20 个 */
+async function versions(c){
+  const days=new Set();
+  return (await commits(c,100)).filter((v,i)=>{
+    const day=new Date(v.at).toDateString(),seen=days.has(day);days.add(day);
+    return i<8||!seen;
+  }).slice(0,20);
+}
+/* 看一眼云端那份：内容是不是和手机上一样、多少条、什么时候传的。密码不同就读不出条数 */
+async function look(c,text){
+  const [last]=await commits(c,1).catch(()=>[]);
+  const seen={at:last?last.at:0};
+  try{
+    const {app,libs,items}=JSON.parse(await (await unseal(await cloudGet(c,CLOUD_FILE),c.pass)).text());
+    seen.same=app==='collection-cloud'&&JSON.stringify({app,libs,items})===new TextDecoder().decode(text);
+    seen.count=items.length;seen.newest=items.reduce((n,x)=>Math.max(n,x.ts||0),0);
+  }catch(e){}
+  return seen;
+}
+function cloudSoon(wait=CLOUD_WAIT){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudUp(),wait)}
+/* manual：点了「立即备份」；cover：确认用手机上的盖掉云端；check：打开云备份页，重新看一眼云端 */
+async function cloudUp(manual,cover,check){
+  if(!db)return;
+  /* 正在下载云端内容时先不上传 */
+  if(restoring){cloudSoon();return}
+  if(cloudBusy){cloudAgain={manual:manual||!!(cloudAgain&&cloudAgain.manual),cover:cover||!!(cloudAgain&&cloudAgain.cover),check:check||!!(cloudAgain&&cloudAgain.check)};return}
+  clearTimeout(cloudTimer);cloudBusy=true;
+  let c;
+  try{
+    c=await cloudRead();
+    /* 手机上是空的时候不自动传，免得把云端的备份盖掉 */
+    const empty=!ITEMS.length&&!manual&&!cover;
+    if(!c||(empty&&!check))return;
+    cloudPaint();
+    /* 手机上是空的：只更新提示，不上传 */
+    if(empty){
+      const sha=shaOf(await cloudList(c));
+      c.conflict=!!sha&&sha!==c.sha;c.error=c.conflict?'云端有别的备份，需要处理':'';
+      c.other=c.conflict?await look(c,(await cloudIndex(c.pass)).text):null;return;
+    }
+    const {text,files}=await cloudIndex(c.pass);
+    const hash=await hex(text);
+    if(hash===c.hash&&!manual&&!cover&&!check&&!c.error)return;
+    let have=await cloudList(c);
+    let sha=shaOf(have);
+    /* 上次传完没来得及记下就被关掉了 */
+    if(sha&&sha===c.pending)c.sha=sha;
+    /* 上传中途关掉或改了云备份，马上停 */
+    const alive=async()=>{const n=await kv('readonly',o=>o.get('cloud'));if(!n||n.id!==c.id)throw {tip:''}};
+    /* 云端那份不是这台手机上次传的：停下来，让人决定 */
+    if(sha&&sha!==c.sha&&!cover){
+      const seen=await look(c,text);
+      if(!seen.same){c.other=seen;c.conflict=true;c.error='云端有别的备份，需要处理';return}
+      /* 两边内容一样：直接认下，不用人处理 */
+      c.sha=sha;c.hash=hash;c.at=seen.at||Date.now();
+    }
+    if(hash!==c.hash||sha!==c.sha||!sha||cover){
+      const pending=()=>{
+        const names=new Set(have.map(f=>f.name));
+        return files.flatMap(({file,parts})=>parts.map((name,i)=>({name,blob:file.slice(i*CLOUD_PART,(i+1)*CLOUD_PART)})).filter(p=>!names.has(p.name)));
+      };
+      let todo=pending();
+      const total=files.reduce((n,f)=>n+f.file.size,text.length);
+      await alive();
+      if(await makeRoom(c,todo.reduce((n,p)=>n+p.blob.size,text.length),total)){
+        cloud=c;await cloudWrite();
+        have=[];sha='';todo=pending();
+      }
+      for(const [i,p] of todo.entries()){
+        progress=' '+(i+1)+'/'+todo.length;cloudPaint();
+        const sealed=await seal(await bytesOf(p.blob),c.pass);
+        await alive();await cloudPut(c,p.name,sealed);c.used+=sealed.size;
+      }
+      /* 目录最后传：中途断了，云端原来那份还是完整的 */
+      const index=await seal(text,c.pass);
+      c.pending=await blobSha(index);await alive();cloud=c;await cloudWrite();
+      c.sha=await cloudPut(c,CLOUD_FILE,index,sha);c.at=Date.now();c.used+=index.size;
+      await alive();cloud=c;await cloudWrite();
+      /* 用不到的旧块删掉；删不掉也不影响这次备份 */
+      const keep=new Set(files.flatMap(f=>f.parts));
+      try{
+        for(const f of have)if(f.name.startsWith('part-')&&!keep.has(f.name))
+          await gh(c,'/repos/'+c.repo+'/contents/'+f.name,{method:'DELETE',body:JSON.stringify({message:'cleanup',sha:f.sha})});
+      }catch(e){}
+    }
+    c.hash=hash;c.error='';c.conflict=false;c.other=null;delete c.tooBig;
+  }catch(e){if(c)c.error=e&&e.tip||'备份失败'}
+  finally{
+    /* 期间被关掉或改过设置的，不把旧设置写回去 */
+    try{if(c){const now=await cloudRead();if(now&&now.id===c.id){cloud=c;await cloudWrite()}}}catch(e){}
+    cloudBusy=false;progress='';cloudPaint();
+    const next=cloudAgain;cloudAgain=null;
+    /* 忙的时候点过按钮的，接着照做；只是内容又改了的，等一下再传 */
+    if(next){if(next.manual||next.cover||next.check)cloudUp(next.manual,next.cover,next.check);else cloudSoon(1000)}
+  }
+}
+async function cloudDown(b,say,repo,ref){
+  const c=await cloudRead();
+  const from={...c,repo:repo||c.repo,ref};
+  while(cloudBusy)await sleep(300);
+  let sha,data;
+  const open=async pass=>{
+    restoring=true;
+    try{const d=await cloudItems({...from,pass},say);return [d,await fresh(d.items)]}
+    finally{restoring=false}
+  };
+  /* 点了「完成」导入才算认下云端这份；取消的话仍然不会自动盖掉它 */
+  const after=async()=>{
+    const n=await cloudRead();if(!n)return;
+    /* 换个编号，正在传的那一次就不会把旧状态写回来 */
+    n.id=Date.now();n.hash='';n.pending='';n.error='';n.conflict=false;n.other=null;
+    /* 恢复的是旧仓库：现在这个仓库里的先别自动盖掉 */
+    n.sha=from.repo===n.repo?sha:'';
+    await cloudWrite();cloudSoon(1000);
+  };
+  sha=shaOf(await cloudList(from));
+  if(!sha)throw {tip:'这个仓库里还没有备份'};
+  try{data=await open(c.pass)}
+  catch(e){
+    /* 旧仓库可能用的是以前的密码 */
+    if(!(e&&e.tip||'').startsWith('密码')||!b.isConnected||$('mask').hidden)throw e;
+    return askPass(open,after);
+  }
+  /* 下载要等一会儿，这期间页面关掉或换掉了就不弹导入页 */
+  if(!b.isConnected||$('mask').hidden)return;
+  openImport(...data,after);
+}
+/* 云备份设置页：一项一行，和网站页一样 */
+async function openCloud(){
+  if(!db)return alert('读不到保存的内容，现在不能设置云备份');
+  await cloudRead();
+  clearTimeout(closing);
+  $('sheet').onpointerdown=null;
+  $('sheet').setAttribute('aria-label','云备份');
+  $('mask').classList.add('compose');
+  const old=cloud;
+  const row=(label,inner)=>'<div class="to t1 sf"><span>'+label+':</span>'+inner+'</div>';
+  const input=(cls,label)=>'<input class="'+cls+'" aria-label="'+label+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">';
+  const act=(cls,text)=>'<button type="button" class="act '+cls+'">'+text+'</button>';
+  $('sheet').innerHTML='<div class="top"><div class="shd"><h2>Cloud Backup</h2><button type="button" class="cancel">取消</button><button type="button" class="save">完成</button></div>'
+    +row('令牌',input('token secret','令牌')+act('paste','粘贴'))
+    +row('仓库','<span class="chip"><em></em><select aria-label="备份仓库"></select></span>')
+    +row('密码',input('pass secret','加密密码')+act('show','显示')+act('paste','粘贴'))
+    +'<div class="to'+(old?' t1':'')+'">状态: <span class="cloudstate"></span></div>'
+    +'<div class="to t1 side" hidden>云端: <span></span></div><div class="to t1 side" hidden>手机: <span></span></div></div><div class="picks"></div>';
+  const q=s=>$('sheet').querySelector(s);
+  const token=q('.token'),pass=q('.pass'),sel=q('select'),em=q('.chip em');
+  if(old){token.value=old.token;pass.value=old.pass}
+  const NEW=REPO_NAME;
+  const repos=(list,now)=>{
+    sel.replaceChildren(...list.map(n=>n==='+'?new Option('新建私有仓库 '+NEW,n):new Option(n,n)));
+    if(now&&list.includes(now))sel.value=now;
+    em.textContent=sel.value?sel.options[sel.selectedIndex].text:'先粘贴令牌';sel.disabled=!list.length;
+  };
+  repos(old?[old.repo]:[],old&&old.repo);
+  sel.onchange=()=>em.textContent=sel.options[sel.selectedIndex].text;
+  /* 仓库不用手打：按令牌列出能写的私有仓库 */
+  let asked=0;
+  const find=async()=>{
+    const t=token.value.trim(),n=++asked;if(!t)return repos([]);
+    em.textContent='正在查找…';
+    try{
+      const r=await gh({token:t},'/user/repos?per_page=100&sort=created');
+      const list=(await r.json()).filter(x=>x.private&&(!x.permissions||x.permissions.push)).map(x=>x.full_name);
+      if(n!==asked)return;
+      if(!list.some(x=>x.endsWith('/'+NEW)))list.push('+');
+      /* 只列前 100 个，原来用的仓库排在后面时也要留着，免得悄悄换掉 */
+      if(old&&t===old.token&&!list.includes(old.repo))list.unshift(old.repo);
+      const mine=list.filter(n=>/\/collection-backup\d*$/.test(n)).sort((a,b)=>+b.match(/\d*$/)[0]-+a.match(/\d*$/)[0])[0];
+      repos(list,sel.value||(old&&old.repo)||mine);
+    }catch(e){if(n===asked){repos([]);em.textContent=e&&e.tip||'查找失败'}}
+  };
+  token.onchange=find;
+  if(old)find();
+  $('sheet').querySelectorAll('.paste').forEach(b=>b.onclick=async()=>{
+    const f=b.parentNode.querySelector('input');
+    try{f.value=(await navigator.clipboard.readText()).trim()}catch(e){return alert('读不到剪贴板，请长按输入框粘贴')}
+    if(f===token)find();
+  });
+  q('.show').onclick=e=>e.target.textContent=pass.classList.toggle('secret')?'显示':'隐藏';
+  $('sheet').querySelectorAll('input').forEach(f=>f.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)f.blur()});
+  const button=(cls,text,run)=>{
+    const b=Object.assign(document.createElement('button'),{type:'button',className:'to t1 '+cls,textContent:text});
+    b.onclick=()=>run(b);q('.picks').append(b);return b;
+  };
+  if(old){
+    button('now','立即备份',()=>cloudUp(true));
+    const restoreFrom=async(b,label,repo,ref)=>{
+      b.disabled=true;label('正在下载…');
+      try{await cloudDown(b,n=>label('正在下载'+n),repo,ref)}catch(e){alert(e&&e.tip||'恢复失败，手机上的内容没动')}
+      b.disabled=false;label('从云端恢复');
+    };
+    const down=button('now','从云端恢复',b=>{if(!b.querySelector('select'))restoreFrom(b,t=>b.textContent=t)});
+    /* 有以前的版本或换过仓库时，点这一行弹菜单选恢复哪一个 */
+    Promise.all([series(old).catch(()=>[old.repo]),versions(old).catch(()=>[])]).then(([list,past])=>{
+      if((list.length<2&&past.length<2)||!down.isConnected||down.disabled)return;
+      const box=document.createElement('label'),word=document.createElement('span'),menu=document.createElement('select');
+      box.className='to t1 now out';word.textContent='从云端恢复';word.style.cssText='margin:0;padding:0;color:inherit';
+      menu.setAttribute('aria-label','恢复哪一个备份');
+      const head=new Option('恢复哪一个备份','');head.disabled=true;
+      const option=(text,repo,ref)=>new Option(text,JSON.stringify([repo,ref]));
+      menu.append(head,...(past.length?past.map((v,i)=>option(when(v.at)+(i?'':'（最新）'),old.repo,i?v.ref:'')):[option('现在的仓库',old.repo,'')]),
+        ...list.filter(n=>n!==old.repo).map(n=>option('仓库 '+n.split('/')[1],n,'')));
+      menu.selectedIndex=0;
+      menu.onchange=()=>{const [repo,ref]=JSON.parse(menu.value);menu.selectedIndex=0;menu.disabled=true;restoreFrom(box,t=>word.textContent=t,repo,ref).then(()=>menu.disabled=false)};
+      box.append(word,menu);down.replaceWith(box);
+    });
+    const twice=(b,run)=>{if(b.dataset.ask)return run();b.dataset.ask=1;b.textContent='再点一次确认'};
+    button('now cover','用手机上的覆盖云端',b=>twice(b,()=>{delete b.dataset.ask;b.textContent='用手机上的覆盖云端';b.hidden=true;cloudUp(true,true)}));
+    button('now','关闭云备份',b=>twice(b,async()=>{clearTimeout(cloudTimer);cloud=null;await cloudWrite();cloudPaint();close()})).classList.remove('t1');
+  }
+  cloudPaint();
+  /* 旧提示可能过时了（比如仓库删掉重建过），打开时重新查 */
+  if(old)cloudUp(false,false,true);
+  q('.cancel').onclick=close;
+  q('.save').onclick=async()=>{
+    const t=token.value.trim(),p=pass.value;
+    let repo=sel.value;
+    if(!t&&!p)return close();
+    if(!t||!p||!repo)return alert('令牌、仓库、密码都要有');
+    if(old&&t===old.token&&p===old.pass&&repo===old.repo)return close();
+    /* 只拦新设的密码，原来在用的不受影响 */
+    if((!old||p!==old.pass)&&[...p].length<5)return alert('密码至少要 5 位');
+    if(repo==='+'){
+      const done=q('.save');done.disabled=true;
+      try{
+        const r=await gh({token:t},'/user/repos',{method:'POST',body:JSON.stringify({name:NEW,private:true})});
+        if(!r.ok)throw {tip:r.status===422?'已经有叫 '+NEW+' 的仓库了':'新建仓库失败（'+r.status+'）'};
+        repo=(await r.json()).full_name;
+      }catch(e){done.disabled=false;return alert((e&&e.tip||'新建仓库失败')+'。新建需要令牌有建仓库的权限')}
+      if(!done.isConnected||$('mask').hidden)return;
+    }
+    const same=old&&repo===old.repo;
+    cloud={id:Date.now(),token:t,repo,pass:p,base:old&&seqOf(repo,old.base||baseOf(old.repo))?old.base||baseOf(old.repo):baseOf(repo),used:same?old.used:0,sha:same?old.sha:'',hash:'',at:same?old.at:0,error:'',conflict:false};
+    await cloudWrite();close();cloudPaint();cloudUp();
+  };
+  $('mask').hidden=false;
+}
+$('cloud').onclick=openCloud;
+/* 联网了或切回来时，上次没传成的接着传 */
+const retry=()=>{if(cloud&&cloud.error&&!cloud.conflict&&!cloudBusy)cloudSoon(2000)};
+addEventListener('online',retry);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&db)cloudRead().then(retry)});
+/* 切到后台时，还没传的马上传 */
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&db)cloudUp();else if(db)cloudRead().then(cloudPaint)});
+/* 导出成别的格式。下面到 convert 之前照搬「世界书转换器」 */
+/* ============ 核心：纯函数，不依赖浏览器 ============ */
+const KEEP_CTRL=/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g;
+function escXml(s){return String(s==null?'':s).replace(KEEP_CTRL,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+const XML_ENT={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"};
+function unXml(s){
+  return s.replace(/&(#x[0-9a-fA-F]+|#[0-9]+|amp|lt|gt|quot|apos);/g,(m,g)=>{
+    if(g[0]==='#'){const n=(g[1]==='x'||g[1]==='X')?parseInt(g.slice(2),16):parseInt(g.slice(1),10);try{return String.fromCodePoint(n)}catch(e){return ''}}
+    return XML_ENT[g];
+  });
+}
+function splitKeys(s){
+  if(Array.isArray(s))s=s.join(',');
+  return String(s||'').split(/[,，、;；\n]+/).map(x=>x.trim()).filter(Boolean);
+}
+function cleanTitle(t){return String(t).replace(/\*\*|__|`/g,'').replace(/^[#\s]+|[#\s]+$/g,'').trim();}
+function mkEntry(o){return Object.assign({title:'',keys:'',secondary:'',content:'',constant:false,raw:null},o);}
+
+/* ---------- docx XML → 带 # 标题的纯文本 ---------- */
+function styleNameMap(sx){
+  const map={};if(!sx)return map;
+  const re=/<w:style\b[^>]*?w:styleId="([^"]+)"[^>]*>([\s\S]*?)<\/w:style>/g;let m;
+  while((m=re.exec(sx))){const n=(m[2].match(/<w:name\s+w:val="([^"]+)"/)||[])[1];if(n)map[m[1]]=n;}
+  return map;
+}
+function parseDocx(xml,stylesXml){
+  const names=styleNameMap(stylesXml);
+  const paraRe=/<w:p(?:\s[^>]*?)?(?:\/>|>[\s\S]*?<\/w:p>)/g;
+  const out=[];let title='';let m;
+  while((m=paraRe.exec(xml))){
+    const p=m[0];
+    const sid=(p.match(/<w:pStyle\s+w:val="([^"]+)"/)||[])[1]||'';
+    const sname=names[sid]||sid;
+    let text='';
+    const tokRe=/<w:t(?:\s[^>]*?)?(?:\/>|>([\s\S]*?)<\/w:t>)|<w:br\b[^>]*\/>|<w:cr\s*\/>|<w:tab\s*\/>/g;let t;
+    while((t=tokRe.exec(p))){
+      if(t[1]!==undefined)text+=unXml(t[1]);
+      else if(t[0].indexOf('<w:tab')===0)text+='\t';
+      else if(!/^<w:t[\s/>]/.test(t[0]))text+='\n';
+    }
+    let lvl=0;
+    const hm=sname.match(/^(?:heading|标题)\s*(\d)$/i);
+    if(hm)lvl=+hm[1];
+    else{const o=p.match(/<w:outlineLvl\s+w:val="(\d)"/);if(o)lvl=+o[1]+1;}
+    if(/^(title|标题)$/i.test(sname)&&!title&&text.trim()){title=text.trim();continue;}
+    if(lvl>0&&text.trim()){out.push('#'.repeat(Math.min(lvl,6))+' '+text.replace(/\n/g,' ').trim());}
+    else if(/<w:numPr>/.test(p)&&text.trim()){out.push('- '+text);}
+    else out.push(text);
+  }
+  return {title:title,text:out.join('\n')};
+}
+
+/* ---------- 文本 → 词条 ---------- */
+function parseMeta(line){
+  const m=line.trim().match(/^[【\[]\s*(常驻|(?:触发词|关键词)\s*[：:]\s*(.*?))\s*[】\]]$/);
+  if(!m)return null;
+  if(m[1]==='常驻')return {constant:true,keys:''};
+  return {constant:false,keys:splitKeys(m[2]).join('，')};
+}
+function parseTextToEntries(text){
+  let lines=String(text).replace(/\r\n?/g,'\n').split('\n').map(l=>l.replace(/^[\u3000]+/,'').replace(/[ \t]+$/,''));
+  let name='';
+  const h1=lines.filter(l=>/^#\s+\S/.test(l));
+  const firstIdx=lines.findIndex(l=>l.trim());
+  if(h1.length===1&&firstIdx>=0&&/^#\s+\S/.test(lines[firstIdx])){name=cleanTitle(lines[firstIdx]);lines.splice(firstIdx,1);}
+  const groups=[];
+  let cur={title:'前言',lines:[]},fence=false;
+  lines.forEach(l=>{
+    if(/^\s*```/.test(l))fence=!fence;
+    const hm=!fence&&l.match(/^(#{1,3})\s+(.+?)\s*$/);
+    if(hm){groups.push(cur);cur={title:cleanTitle(hm[2]),lines:[]};}
+    else cur.lines.push(l);
+  });
+  groups.push(cur);
+  const entries=[];
+  groups.forEach(g=>{
+    let ls=g.lines.slice();
+    while(ls.length&&!ls[0].trim())ls.shift();
+    while(ls.length&&!ls[ls.length-1].trim())ls.pop();
+    let meta=null;
+    if(ls.length){const mm=parseMeta(ls[0]);if(mm){meta=mm;ls.shift();while(ls.length&&!ls[0].trim())ls.shift();}}
+    const content=ls.join('\n');
+    if(!content.trim())return;
+    let title=g.title;
+    if(!title){
+      const fl=content.split('\n').find(x=>x.trim())||'';
+      const ft=cleanTitle(fl);
+      title=(ft&&ft.length<=40)?ft:('词条'+(entries.length+1));
+    }
+    const keys=meta?meta.keys:'';
+    const constant=meta?meta.constant:true; // 没写触发词的，默认常驻
+    entries.push(mkEntry({title:title,keys:keys,content:content,constant:constant}));
+  });
+  return {name:name,entries:entries};
+}
+
+/* ---------- 世界书 JSON → 词条 ---------- */
+function normalizeFromJson(obj){
+  if(isLitot(obj))return fromLitot(obj);
+  let list=null;
+  const pick=o=>o&&(o.entries||(o.character_book&&o.character_book.entries)||(o.data&&o.data.character_book&&o.data.character_book.entries));
+  if(Array.isArray(obj))list=obj;
+  else{const e=pick(obj);if(Array.isArray(e))list=e;else if(e&&typeof e==='object')list=Object.keys(e).sort((a,b)=>(+a)-(+b)).map(k=>e[k]);}
+  if(!list)return null;
+  /* 顺序和编辑页看到的一样 */
+  list=[...list].sort((a,b)=>((a&&a.displayIndex)||0)-((b&&b.displayIndex)||0));
+  const name=(obj&&(obj.name||(obj.originalData&&obj.originalData.name)))||'';
+  const entries=list.filter(e=>e&&typeof e==='object').map((e,i)=>{
+    const keys=splitKeys(e.key||e.keys||[]);
+    const title=e.comment||e.name||keys[0]||('词条'+(i+1));
+    const xp=e.extensions&&e.extensions.position;
+    const pos=(typeof xp==='number')?xp:(typeof e.position==='number')?e.position:(e.position==='after_char'?1:(e.position==='before_char'?0:undefined));
+    const raw=Object.assign({},e);
+    const x=e.extensions||{};
+    [['position'],['depth'],['role'],['probability'],['useProbability'],['selectiveLogic'],['group'],['sticky'],['cooldown'],['delay'],
+     ['scan_depth','scanDepth'],['case_sensitive','caseSensitive'],['match_whole_words','matchWholeWords'],['exclude_recursion','excludeRecursion'],
+     ['prevent_recursion','preventRecursion'],['delay_until_recursion','delayUntilRecursion'],['group_weight','groupWeight'],['group_override','groupOverride']]
+    .forEach(p=>{const from=p[0],to=p[1]||p[0];if(x[from]!==undefined&&x[from]!==null&&(typeof raw[to]!=='number'||to!=='position'))raw[to]=x[from];});
+    if(raw.caseSensitive===undefined&&e.case_sensitive!==undefined)raw.caseSensitive=e.case_sensitive;
+    const listOf=v=>Array.isArray(v)?v.slice():splitKeys(v);
+    raw._k=listOf(e.key||e.keys||[]);raw._s=listOf(e.keysecondary||e.secondary_keys||[]);
+    if(pos!==undefined)raw.position=pos;else delete raw.position;
+    return mkEntry({title:String(title),keys:keys.join('，'),secondary:splitKeys(e.keysecondary||e.secondary_keys||[]).join('，'),
+      content:String(e.content!=null?e.content:e.body!=null?e.body:''),constant:e.constant===undefined&&!keys.length?true:!!e.constant,raw:raw});
+  });
+  return {name:String(name),entries:entries};
+}
+
+/* ---------- litot 世界书 ---------- */
+const LT_ROLE=['system','user','assistant'];
+function isLitot(o){return Array.isArray(o)&&o.length>0&&o.every(e=>e&&typeof e.body==='string'&&e.bindings);}
+function fromLitot(list){
+  const cats=list.map(e=>e.category||'');
+  return {name:cats.every(c=>c===cats[0])?cats[0]:'',entries:list.map((e,i)=>mkEntry({
+    title:String(e.name||('词条'+(i+1))),content:e.body,constant:e.trigger!=='keyword',keys:splitKeys(e.keywords||[]).join('，'),
+    raw:{depth:e.depth,role:Math.max(0,LT_ROLE.indexOf(e.role)),enabled:e.enabled!==false,_lt:e}}))};
+}
+function buildLitot(list,name,o){
+  const one=new Set(list.map(e=>(e.raw&&e.raw._lt&&e.raw._lt.category)||'').filter(Boolean)).size<2;
+  return list.map(e=>{
+    const r=e.raw||{},base=r._lt||{};
+    const same=e.keys===splitKeys(base.keywords||[]).join('，');
+    const made=Object.assign({},base,{
+      id:base.id||('wb_'+(Math.random().toString(36).slice(2)+'000000000000').slice(0,12)),
+      name:e.title,body:e.content,category:one?name:(base.category||name),
+      charIds:base.charIds||[],allFor:base.allFor||[],
+      depth:typeof r.depth==='number'?r.depth:o.depth,
+      role:LT_ROLE[typeof r.role==='number'?r.role:o.role]||'system',
+      enabled:!(r.disable||r.enabled===false),
+      bindings:base.bindings||{online:true,offline:true,global:false}
+    });
+    if(e.constant)delete made.trigger;
+    else{made.trigger='keyword';made.keywords=same&&base.keywords?base.keywords:splitKeys(e.keys)}
+    return made;
+  });
+}
+
+/* ---------- 词条 → 世界书 JSON ---------- */
+function buildLorebook(list,name,o){
+  const entries={};
+  list.forEach((e,i)=>{
+    const r=e.raw||{};const has=!!e.raw;
+    const same=(str,arr)=>Array.isArray(arr)&&str===splitKeys(arr).join('，');
+    const keys=same(e.keys,r._k)?r._k:splitKeys(e.keys);
+    const sec=same(e.secondary,r._s)?r._s:splitKeys(e.secondary);
+    const g=(k,d)=>(r[k]!==undefined&&r[k]!==null)?r[k]:d;
+    const keep=Object.assign({},r);
+    ['_lt','_k','_s','body','keys','secondary_keys','insertion_order','enabled','extensions','id','name','case_sensitive'].forEach(k=>delete keep[k]);
+    entries[String(i)]=Object.assign(keep,{
+      uid:i,
+      key:(keys.length||has)?keys:[e.title],
+      keysecondary:sec,
+      comment:e.title,
+      content:e.content,
+      constant:!!e.constant,
+      disable:!!(r.disable||r.enabled===false),
+      order:has?g('order',g('insertion_order',o.order)):o.order,
+      displayIndex:i,
+      selective:g('selective',false),
+      selectiveLogic:g('selectiveLogic',0),
+      probability:g('probability',100),
+      useProbability:g('useProbability',false),
+      caseSensitive:g('caseSensitive',false),
+      matchWholeWords:g('matchWholeWords',true),
+      scanDepth:(r.scanDepth===undefined)?null:r.scanDepth,
+      excludeRecursion:g('excludeRecursion',false),
+      preventRecursion:g('preventRecursion',false),
+      delayUntilRecursion:g('delayUntilRecursion',false),
+      sticky:g('sticky',0),
+      cooldown:g('cooldown',0),
+      delay:g('delay',0),
+      group:g('group',''),
+      groupWeight:g('groupWeight',100),
+      groupOverride:g('groupOverride',false),
+      position:(typeof r.position==='number')?r.position:(e.constant?o.posConst:0),
+      depth:has?g('depth',o.depth):o.depth,
+      role:has?g('role',o.role):o.role
+    });
+  });
+  return {entries:entries,originalData:{name:name,description:'从文件导入，共 '+list.length+' 条词条'}};
+}
+
+/* ---------- 词条 → 文字 / docx ---------- */
+function metaLine(e){
+  if(e.constant)return '【常驻】';
+  const k=splitKeys(e.keys);
+  return '【触发词：'+(k.length?k:[e.title]).join('，')+'】';
+}
+function buildMd(list,name){
+  let s='# '+name+'\n\n';
+  list.forEach(e=>{s+='## '+e.title+'\n'+metaLine(e)+'\n'+e.content+'\n\n';});
+  return s.replace(/\n+$/,'\n');
+}
+function P(text,style){
+  const pr=style?'<w:pPr><w:pStyle w:val="'+style+'"/></w:pPr>':'';
+  if(text==='')return '<w:p>'+pr+'</w:p>';
+  return '<w:p>'+pr+'<w:r><w:t xml:space="preserve">'+escXml(text)+'</w:t></w:r></w:p>';
+}
+function buildDocumentXml(list,name){
+  let b=P(name,'Title');
+  list.forEach(e=>{
+    b+=P(e.title,'Heading2');
+    b+=P(metaLine(e),'Meta');
+    String(e.content).split(/\r\n?|\n/).forEach(l=>{b+=P(l);});
+  });
+  b+='<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr>';
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+b+'</w:body></w:document>';
+}
+const STYLES_XML='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
++'<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="微软雅黑" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US" w:eastAsia="zh-CN"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="320" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'
++'<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>'
++'<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:before="0" w:after="240"/></w:pPr><w:rPr><w:b/><w:sz w:val="44"/><w:szCs w:val="44"/></w:rPr></w:style>'
++'<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="320" w:after="100"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:color w:val="C2415B"/><w:sz w:val="30"/><w:szCs w:val="30"/></w:rPr></w:style>'
++'<w:style w:type="paragraph" w:customStyle="1" w:styleId="Meta"><w:name w:val="Meta"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="120"/></w:pPr><w:rPr><w:color w:val="8A7A80"/><w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr></w:style>'
++'</w:styles>';
+function docxParts(list,name){
+  return {
+    '[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>',
+    '_rels/.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+    'word/_rels/document.xml.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
+    'word/styles.xml':STYLES_XML,
+    'word/document.xml':buildDocumentXml(list,name)
+  };
+}
+const OPTS={order:995,depth:4,posConst:4,role:0};
+/* 现做一个 Word：打包沿用 packDocx */
+async function newDocx(list,name,body){
+  const enc=new TextEncoder(),parts=docxParts(list,name);
+  if(body!==undefined)parts[DOC]=parts[DOC].replace(/<w:body>[\s\S]*(?=<w:sectPr>)/,()=>'<w:body>'+body);
+  const files=Object.keys(parts).map(n=>{const data=enc.encode(parts[n]);return {name:enc.encode(n),method:0,flag:0x800,time:0x00210000,crc:crc(data),size:data.length,data}});
+  const xml=new DOMParser().parseFromString(parts[DOC],'application/xml');
+  return packDocx({files,doc:files.find(f=>new TextDecoder().decode(f.name)===DOC),xml},'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+}
+async function convert(x,to){
+  const base=x.name.replace(/\.[^.]+$/,''),ext=x.name.slice(base.length+1).toLowerCase();
+  const done=(e,file)=>({name:base+'.'+e,file});
+  const plain=t=>done('txt',new Blob([t],{type:'text/plain'}));
+  if(to===ext)return x;
+  let book=null,text='';
+  if(ext==='json'){
+    let obj;try{obj=JSON.parse(decode(await x.file.arrayBuffer()))}catch(e){}
+    book=obj&&normalizeFromJson(obj);
+    if(!book||!book.entries.length)throw {tip:'这个 JSON 里没认出世界书条目，只能按原格式导出'};
+    /* 本来就是要的格式，直接给原文件 */
+    if(to==='litot'&&isLitot(obj)||to==='nuoji'&&!Array.isArray(obj)&&obj.entries)return x;
+    book.name=book.name||base;
+    if(to==='txt')return plain(buildMd(book.entries,book.name));
+    if(to==='docx')return done('docx',await newDocx(book.entries,book.name));
+  }else{
+    let title='';
+    if(ext==='docx'){
+      const d=await openDocx(x.file);
+      if(to==='txt')return plain(d.lines.map(l=>l.text).join('\n'));
+      const f=d.files.find(f=>new TextDecoder().decode(f.name)==='word/styles.xml');
+      let styles='';
+      if(f){let b=new Blob([f.data]);if(f.method)b=await new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();styles=await b.text()}
+      /* 文本框会打断段落的识别：去掉给旧软件的重复副本，框里的段落挪到所在段落后面 */
+      const xml=d.xml.cloneNode(true);
+      [...xml.getElementsByTagNameNS('*','Fallback')].forEach(n=>n.remove());
+      for(const frame of [...xml.getElementsByTagNameNS(WNS,'txbxContent')].reverse()){
+        let host=null,n=frame;
+        while((n=n.parentNode)&&n.nodeType===1)if(n.localName==='p'&&n.namespaceURI===WNS)host=n;
+        if(host){host.after(...frame.children);frame.remove()}
+      }
+      const r=parseDocx(new XMLSerializer().serializeToString(xml),styles);
+      text=r.text;title=r.title;
+    }else text=decode(await x.file.arrayBuffer());
+    book=parseTextToEntries(text);
+    book.name=title||book.name||base;
+    if(to==='docx'){
+      /* TXT 转 Word：一行一段，内容不重排 */
+      const body=text.replace(/\r\n?/g,'\n').split('\n').map(l=>P(l)).join('');
+      return done('docx',await newDocx([],book.name,body));
+    }
+    if(!book.entries.length)throw {tip:'这个文件里没有可以转换的内容'};
+  }
+  const json=to==='litot'?buildLitot(book.entries,book.name,OPTS):buildLorebook(book.entries,book.name,OPTS);
+  return done('json',new Blob([JSON.stringify(json,null,2)],{type:'application/json'}));
+}
+/* 按标题认条目，标题改过就按位置认 */
+function match(list,title,i,n){
+  if(list[i]&&list[i].t===title)return list[i];
+  return list.find(r=>r.t===title)||(list.length===n?list[i]:null);
+}
+/* 只改有变化的项；这个格式没有的优先级、深度不加 */
+function patch(row,set){
+  const v=row.read();
+  for(const k in set)if(!((k==='order'||k==='depth')&&v[k]===null))v[k]=set[k];
+  row.write(v);
+}
+/* 条目设置页：盖在编辑页上面。列表 → 点进某一条；「选择」里可以批量改 */
+const dropSub=()=>document.querySelectorAll('.sub').forEach(n=>n.remove());
+function openRules(rows,titles,finish,litot){
+  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;if(tag==='button')n.type='button';return n};
+  const page=el('div','sheet sub');
+  page.innerHTML='<div class="top"><div class="shd"><h2></h2><button type="button" class="cancel"></button><button type="button" class="save">完成</button></div></div><div class="in"></div>';
+  const q=s=>page.querySelector(s),h=q('h2'),back=q('.cancel'),box=q('.in');
+  const draft=rows.map(r=>r.read()),sel=new Set();
+  const blank=()=>({on:'',order:'',depth:''});
+  let picking=false,at=0,to=blank();
+  const line=(label,...kids)=>{const d=el('div','to t1');d.append(el('span','',label+':'),...kids);return d};
+  /* 和添加页一样：短线分隔，最后一行通栏 */
+  const seal=()=>{const r=[...box.querySelectorAll('.to')].filter(n=>!n.hidden);box.querySelectorAll('.to').forEach(n=>n.classList.toggle('t1',n!==r[r.length-1]))};
+  const field=(label,value,set,hint)=>{
+    const n=el('input');n.value=value;n.placeholder=hint||'';n.setAttribute('aria-label',label);n.enterKeyHint='done';
+    n.oninput=()=>set(n.value);n.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)n.blur()};
+    return line(label,n);
+  };
+  /* Litot 的深度：倒数第 0 到 8 条。「开头」(-1) 导入时不认，菜单里不放 */
+  const depths=[0,1,2,3,4,5,6,7,8].map(n=>[String(n),String(n)]);
+  const choose=(label,value,set,opts)=>{
+    const menu=el('select'),chip=el('span','chip'),word=el('em');
+    menu.setAttribute('aria-label',label);
+    opts.forEach(([t,v])=>menu.add(new Option(t,v)));
+    if(!opts.some(o=>o[1]===String(value)))menu.add(new Option(litot&&label==='深度'&&String(value)==='-1'?'开头':value,value));
+    menu.value=value;
+    const paint=()=>word.textContent=menu.options[menu.selectedIndex].text;paint();
+    menu.onchange=()=>{set(menu.value);paint()};
+    chip.append(word,menu);return line(label,chip);
+  };
+  /* 糯叽机的优先级：导入实测 2000 显示高、995 中、100 低 */
+  const levels=[['高','2000'],['中','995'],['低','100']];
+  const picks=k=>k==='depth'?depths:levels;
+  /* 糯叽机的设置页不放深度 */
+  const shown=[['order','优先级'],['depth','深度']].filter(([k])=>litot||k!=='depth');
+  const int=(v,old)=>/^\s*-?\d+\s*$/.test(v)?+v:old;
+  const top=(title,left,onLeft)=>{h.textContent=title;back.textContent=left;back.onclick=onLeft;box.replaceChildren();page.scrollTop=0};
+  function list(){
+    const y=at;
+    top('Entry Settings','取消',dropSub);
+    const bar=el('div','to t1 bar2'),pick=el('button','',picking?'取消选择':'选择');
+    pick.onclick=()=>{picking=!picking;sel.clear();to=blank();at=page.scrollTop;list()};
+    if(picking){
+      const all=el('button','',sel.size===draft.length?'全不选':'全选');
+      all.onclick=()=>{const full=sel.size===draft.length;sel.clear();if(!full)draft.forEach((v,i)=>sel.add(i));at=page.scrollTop;list()};
+      bar.append(all);
+    }
+    bar.append(pick);box.append(bar);
+    const ok=picking?batch():null;
+    draft.forEach((v,i)=>{
+      const b=el('button','to t1 it');
+      if(picking){const o=el('u','dot'+(sel.has(i)?' on':''));b.append(o);b.setAttribute('aria-pressed',sel.has(i))}
+      b.append(el('b','',titles[i]),el('span','',v.on?'常驻':'触发'));
+      b.onclick=()=>{at=page.scrollTop;if(!picking)return one(i);if(!sel.delete(i))sel.add(i);list()};
+      box.append(b);
+    });
+    seal();if(ok)ok.classList.remove('t1');page.scrollTop=y;
+  }
+  function one(i){
+    const v=draft[i];
+    top(titles[i],'返回',list);
+    const sw=el('button','sw');sw.setAttribute('role','switch');sw.setAttribute('aria-label','常驻');sw.setAttribute('aria-checked',v.on);
+    const words=field('触发词',v.words,t=>v.words=t,'用逗号分开');words.hidden=v.on;
+    sw.onclick=()=>{v.on=!v.on;sw.setAttribute('aria-checked',v.on);words.hidden=v.on;seal()};
+    box.append(line('常驻',sw),words);
+    const nums=shown.filter(([k])=>v[k]!==null).map(([k,label])=>{
+      const old=v[k],set=t=>v[k]=int(t,old);
+      return choose(label,old,set,picks(k));
+    });
+    box.append(...nums);seal();
+  }
+  /* 批量：没动过的项保持原样 */
+  function batch(){
+    const menu=el('select'),chip=el('span','chip'),word=el('em','','不变');
+    menu.setAttribute('aria-label','常驻');
+    [['不变',''],['常驻','1'],['触发','0']].forEach(([t,v])=>menu.add(new Option(t,v)));
+    menu.value=to.on;word.textContent=menu.options[menu.selectedIndex].text;
+    menu.onchange=()=>{to.on=menu.value;word.textContent=menu.options[menu.selectedIndex].text};
+    chip.append(word,menu);
+    box.append(line('常驻',chip));
+    const nums=shown.filter(([k])=>draft.some(v=>v[k]!==null)).map(([k,label])=>choose(label,to[k],t=>to[k]=t,[['不变',''],...picks(k)]));
+    box.append(...nums);
+    const ok=el('button','to apply','应用到已选');ok.disabled=!sel.size;
+    ok.onclick=()=>{
+      sel.forEach(i=>{
+        const v=draft[i];
+        if(to.on)v.on=to.on==='1';
+        for(const k of ['order','depth'])if(v[k]!==null)v[k]=int(to[k],v[k]);
+      });
+      picking=false;sel.clear();to=blank();at=page.scrollTop;list();
+    };
+    box.append(ok);return ok;
+  }
+  q('.save').onclick=()=>{
+    const before=rows.map(r=>r.read());
+    dropSub();finish(before,draft);
+  };
+  list();
+  $('sheet').parentNode.append(page);
+}
+function openSections(){
+  clearTimeout(closing);
+  $('sheet').setAttribute('aria-label','选择分区');
+  $('mask').classList.remove('compose');
+  $('sheet').innerHTML='<div class="top"><div class="shd"><h2>Choose Section</h2><button type="button" class="cancel">取消</button><button type="button" class="save">完成</button></div>'
+    +'<div class="to t1">Select: <span class="chip"><em></em><select aria-label="更换分区"></select></span><button type="button" class="plus add" aria-label="新建分区">'+svg('M12 7.5v9M7.5 12h9')+'</button></div>'
+    +'<div class="to">Name: <span class="chip t"><em></em><input aria-label="分区名称" maxlength="16" enterkeyhint="done"></span><button type="button" class="plus del" aria-label="删除分区">'+svg('M7.5 12h9')+'</button></div></div>';
+  const q=s=>$('sheet').querySelector(s);
+  const em=q('.chip em'),sel=q('select'),inp=q('input'),ghost=q('.t em'),cancel=q('.cancel'),done=q('.save'),del=q('.del');
+  let adding=false;
+  discard=false;
+  const show=v=>{inp.value=v;ghost.textContent=v||inp.placeholder};
+  const name=()=>{sel.selectedIndex=cur-1;em.textContent=LIBS[cur];show(LIBS[cur])};
+  LIBS.slice(1).forEach(n=>sel.add(new Option(n,n)));
+  name();del.hidden=LIBS.length<3;
+  sel.onchange=()=>{const i=sel.selectedIndex+1;em.textContent=LIBS[i];show(LIBS[i]);clearTimeout(closing);closing=setTimeout(()=>pick(i),450)};
+  inp.onfocus=()=>{if(!adding){clearTimeout(closing);name()}};
+  inp.oninput=()=>ghost.textContent=inp.value||inp.placeholder;
+  inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)inp.blur()};
+  inp.onblur=()=>{
+    if(discard)return;
+    const v=inp.value.trim();
+    if(adding){adding=false;inp.placeholder='';if(v){if(!LIBS.includes(v)){LIBS.push(v);sink();persist()}pick(LIBS.indexOf(v))}else name();return}
+    if(v&&v!==LIBS[cur]&&LIBS.includes(v))alert('已经有叫「'+v+'」的分区了');
+    else if(v){ITEMS.forEach(x=>{if(x.sec===LIBS[cur])x.sec=v});LIBS[cur]=v;sink();if(LIBS[cur]!==v){pick(LIBS.indexOf(v));return}persist();render();sel.options[cur-1].text=v;em.textContent=v}
+    show(LIBS[cur]);
+  };
+  q('.add').onclick=()=>{clearTimeout(closing);adding=true;inp.placeholder='新分区名称';show('');inp.focus()};
+  confirmDel(del,()=>{LIBS.splice(cur,1);adopt();pick(1)});
+  /* 刚选了别的分区还没切过去就点删除：取消切换，删的和显示的是同一个 */
+  del.onpointerdown=()=>{clearTimeout(closing);if(sel.selectedIndex!==cur-1)name()};
+  /* 完成：确认输入并关闭；取消：丢掉没确认的输入 */
+  done.onclick=()=>{inp.blur();if($('mask').hidden)return;if(sel.selectedIndex+1!==cur)pick(sel.selectedIndex+1);else close()};
+  cancel.onpointerdown=e=>e.preventDefault();
+  cancel.onclick=close;
+  $('mask').hidden=false;
+}
+function compose(item){
+  clearTimeout(closing);clearTimeout(draftTimer);flush=()=>{};
+  $('sheet').onpointerdown=null;
+  $('sheet').setAttribute('aria-label',item?'编辑内容':'新增内容');
+  $('sheet').innerHTML='<div class="top"><div class="shd"><h2>New Item</h2><button type="button" class="cancel">取消</button><button type="button" class="save" disabled>完成</button></div>'
+    +'<div class="to t1">Select: <span class="chip"><em></em><select aria-label="存到哪个分区"></select></span></div>'
+    +'<div class="to t1 tags"><span>Tag:</span><input aria-label="新标签" maxlength="16" enterkeyhint="done"><span class="plus used">'+svg('M8 10.5l4 4 4-4')+'<select aria-label="选用过的标签"></select></span></div>'
+    +'<div class="to body"><span>Content:</span><textarea rows="1" aria-label="内容或链接"></textarea><label class="plus" aria-label="上传文件">'+svg('M12 7.5v9M7.5 12h9')+'<input type="file" accept=".txt,.md,.json,.html,.css,.js,text/*,application/json" hidden></label></div></div>';
+  const q=s=>$('sheet').querySelector(s);
+  const sel=q('select'),em=q('.chip em'),text=q('textarea'),save=q('.save'),file=q('input[type=file]');
+  LIBS.slice(1).forEach(n=>sel.add(new Option(n,n)));
+  sel.selectedIndex=cur-1;
+  const font=item&&isFont(item),link=font&&!item.file;
+  if(item){
+    q('h2').textContent='Edit Item';
+    sel.value=item.sec;
+    text.value=item.body;
+    if(item.file){
+      text.hidden=true;q('.to.body .plus').hidden=true;save.disabled=false;
+      text.insertAdjacentHTML('beforebegin','<input class="fname" aria-label="文件名" enterkeyhint="done">');q('.fname').value=item.name.replace(/\.[^.]+$/,'');
+      q('.fname').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)e.target.blur()};
+    }
+    const d=new Date(item.ts);
+    q('.to.body').insertAdjacentHTML('beforebegin','<div class="to t1">Added: <span class="stamp">'+d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 '+d.toTimeString().slice(0,5)+'</span></div>');
+  }
+  if(link){
+    q('.to.body').insertAdjacentHTML('beforebegin','<div class="to t1">Name: <input class="lname" aria-label="字体名称" enterkeyhint="done"></div>');
+    const n=q('.lname');n.value=n.defaultValue=fontName(item);n.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)n.blur()};
+  }
+  /* 网站（API 站）：一项一行。网站分区的添加页用它换掉 Content */
+  const siteOn=()=>item?!!item.site:sel.value==='网站';
+  const FIELDS=[['name','Name'],['url','官网'],['backup','备用官网'],['api','API'],['api2','备用 API'],['key','API 密钥'],['invite','邀请链接'],['note','备注']];
+  const box={};
+  if(!item||item.site)FIELDS.forEach(([k,t])=>{
+    const row=document.createElement('div');row.className='to t1 sf'+(k==='note'?' end':'');
+    row.append(Object.assign(document.createElement('span'),{textContent:t+':'}));
+    const f=document.createElement(k==='note'?'textarea':'input');
+    f.setAttribute('aria-label',t);f.autocomplete='off';f.spellcheck=false;
+    if(k!=='name'&&k!=='note'){f.setAttribute('autocapitalize','off');f.setAttribute('autocorrect','off')}
+    if(k==='url'||k==='backup'||k==='api'||k==='api2'||k==='invite')f.inputMode='url';
+    if(k==='note')f.rows=1;else{f.enterKeyHint='done';f.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)f.blur()}}
+    if(item)f.value=k==='name'?item.name:item.site[k]||'';
+    f.oninput=()=>{if(k==='note')grow(f);update();auto()};
+    row.append(f);box[k]=f;
+    const btn=(label,run)=>{const b=Object.assign(document.createElement('button'),{type:'button',className:'act',textContent:label});b.onclick=()=>run(b);row.append(b)};
+    if(k==='key'){f.className='secret';btn('显示',b=>b.textContent=f.classList.toggle('secret')?'显示':'隐藏')}
+    if(item&&k==='url')btn('打开',()=>{const v=f.value.trim();if(v)go(v)});
+    if(item&&k!=='name'&&k!=='note')btn('复制',async b=>{const v=f.value.trim();if(!v)return;b.textContent=await copy(v)?'已复制':'失败';setTimeout(()=>b.textContent='复制',1500)});
+    q('.to.body').before(row);
+  });
+  /* 自动保存：填了任意一项就存；「取消」撤回这次的改动 */
+  const ts=item?item.ts:Date.now();
+  const before=item&&item.site?{sec:item.sec,body:item.body,name:item.name,site:{...item.site},tags:[...(item.tags||[])]}:null;
+  function filled(){return FIELDS.some(([k])=>box[k].value.trim())}
+  function data(){
+    const site={};FIELDS.slice(1).forEach(([k])=>site[k]=box[k].value.trim());
+    return {sec:sel.value,body:site.url,name:box.name.value.trim(),site,tags:[...tags]};
+  }
+  let dropped=false;
+  function keep(){
+    clearTimeout(draftTimer);
+    if(dropped||!box.url)return;
+    const i=ITEMS.findIndex(x=>x.ts===ts);
+    if(!item&&(!siteOn()||!filled())){if(i<0)return;ITEMS.splice(i,1)}
+    else if(i>=0)Object.assign(ITEMS[i],data());
+    else if(!item){ITEMS.unshift({...data(),ts});only=''}
+    else return;
+    adopt();persist();render();
+  }
+  function auto(){if(!box.url)return;clearTimeout(draftTimer);draftTimer=setTimeout(keep,300)}
+  function grow(f){f.style.height='24px';f.style.height=Math.min(f.scrollHeight||24,216)+'px'}
+  /* 标签：打字回车新建；右边菜单选用过的；点已加的标签去掉 */
+  const row=q('.tags'),tin=row.querySelector('input'),used=q('.used'),pickTag=used.querySelector('select');
+  let tags=item&&item.tags?[...item.tags]:[];
+  const paintTags=()=>{
+    row.querySelectorAll('.tg').forEach(n=>n.remove());
+    tags.forEach(t=>{
+      const b=document.createElement('button');b.type='button';b.className='tg';b.textContent=t+' ';b.append(Object.assign(document.createElement('i'),{textContent:'×'}));b.setAttribute('aria-label','去掉标签'+t);
+      b.onpointerdown=e=>e.preventDefault();
+      b.onclick=()=>{tags=tags.filter(n=>n!==t);paintTags();auto()};
+      row.insertBefore(b,tin);
+    });
+    const rest=[...new Set(ITEMS.filter(x=>x.sec===sel.value).flatMap(x=>x.tags||[]))].filter(t=>!tags.includes(t));
+    const head=new Option('用过的标签','');head.disabled=true;
+    pickTag.replaceChildren(head,...rest.map(t=>new Option(t,t)));
+    pickTag.selectedIndex=0;used.hidden=!rest.length;
+  };
+  const addTag=v=>{
+    v=v.trim();if(!v)return;
+    if(!tags.includes(v))tags.push(v);
+    paintTags();auto();
+  };
+  const commit=()=>{const v=tin.value;tin.value='';addTag(v)};
+  tin.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){if(tin.value.trim())commit();else tin.blur()}};
+  tin.onblur=commit;
+  pickTag.onchange=()=>addTag(pickTag.value);
+  paintTags();
+  const name=()=>em.textContent=sel.options[sel.selectedIndex].text;
+  /* 世界书的添加页：上传的文件整个存下来 */
+  let picked=[],opened=null,area=null;
+  const whole=()=>!item&&(sel.value==='世界书'||sel.value==='字体'),accept=file.accept;
+  /* 字体分区的添加页：这一行填链接；选了文件就显示回 Content */
+  const label=()=>q('.to.body>span').textContent=!item&&sel.value==='字体'&&!picked.length?'Link:':'Content:';
+  sel.onchange=()=>{
+    if(picked.length){picked=[];q('.fname').remove();text.hidden=false;update()}
+    label();name();paintTags();file.accept=sel.value==='字体'&&!item?'':whole()?'.docx,.txt,.json':accept;file.multiple=whole();
+    q('.to.body').hidden=siteOn();$('sheet').querySelectorAll('.sf').forEach(r=>r.hidden=!siteOn());update()};
+  sel.onchange();
+  if(box.url){sel.addEventListener('change',keep);flush=keep}
+  function update(){
+    if(siteOn()){save.disabled=!item&&!filled();return}
+    save.disabled=!(item&&item.file)&&!picked.length&&!text.value.trim();
+    grow(text);
+  }
+  text.oninput=update;
+  /* 读文件或保存要等一会儿，这期间页面可能已经关掉或换掉 */
+  const gone=()=>!text.isConnected||$('mask').hidden;
+  file.onchange=async()=>{
+    const list=[...file.files],f=list[0];if(!f)return;
+    file.value='';
+    if(whole()){
+      const fonts=sel.value==='字体';
+      try{
+        if(!list.every(n=>(fonts?FONT:/\.(docx|txt|json)$/i).test(n.name)))throw 0;
+        picked=await Promise.all(list.map(async n=>({name:n.name,file:new Blob([await n.arrayBuffer()],{type:n.type})})));
+        if(gone())return;
+      }catch(e){alert(fonts?'只能导入读得出来的字体文件（ttf、otf、woff、woff2）':'只能导入读得出来的 Word（.docx）、TXT 和 JSON 文件');return}
+      let box=q('.fname');
+      if(!box){text.insertAdjacentHTML('beforebegin','<span class="fname"></span>');box=q('.fname')}
+      box.textContent=picked.map(n=>n.name).join('\n');
+      label();
+      text.hidden=!text.value.trim();
+      update();return;
+    }
+    try{
+      const buf=await f.arrayBuffer();
+      if(gone())return;
+      const t=decode(buf);
+      text.value=text.value.trim()?text.value+'\n'+t:t;
+      text.hidden=false;
+    }catch(e){alert('这个文件读不出来，换一个试试');return}
+    update();
+  };
+  /* 字体分区一次贴几行链接：一行存成一个；夹着别的字就还是一整条 */
+  const links=v=>{const l=v.split('\n').map(n=>n.trim()).filter(Boolean);return sel.value==='字体'&&l.length>1&&l.every(n=>LINK.test(n))?l:[v]};
+  save.onclick=async()=>{
+    commit();
+    const body=item&&item.file?item.body:text.value.trim();
+    const old=item&&ITEMS.find(x=>x.ts===item.ts);
+    if(box.url)keep();
+    if(siteOn()){close();if(!item)mark(tabs[0]);render();return}
+    if(old&&opened&&area.value!==opened.text){
+      save.disabled=true;
+      let made;
+      try{made=await opened.save(area.value)}catch(e){alert(e&&e.tip||'没有存上，原文件没动');save.disabled=false;return}
+      if(gone())return;
+      old.file=made;
+    }
+    if(old&&old.file){
+      /* 文件名：编辑时不显示后缀，保存时补回去；留空就用原来的 */
+      const ext=(item.name.match(/\.[^.]+$/)||[''])[0];
+      let v=q('.fname').value.trim();
+      if(v){if(!v.toLowerCase().endsWith(ext.toLowerCase()))v+=ext;old.name=v}
+    }
+    if(old)Object.assign(old,{sec:sel.value,body,tags});
+    if(old&&link){const n=q('.lname'),v=n.value.trim();if(!v)delete old.name;else if(v!==n.defaultValue)old.name=v}
+    else if(picked.length){
+      const now=Date.now(),add=picked.map((n,i)=>({sec:sel.value,body:'',...n,tags:[...tags],ts:now+i}));
+      if(body)links(body).forEach(b=>add.push({sec:sel.value,body:b,tags:[...tags],ts:now+add.length}));
+      ITEMS.unshift(...add);
+    }
+    else if(!old){const now=item?item.ts:Date.now();ITEMS.unshift(...(item?[body]:links(body)).map((b,i)=>({...item,sec:sel.value,body:b,tags:[...tags],ts:now+i})))}
+    if(!item)only='';
+    adopt();persist();close();
+    if(!item)mark(tabs[0]);
+    render();
+  };
+  q('.cancel').onclick=()=>{
+    if(box.url){
+      clearTimeout(draftTimer);dropped=true;
+      const i=ITEMS.findIndex(x=>x.ts===ts);
+      if(i>=0){if(!item)ITEMS.splice(i,1);else Object.assign(ITEMS[i],before);adopt();persist();render()}
+    }
+    close();
+  };
+  if(item){
+    const del=document.createElement('button');del.type='button';del.className='plus del';del.setAttribute('aria-label','删除这条内容');del.innerHTML=svg('M7.5 12h9');
+    confirmDel(del,()=>{const i=ITEMS.findIndex(x=>x.ts===item.ts);if(i>=0)ITEMS.splice(i,1);persist();close();render()});
+    const up=q('.to.body .plus');
+    q('.to.body').append(del);q('.to.t1').append(up);up.style.marginTop='0';up.hidden=!!link||!!item.site;
+    if(item.site)box.name.after(del);
+  }
+  if(item&&item.site){
+    $('sheet').insertAdjacentHTML('beforeend','<div class="dock"><button type="button" class="star"></button><button type="button" class="out">打开网站</button></div>');
+    const now=()=>ITEMS.find(x=>x.ts===item.ts)||item,star=q('.star');
+    const paint=()=>star.textContent=item.fav?'已收藏':'收藏';
+    star.onclick=()=>{const x=now();x.fav=item.fav=!x.fav;persist();render();paint()};paint();
+    q('.out').onclick=()=>{const v=box.url.value.trim();if(v)go(v)};
+  }else if(font){
+    /* 字体：底栏放收藏，文件是「导出」，链接是「复制链接」 */
+    $('sheet').insertAdjacentHTML('beforeend','<div class="dock"><button type="button" class="star"></button><button type="button" class="out"></button></div>');
+    const now=()=>ITEMS.find(x=>x.ts===item.ts)||item,star=q('.star'),out=q('.out');
+    const paint=()=>star.textContent=item.fav?'已收藏':'收藏';
+    star.onclick=()=>{const x=now();x.fav=item.fav=!x.fav;persist();render();paint()};paint();
+    out.textContent=link?'复制链接':'导出';
+    out.onclick=link?async()=>{out.textContent=await copy(text.value.trim())?'已复制':'复制失败';setTimeout(()=>out.textContent='复制链接',1500)}:()=>send(now());
+    if(!link)q('.to.t1').hidden=true;
+    /* 大预览：用这个字体显示一段字 */
+    q('.top').insertAdjacentHTML('afterend','<div class="big no">正在读取…</div>');
+    const big=q('.big');
+    face(item).then(n=>{
+      if(!n){big.textContent='这个字体预览不出来';return}
+      big.classList.remove('no');big.style.fontFamily='"'+n+'"';
+      big.textContent='春风十里扬州路\n卷上珠帘总不如\nABCDEFGHIJKLM\nabcdefghijklm';
+      /* 自己打字试看，不保存 */
+      const t=document.createElement('input');t.className='try';t.placeholder='Try typing';t.enterKeyHint='done';t.setAttribute('aria-label','打字试看');
+      const sample=big.textContent,vv=window.visualViewport;
+      t.oninput=()=>big.textContent=t.value||sample;
+      t.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)t.blur()};
+      const place=()=>{const k=vv&&document.activeElement===t?innerHeight-vv.height-vv.offsetTop:0;t.style.bottom=k>0?k+'px':''};
+      t.onfocus=()=>{if(vv){vv.addEventListener('resize',place);vv.addEventListener('scroll',place)}};
+      t.onblur=()=>{if(vv){vv.removeEventListener('resize',place);vv.removeEventListener('scroll',place)}t.style.bottom=''};
+      /* 苹果浏览器点下面的输入框会把整页往上顶：聚焦那一下先把它挪到屏幕外面 */
+      t.addEventListener('touchend',e=>{
+        if(document.activeElement===t)return;
+        e.preventDefault();t.style.transform='translateY(-2000px)';t.focus({preventScroll:true});setTimeout(()=>t.style.transform='',100);
+      });
+      big.after(t);
+    });
+  }else if(item&&item.file){
+    /* 导出和收藏放在固定的底栏，删除留在 Content 那一行 */
+    $('sheet').insertAdjacentHTML('beforeend','<div class="dock"><button type="button" class="star"></button><span class="out">导出<select aria-label="导出格式"><option disabled selected>导出格式</option><option value="raw">原格式</option><option value="txt">TXT</option><option value="docx">Word</option><option value="nuoji">糯叽机</option><option value="litot">Litot</option></select></span></div>');
+    const now=()=>ITEMS.find(x=>x.ts===item.ts)||item;
+    const star=q('.star'),paint=()=>{star.textContent=item.fav?'已收藏':'收藏'};
+    const out=q('.out select');
+    out.onchange=async()=>{
+      const to=out.value;out.selectedIndex=0;
+      try{
+        const made=to==='raw'?now():await convert(now(),to);
+        if(to==='nuoji'||to==='litot')await setup(made,to==='litot');else await send(made);
+      }catch(e){fail(e)}
+    };
+    const fail=e=>alert(e&&e.tip||'导出失败，原文件没动');
+    /* 糯叽机和 Litot：先过设置页，点「完成」才导出；改过的记在这个条目上 */
+    async function setup(made,litot){
+      const copy={name:made.name,file:made.file},d=await openText(copy);
+      if(!star.isConnected||$('mask').hidden)return;
+      if(!d.rows)return send(copy);
+      const n=d.rows.length,titles=d.rows.map(r=>r.title()),kept=now().rules||[];
+      d.rows.forEach((r,i)=>{const k=match(kept,titles[i],i,n);if(k){const set={...k.set};if(!litot)delete set.depth;patch(r,set)}});
+      openRules(d.rows,titles,async(before,after)=>{
+        try{
+          const changes=after.map((v,i)=>{
+            const set={};for(const k in v)if(v[k]!==before[i][k])set[k]=v[k];
+            return {t:titles[i],set};
+          });
+          after.forEach((v,i)=>d.rows[i].write(v));
+          copy.file=await d.save(d.text);
+          await remember(changes,kept);
+          await send(copy);
+        }catch(e){fail(e)}
+      },litot);
+    }
+    async function remember(changes,kept){
+      const x=now(),n=changes.length;
+      x.rules=changes.map((c,i)=>{const k=match(kept,c.t,i,n);return {t:c.t,set:{...(k&&k.set),...c.set}}});
+      /* 原文件本身带设置的 JSON，一起写回去，原格式导出也是改过的 */
+      if(changes.some(c=>Object.keys(c.set).length)){
+        const src=await openText(x);
+        if(src.rows){
+          const from=src.rows.map(r=>({t:r.title(),r}));
+          changes.forEach((c,i)=>{const hit=match(from,c.t,i,n);if(hit)patch(hit.r,c.set)});
+          x.file=await src.save(src.text);
+          opened=await openText(x);
+          render();
+        }
+      }
+      persist();
+    }
+    star.onclick=()=>{const x=now();x.fav=item.fav=!x.fav;persist();render();paint()};paint();
+    q('.to.body').insertAdjacentHTML('afterend','<div class="to"><textarea class="doc" aria-label="文件内容" disabled></textarea></div>');
+    area=q('.doc');area.value='正在读取…';
+    /* 文件不放换分区那一行 */
+    q('.to.t1').hidden=true;
+    openText(item).then(d=>{
+      opened=d;area.value=d.text;area.disabled=false;
+    },()=>area.value='这个文件的文字读不出来');
+  }
+  $('mask').classList.add('compose');$('mask').hidden=false;
+  if(box.note)grow(box.note);
+  if(item)update();
+}
+$('add').onclick=()=>compose();
+$('flt').onclick=openSections;
+load();
+/* 搜索栏吸顶过一次后，苹果会一直用它的颜色当状态栏颜色，弹窗打开时顶上就留一条白。
+   弹窗开着时先取消吸顶、原地不动，关掉再恢复 */
+new MutationObserver(()=>{
+  const bar=document.querySelector('.bar'),s=bar.style;
+  $('edge').hidden=$('mask').hidden;
+  if($('mask').hidden){s.position=s.top='';return}
+  if(s.position)return;
+  const y=bar.getBoundingClientRect().top;
+  s.position='relative';s.top='0px';
+  s.top=(y-bar.getBoundingClientRect().top)+'px';
+}).observe($('mask'),{attributeFilter:['hidden']});
+/* 认 theme-color 的旧系统和浏览器，一起换色 */
+const bars=[...document.querySelectorAll('meta[name=theme-color]')];
+new MutationObserver(()=>bars.forEach((m,i)=>m.content=($('mask').hidden?['#ffffff','#1c1c1c']:['#999999','#111111'])[i])).observe($('mask'),{attributeFilter:['hidden']});
+$('mask').onpointerdown=e=>{if(e.target===$('mask'))e.preventDefault()};
+$('mask').onclick=e=>{if(e.target===$('mask')&&!$('mask').classList.contains('compose'))close()};
+</script>
+</body>
+</html>
