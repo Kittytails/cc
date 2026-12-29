@@ -66,6 +66,13 @@ button{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-c
 /* 分区子界面 */
 /* Content 框顶着上面那条线，滑上去的字在线那里截断 */
 .to.body textarea:not(.doc){height:50px;max-height:none;margin:0;padding:13px 16px 13px 0}
+/* 整页不许左右偏 */
+html,body{overflow-x:hidden;overflow-x:clip}
+.mask{overflow:hidden}
+/* 网站页：标题栏不动，下面的行从它底下滑 */
+.sheet:has(.sf:not([hidden])) .top{position:static}
+.sheet:has(.sf:not([hidden])) .shd{position:sticky;top:0;z-index:2;background:#f7f7f7}
+@media (prefers-color-scheme:dark){.sheet:has(.sf:not([hidden])) .shd{background:#252527}}
 /* 子页面只能上下滑 */
 .sheet{overflow-x:hidden}
 .sheet,.sheet :not(input){touch-action:pan-y}
@@ -395,6 +402,7 @@ function pad(){
   if(a.matches('.to.body textarea,.tags input')){box.scrollTop=0;return}
   const over=box.getBoundingClientRect().bottom-(vv.offsetTop+vv.height);
   if(over>0)box.style.paddingBottom=(parseFloat(getComputedStyle(box).paddingBottom)+over)+'px';
+  if(a.closest('.sf')){const d=a.getBoundingClientRect().bottom+12-(vv.offsetTop+vv.height);if(d>0)box.scrollTop+=d}
 }
 if(window.visualViewport)visualViewport.addEventListener('resize',pad);
 document.addEventListener('focusin',e=>{if(typing(e.target))setTimeout(pad,300)});
@@ -402,11 +410,16 @@ document.addEventListener('focusout',e=>{if(typing(e.target))setTimeout(pad,50)}
 
 /* 添加、编辑页点 Tag 和 Content：和字体页的打字栏一个办法，聚焦那一下先挪到屏幕外面，苹果就不会把整页往上顶 */
 const content=n=>n.matches('.to.body textarea:not(.doc)');
+const field=n=>n.matches('.sheet .to input:not([type=file]),.sheet .to textarea:not(.doc)');
 let sx=0,sy=0;
 document.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',e=>{
   const t=e.target,c=e.changedTouches[0];
-  if(document.activeElement===t||!(content(t)||t.matches('.tags input'))||Math.hypot(c.clientX-sx,c.clientY-sy)>10)return;
+  if(!field(t)||Math.hypot(c.clientX-sx,c.clientY-sy)>10)return;
+  if(document.activeElement===t){
+    if(!window.visualViewport||innerHeight-visualViewport.height>150)return;
+    t.blur();
+  }
   e.preventDefault();t.style.transform='translateY(-2000px)';t.focus({preventScroll:true});setTimeout(()=>t.style.transform='',100);
 },{passive:false});
 /* Content 最高只到键盘上沿，字多了在框里滑 */
@@ -423,11 +436,14 @@ document.addEventListener('focusin',e=>{if(content(e.target)){if(navigator.maxTo
 document.addEventListener('focusout',e=>{if(content(e.target))setTimeout(()=>{if(document.activeElement!==e.target)e.target.style.maxHeight=''},250)});
 
 /* 兜底：不管从哪条路聚焦（︿﹀ 切换、长按粘贴、再点一次），打 Tag、Content 时页面被顶走了就放回去 */
-const pinned=()=>{const a=document.activeElement;return !!spot&&!$('mask').hidden&&!!a&&(content(a)||a.matches('.tags input'))};
+const pinned=()=>{const a=document.activeElement;return !!spot&&!$('mask').hidden&&!!a&&field(a)};
 let pinT;
 function pin(){
   clearTimeout(pinT);
-  pinT=setTimeout(()=>{if(pinned()&&(Math.abs(scrollY-spot.y)>1||window.visualViewport&&visualViewport.offsetTop>1))scrollTo(0,spot.y)},60);
+  pinT=setTimeout(()=>{const vv=window.visualViewport;
+    if(pinned()&&(Math.abs(scrollY-spot.y)>1||scrollX||vv&&(vv.offsetTop>1||vv.offsetLeft>1))){scrollTo(0,spot.y+1);scrollTo(0,spot.y)}
+    else if(scrollX||vv&&vv.offsetLeft>1)scrollTo(0,scrollY);
+  },60);
 }
 addEventListener('scroll',pin,{passive:true});
 if(window.visualViewport){visualViewport.addEventListener('scroll',pin);visualViewport.addEventListener('resize',pin)}
@@ -463,7 +479,7 @@ const mark=b=>{
 tabs.forEach(b=>b.onclick=()=>{mark(b);if(b!==tabs[2]){render();scrollTo(0,0)}});
 
 /* 版本与更新：对比仓库网页和当前页面的更新时间，有新的就刷新 */
-const VERSION='1.0.42';
+const VERSION='1.0.44';
 $('ver').textContent=VERSION;
 $('upd').onclick=async()=>{
   const b=$('upd'),say=t=>b.textContent=t;
@@ -2429,7 +2445,7 @@ function compose(item){
     const head=new Option('用过的标签','');head.disabled=true;
     pickTag.replaceChildren(head,...rest.map(t=>new Option(t,t)));
     pickTag.selectedIndex=0;used.hidden=!rest.length;
-    cap();
+    grow(text);
   };
   const addTag=v=>{
     v=v.trim();if(!v)return;
