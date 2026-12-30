@@ -277,9 +277,10 @@ body::before,.bar{background:#1c1c1c}
 /* 整页：最近删除、仓库容量 */
 #full{--line:rgba(60,60,67,.29);--track:#ececee;position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--page);padding-top:env(safe-area-inset-top)}
 #full[hidden]{display:none}
-#full header{display:grid;grid-template-columns:70px 1fr 70px;align-items:center;height:56px;flex:none;border-bottom:.5px solid var(--line)}
-#full header button{height:56px;padding-left:20px;text-align:left;font-size:16px;color:#9cb2cd}
-#full h2{margin:0;font-size:17px;font-weight:900;text-align:center}
+#full header{display:flex;align-items:center;height:56px;flex:none}
+#full header button{height:56px;padding-left:16px;text-align:left;font-size:17px;color:#9cb2cd}
+#full header #wipe{margin-left:auto;padding:0 16px}
+
 #full .rows{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
 #full .r{position:relative}
 #full .r::after{content:"";position:absolute;left:16px;right:0;bottom:0;border-bottom:.5px solid var(--line)}
@@ -315,7 +316,7 @@ body::before,.bar{background:#1c1c1c}
 #draw .dstage{position:relative;flex:1;min-height:0;overflow:hidden}
 #draw .dres,#draw .danim{position:absolute;inset:0}
 #draw .dres{display:flex;flex-direction:column;padding-bottom:calc(env(safe-area-inset-bottom) + 53px);animation:dfade .25s}
-#draw .dtext{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:8px 30px 30px;font-size:15px;line-height:2.1}
+#draw .dtext{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:8px 27px 30px;font-size:15px;line-height:2.1}
 #draw .dbody{white-space:pre-wrap}
 #draw .dend{display:flex;align-items:center;gap:6px;margin-top:28px;text-align:center;font:13px/1.6 system-ui,-apple-system,sans-serif;color:#8a8a8e}
 #draw .dend svg{flex:none;width:13px;height:13px;fill:none;stroke:#9cb2cd;stroke-width:2;stroke-linejoin:round;position:relative;top:-1px}
@@ -369,7 +370,7 @@ body::before,.bar{background:#1c1c1c}
     <input type="file" id="infile" hidden>
   </div>
 </div>
-<div id="full" hidden><header><button type="button">返回</button><h2></h2></header><div class="rows"></div></div>
+<div id="full" hidden><header><button type="button">返回</button><button type="button" id="wipe" hidden></button></header><div class="rows"></div></div>
 <nav class="nav">
   <button type="button" class="on">Library</button>
   <button type="button">Saved</button>
@@ -563,14 +564,14 @@ tabs.forEach(b=>b.onclick=()=>{mark(b);if(b!==tabs[2]){render();scrollTo(0,0)}})
 let fullTurn=0;
 const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;if(tag==='button')n.type='button';return n};
 const rows=()=>$('full').querySelector('.rows');
-function openFull(title){
-  $('full').querySelector('h2').textContent=title;
-  rows().replaceChildren();rows().scrollTop=0;$('full').hidden=false;
+function openFull(){
+  rows().replaceChildren();rows().scrollTop=0;$('full').hidden=false;$('wipe').hidden=true;
   return ++fullTurn;
 }
 $('full').querySelector('header button').onclick=()=>{fullTurn++;$('full').hidden=true};
 function paintBin(){
   const list=TRASH.filter(kept);
+  $('wipe').hidden=!list.length;$('wipe').textContent='清空';
   rows().replaceChildren(...list.map(x=>{
     const row=node('div','r del'),p=node('p'),foot=node('div','f'),back=node('button','','恢复');
     /* 文字条目显示正文，超过 150 字照主页折叠；文件、网站、字体显示名字 */
@@ -597,13 +598,20 @@ function paintBin(){
     };
     foot.append(node('small','',x.sec+'　还剩 '+Math.ceil((x.gone+KEEP-Date.now())/864e5)+' 天'),back);
     row.append(p,foot);return row;
-  }),node('p','',list.length?'删除的内容保留 30 天':'没有删除的内容'));
+  }),...(list.length?[]:[node('p','','没有删除的内容')]));
 }
 
-$('bin').onclick=()=>{openFull('Recently Deleted');paintBin()};
+/* 清空：点两下才删，点别处取消 */
+$('wipe').onclick=()=>{
+  const b=$('wipe');
+  if(b.textContent==='清空'){b.textContent='确认清空';return}
+  TRASH.length=0;persist();paintBin();
+};
+$('full').addEventListener('pointerdown',e=>{if(e.target!==$('wipe'))$('wipe').textContent='清空'});
+$('bin').onclick=()=>{openFull();paintBin()};
 const gb=n=>n<1073741824/10?Math.round(n/1048576)+' MB':+(n/1073741824).toFixed(1)+' GB';
 $('space').onclick=async()=>{
-  const turn=openFull('Storage'),say=t=>{if(turn===fullTurn)rows().replaceChildren(node('p','',t))};
+  const turn=openFull(),say=t=>{if(turn===fullTurn)rows().replaceChildren(node('p','',t))};
   say('正在读取…');
   try{
     const c=cloud||(db&&await cloudRead());
@@ -634,7 +642,7 @@ $('space').onclick=async()=>{
 };
 
 /* 版本与更新：对比仓库网页和当前页面的更新时间，有新的就刷新 */
-const VERSION='1.0.61';
+const VERSION='1.0.69';
 $('ver').textContent=VERSION;
 $('upd').onclick=async()=>{
   const b=$('upd'),say=t=>b.textContent=t;
