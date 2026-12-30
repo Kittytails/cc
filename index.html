@@ -217,7 +217,7 @@ html:has(.mask:not([hidden])),html:has(.mask:not([hidden])) body{background:#999
 #set .grp .to::after{left:16px;right:16px;border-color:#e2e2e2}
 #set .grp .to:last-child::after{display:none}
 @media (prefers-color-scheme:dark){#app:has(#set:not([hidden])) .hd{border-color:#2c2c2e}#set .grp{background:#252527}#set .grp .to::after{border-color:#404043}}
-#upd,#out,#in,#cloud{color:#9cb2cd}
+#upd,#out,#in,#cloud,#space,#bin{color:#9cb2cd}
 
 /* 深色模式 */
 @media (prefers-color-scheme:dark){
@@ -237,7 +237,7 @@ body::before,.bar{background:#1c1c1c}
 .sph{color:#8f8f8f}
 .nav{background:rgba(28,28,28,.92);border-top-color:rgba(255,255,255,.14)}
 .nav button.on{color:#eee}
-.stage::before{background:#2e2e30}
+.stage::before{background:#303032}
 .sheet{background:#1c1c1e}
 .page{border-color:#3a3a3c}
 .top,.picks{background:#252527}
@@ -270,9 +270,44 @@ body::before,.bar{background:#1c1c1c}
 .sf input.secret{-webkit-text-security:disc}
 .sf .act{flex:none;min-height:44px;padding:0 6px;font-size:14px;color:#9cb2cd}
 .sf .act:last-child{margin-right:10px}
-.nav button.bad::before{content:'';position:absolute;top:8px;left:calc(50% + 22px);width:6px;height:6px;border-radius:50%;background:#9cb2cd}
-.nav button.bad{position:relative}
+.nav button.bad span{white-space:nowrap}
+.nav button.bad span::after{content:'';display:inline-block;width:1.2em;height:.808em;vertical-align:-.049em;margin:0 calc(-1.151em - 5px) 0 calc(5px - .049em);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0.25 0.75 24.5 16.5' preserveAspectRatio='none' fill='%239cb2cd' stroke='%239cb2cd' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M6.5 15.5C3.9 15.5 2 13.7 2 11.4c0-2.1 1.6-3.8 3.7-4C6.5 4.5 9 2.5 12 2.5c3.4 0 6.100 2.5 6.400 5.800 2.100.2 3.600 1.700 3.600 3.600 0 2.100-1.700 3.600-4 3.600z'/%3E%3Cpath d='M12 6.4v3.8M12 12.7v.1' stroke='%23fff' stroke-width='1.9'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+@media (prefers-color-scheme:dark){.nav button.bad span::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0.25 0.75 24.5 16.5' preserveAspectRatio='none' fill='none' stroke='%239cb2cd' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M6.5 15.5C3.9 15.5 2 13.7 2 11.4c0-2.1 1.6-3.8 3.7-4C6.5 4.5 9 2.5 12 2.5c3.4 0 6.100 2.5 6.400 5.800 2.100.2 3.600 1.700 3.600 3.600 0 2.100-1.700 3.600-4 3.600z'/%3E%3Cpath d='M12 6.4v3.8M12 12.7v.1' stroke='%239cb2cd' stroke-width='1.9'/%3E%3C/svg%3E")}}
 /* 随机抽番外 */
+/* 整页：最近删除、仓库容量 */
+#full{--line:rgba(60,60,67,.29);--track:#ececee;position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--page);padding-top:env(safe-area-inset-top)}
+#full[hidden]{display:none}
+#full header{display:grid;grid-template-columns:70px 1fr 70px;align-items:center;height:56px;flex:none;border-bottom:.5px solid var(--line)}
+#full header button{height:56px;padding-left:20px;text-align:left;font-size:16px;color:#9cb2cd}
+#full h2{margin:0;font-size:17px;font-weight:900;text-align:center}
+#full .rows{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
+#full .r{position:relative}
+#full .r::after{content:"";position:absolute;left:16px;right:0;bottom:0;border-bottom:.5px solid var(--line)}
+#full .r:last-of-type::after{left:0}
+#full .f{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#full small{font-size:13px;line-height:18px;color:#8a8a8e}
+/* 最近删除：照原条目样式 */
+#full .del{padding:18px 16px 6px}
+#full .del p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;font-size:15px;line-height:1.6;color:var(--ink)}
+#full .del p span{white-space:nowrap}
+#full .del p i{font-style:normal;color:#b4b4b9}
+#full .del p button{margin-left:2px;font-size:14px;line-height:inherit;vertical-align:baseline;color:#b4b4b9}
+#full .del .f{margin-top:2px}
+#full .del .f button{flex:none;min-height:40px;padding-left:12px;font-size:13px;color:#9cb2cd}
+/* 仓库容量 */
+#full .repo{padding:26px 16px 23px}
+#full .repo .name{display:flex;gap:13px;font-size:14px;line-height:20px;color:#8a8a8e}
+#full .repo .name span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#full .repo .name b{flex:none;font-weight:400}
+#full .repo .name b.on{color:#9cb2cd}
+#full .free{margin-top:5px;line-height:50px;font-size:16px;font-weight:900;color:var(--ink)}
+#full .free b{font-size:44px;font-weight:900;margin-right:9px}
+#full .meter{display:flex;gap:3px;height:22px;margin:16px 0 7px}
+#full .meter i{flex:1;border-radius:2.5px;background:var(--track)}
+#full .meter i.on{background:#9cb2cd}
+#full .repo small{display:block}
+#full>.rows>p{margin:12px 20px;text-align:center;font-size:13px;color:#8a8a8e}
+@media (prefers-color-scheme:dark){#full{--line:rgba(84,84,88,.65);--track:#333336}}
 #draw{--soft:#f7f7f7;--line:rgba(60,60,67,.29);position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--page);padding-top:env(safe-area-inset-top)}
 #draw .dwrap{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:600px;margin:0 auto}
 #draw .dhd{display:flex;align-items:center;min-height:60px;padding:0 8px}
@@ -325,15 +360,20 @@ body::before,.bar{background:#1c1c1c}
     <div class="grp">
     <button type="button" class="to t1" id="out">导出备份</button>
     <button type="button" class="to t1" id="in">导入备份</button>
-    <button type="button" class="to" id="cloud">云备份<span></span></button>
+    <button type="button" class="to t1" id="cloud">云备份<span></span></button>
+    <button type="button" class="to" id="space">仓库容量</button>
+    </div>
+    <div class="grp">
+    <button type="button" class="to" id="bin">最近删除</button>
     </div>
     <input type="file" id="infile" hidden>
   </div>
 </div>
+<div id="full" hidden><header><button type="button">返回</button><h2></h2></header><div class="rows"></div></div>
 <nav class="nav">
   <button type="button" class="on">Library</button>
   <button type="button">Saved</button>
-  <button type="button">More</button>
+  <button type="button"><span>More</span></button>
 </nav>
 <div id="edge" hidden></div>
 <div id="draw" role="dialog" aria-label="番外" hidden></div>
@@ -519,8 +559,82 @@ const mark=b=>{
 };
 tabs.forEach(b=>b.onclick=()=>{mark(b);if(b!==tabs[2]){render();scrollTo(0,0)}});
 
+/* 整页：最近删除、仓库容量 */
+let fullTurn=0;
+const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;if(tag==='button')n.type='button';return n};
+const rows=()=>$('full').querySelector('.rows');
+function openFull(title){
+  $('full').querySelector('h2').textContent=title;
+  rows().replaceChildren();rows().scrollTop=0;$('full').hidden=false;
+  return ++fullTurn;
+}
+$('full').querySelector('header button').onclick=()=>{fullTurn++;$('full').hidden=true};
+function paintBin(){
+  const list=TRASH.filter(kept);
+  rows().replaceChildren(...list.map(x=>{
+    const row=node('div','r del'),p=node('p'),foot=node('div','f'),back=node('button','','恢复');
+    /* 文字条目显示正文，超过 150 字照主页折叠；文件、网站、字体显示名字 */
+    const text=x.name||x.body||'',chars=Array.from(text),long=!x.name&&chars.length>LIMIT;
+    let open=false;
+    const paint=()=>{
+      p.textContent=long&&!open?fold(chars):text;
+      if(!long)return;
+      const more=node('button','',open?'Less':'More');
+      more.onclick=()=>{open=!open;paint()};
+      if(open)return p.append(more);
+      const tail=node('span');tail.append(node('i','','…'),more);p.append(node('wbr'),tail);
+    };
+    paint();
+    back.onclick=()=>{
+      const at=TRASH.indexOf(x);if(at<0)return paintBin();
+      TRASH.splice(at,1);
+      const {gone,...item}=x;
+      while(ITEMS.some(y=>y.ts===item.ts))item.ts++;
+      const j=ITEMS.findIndex(y=>y.ts<item.ts);
+      ITEMS.splice(j<0?ITEMS.length:j,0,item);
+      adopt();persist();render();
+      const top=rows().scrollTop;paintBin();rows().scrollTop=top;
+    };
+    foot.append(node('small','',x.sec+'　还剩 '+Math.ceil((x.gone+KEEP-Date.now())/864e5)+' 天'),back);
+    row.append(p,foot);return row;
+  }),node('p','',list.length?'删除的内容保留 30 天':'没有删除的内容'));
+}
+
+$('bin').onclick=()=>{openFull('Recently Deleted');paintBin()};
+const gb=n=>n<1073741824/10?Math.round(n/1048576)+' MB':+(n/1073741824).toFixed(1)+' GB';
+$('space').onclick=async()=>{
+  const turn=openFull('Storage'),say=t=>{if(turn===fullTurn)rows().replaceChildren(node('p','',t))};
+  say('正在读取…');
+  try{
+    const c=cloud||(db&&await cloudRead());
+    if(!c)return say('还没开启云备份');
+    const list=[];
+    for(const repo of await series(c)){
+      const r=await gh(c,'/repos/'+repo);
+      if(r.ok)list.push({repo,size:((await r.json()).size||0)*1024});
+    }
+    if(!list.length)return say('读不到仓库，稍后再试');
+    if(turn!==fullTurn)return;
+    rows().replaceChildren(...list.map(({repo,size})=>{
+      const now=repo===c.repo,used=now?Math.max(size,c.used||0):size,max=now&&c.limit||REPO_MAX;
+      const row=node('div','r repo'),name=node('div','name'),free=node('div','free'),meter=node('div','meter');
+      name.append(node('span','',repo.split('/')[1]),node('b',now?'on':'',now?'正在使用':'旧仓库'));
+      const [num,unit]=gb(Math.max(0,max-used)).split(' ');
+      free.append(node('b','',num),unit+' 可用');
+      /* 20 格：有占用至少亮一格，没满不全亮 */
+      let lit=Math.round(used/max*20);
+      if(used>=1048576)lit=Math.max(1,lit);
+      lit=Math.min(used<max?19:20,lit);
+      for(let k=0;k<20;k++)meter.append(node('i',k<lit?'on':''));
+      const a=gb(used),b=gb(max);
+      row.append(name,free,meter,node('small','','已用 '+(a.endsWith('GB')?a.slice(0,-3):a)+' / '+b));return row;
+    }));
+
+  }catch(e){say(e&&e.tip||'读不到仓库，稍后再试')}
+};
+
 /* 版本与更新：对比仓库网页和当前页面的更新时间，有新的就刷新 */
-const VERSION='1.0.55';
+const VERSION='1.0.61';
 $('ver').textContent=VERSION;
 $('upd').onclick=async()=>{
   const b=$('upd'),say=t=>b.textContent=t;
@@ -574,7 +688,7 @@ function persist(){
   if(!db)return;
   try{
     const t=db.transaction('kv','readwrite');
-    t.objectStore('kv').put({v:2,cur,libs:[...LIBS],items:ITEMS.map(({sec,body,ts,fav,tags,name,file,rules,site})=>({sec,body,ts,fav,tags,name,file,rules,site}))},'data');
+    t.objectStore('kv').put({v:2,cur,libs:[...LIBS],items:ITEMS.map(({sec,body,ts,fav,tags,name,file,rules,site})=>({sec,body,ts,fav,tags,name,file,rules,site})),trash:TRASH.filter(kept).map(({sec,body,ts,fav,tags,name,file,rules,site,gone})=>({sec,body,ts,fav,tags,name,file,rules,site,gone}))},'data');
     if(t.commit)t.commit();
     t.oncomplete=()=>{failed=false;cloudSoon();if(peers)peers.postMessage(1)};t.onabort=saveFail;
   }catch(e){saveFail()}
@@ -595,6 +709,7 @@ const read=conn=>new Promise((ok,no)=>{
 });
 function fill(data,sec){
   LIBS.splice(0,LIBS.length,...data.libs);ITEMS.splice(0,ITEMS.length,...data.items);
+  TRASH.splice(0,TRASH.length,...(data.trash||[]).filter(kept));
   if(LIBS.length<2)LIBS.push('字体');
   const name=sec===undefined?LIBS[data.cur||1]:sec;
   sink();cur=Math.max(LIBS.indexOf(name),1);adopt();render();
@@ -602,7 +717,7 @@ function fill(data,sec){
 /* 苹果浏览器里，存过一次以后，之前读出来的文件可能就打不开了。所以读出来先整个放进内存 */
 async function solid(data){
   /* 一个一个读，同时读会占很多内存 */
-  for(const x of data.items)if(x.file)try{x.file=new Blob([await x.file.arrayBuffer()],{type:x.file.type})}catch(e){}
+  for(const x of [...data.items,...(data.trash||[])])if(x.file)try{x.file=new Blob([await x.file.arrayBuffer()],{type:x.file.type})}catch(e){}
   return data;
 }
 if(peers)peers.onmessage=async()=>{
@@ -635,6 +750,8 @@ async function load(){
 
 /* 已添加的内容 */
 const ITEMS=[];
+/* 最近删除：留 30 天，只存在本机，不进备份 */
+const TRASH=[],KEEP=30*864e5,kept=x=>Date.now()-x.gone<KEEP;
 const LIMIT=150;
 /* 折叠时最后一行只剩几个字，就退到上一段末尾 */
 function fold(chars){
@@ -1459,7 +1576,7 @@ async function nextRepo(c){
 async function makeRoom(c,need,total){
   const r=await gh(c,'/repos/'+c.repo);
   const used=Math.max(c.used||0,r.ok?((await r.json()).size||0)*1024:0);
-  c.used=used;c.warn='';
+  c.used=used;c.warn='';c.limit=Math.max(REPO_MAX,total*2);
   if(used+need<=Math.max(REPO_MAX,total*2))return false;
   let next;
   try{next=await nextRepo(c)}
@@ -2640,7 +2757,7 @@ function compose(item){
   };
   if(item){
     const del=document.createElement('button');del.type='button';del.className='plus del';del.setAttribute('aria-label','删除这条内容');del.innerHTML=svg('M7.5 12h9');
-    confirmDel(del,()=>{const i=ITEMS.findIndex(x=>x.ts===item.ts);if(i>=0)ITEMS.splice(i,1);persist();close();render()});
+    confirmDel(del,()=>{const i=ITEMS.findIndex(x=>x.ts===item.ts);if(i>=0)TRASH.unshift({...ITEMS.splice(i,1)[0],gone:Date.now()});persist();close();render()});
     const up=q('.to.body .plus');
     q('.to.body').append(del);q('.to.t1').append(up);up.style.marginTop='0';up.hidden=!!link||!!item.site;
     if(item.site)box.name.after(del);
