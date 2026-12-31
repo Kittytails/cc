@@ -273,22 +273,25 @@ body::before,.bar{background:#1c1c1c}
 .nav button.bad span{white-space:nowrap}
 .nav button.bad span::after{content:'';display:inline-block;width:1.2em;height:.808em;vertical-align:-.049em;margin:0 calc(-1.151em - 5px) 0 calc(5px - .049em);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0.25 0.75 24.5 16.5' preserveAspectRatio='none' fill='%239cb2cd' stroke='%239cb2cd' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M6.5 15.5C3.9 15.5 2 13.7 2 11.4c0-2.1 1.6-3.8 3.7-4C6.5 4.5 9 2.5 12 2.5c3.4 0 6.100 2.5 6.400 5.800 2.100.2 3.600 1.700 3.600 3.600 0 2.100-1.700 3.600-4 3.600z'/%3E%3Cpath d='M12 6.4v3.8M12 12.7v.1' stroke='%23fff' stroke-width='1.9'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 @media (prefers-color-scheme:dark){.nav button.bad span::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0.25 0.75 24.5 16.5' preserveAspectRatio='none' fill='none' stroke='%239cb2cd' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M6.5 15.5C3.9 15.5 2 13.7 2 11.4c0-2.1 1.6-3.8 3.7-4C6.5 4.5 9 2.5 12 2.5c3.4 0 6.100 2.5 6.400 5.800 2.100.2 3.600 1.700 3.600 3.600 0 2.100-1.700 3.600-4 3.600z'/%3E%3Cpath d='M12 6.4v3.8M12 12.7v.1' stroke='%239cb2cd' stroke-width='1.9'/%3E%3C/svg%3E")}}
+/* 已在别处打开：整页盖住 */
+#away{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--page);font-size:17px}
+#away span{font-size:15px;color:#9cb2cd}
 /* 随机抽番外 */
 /* 整页：最近删除、仓库容量 */
-#full{--line:rgba(60,60,67,.29);--track:#ececee;position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--page);padding-top:env(safe-area-inset-top)}
-#full[hidden]{display:none}
-#full header{display:flex;align-items:center;height:56px;flex:none}
-#full header button{height:56px;padding-left:16px;text-align:left;font-size:17px;color:#9cb2cd}
-#full header #wipe{margin-left:auto;padding:0 16px}
+#full{--line:rgba(60,60,67,.29);--track:#ececee;--bar:#f7f7f7;position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--page)}
+#full header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;flex:none;padding-top:env(safe-area-inset-top);background:var(--bar);border-bottom:.5px solid var(--line)}
+#full header h3{grid-area:1/2;margin:0;font-size:17px;font-weight:600}
+#full header button{grid-area:1/1;justify-self:start;height:66px;padding:0 20px;font-size:17px;color:#9cb2cd}
+#full header #wipe{grid-area:1/3;justify-self:end}
 
 #full .rows{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
 #full .r{position:relative}
-#full .r::after{content:"";position:absolute;left:16px;right:0;bottom:0;border-bottom:.5px solid var(--line)}
+#full .r::after{content:"";position:absolute;left:20px;right:0;bottom:0;border-bottom:.5px solid var(--line)}
 #full .r:last-of-type::after{left:0}
 #full .f{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #full small{font-size:13px;line-height:18px;color:#8a8a8e}
 /* 最近删除：照原条目样式 */
-#full .del{padding:18px 16px 6px}
+#full .del{padding:18px 20px 6px}
 #full .del p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;font-size:15px;line-height:1.6;color:var(--ink)}
 #full .del p span{white-space:nowrap}
 #full .del p i{font-style:normal;color:#b4b4b9}
@@ -296,7 +299,7 @@ body::before,.bar{background:#1c1c1c}
 #full .del .f{margin-top:2px}
 #full .del .f button{flex:none;min-height:40px;padding-left:12px;font-size:13px;color:#9cb2cd}
 /* 仓库容量 */
-#full .repo{padding:26px 16px 23px}
+#full .repo{padding:26px 20px 23px}
 #full .repo .name{display:flex;gap:13px;font-size:14px;line-height:20px;color:#8a8a8e}
 #full .repo .name span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #full .repo .name b{flex:none;font-weight:400}
@@ -308,15 +311,15 @@ body::before,.bar{background:#1c1c1c}
 #full .meter i.on{background:#9cb2cd}
 #full .repo small{display:block}
 #full>.rows>p{margin:12px 20px;text-align:center;font-size:13px;color:#8a8a8e}
-@media (prefers-color-scheme:dark){#full{--line:rgba(84,84,88,.65);--track:#333336}}
+@media (prefers-color-scheme:dark){#full{--line:rgba(84,84,88,.65);--track:#333336;--bar:#252527}}
 #draw{--soft:#f7f7f7;--line:rgba(60,60,67,.29);position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--page);padding-top:env(safe-area-inset-top)}
 #draw .dwrap{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:600px;margin:0 auto}
-#draw .dhd{display:flex;align-items:center;min-height:60px;padding:0 8px}
-#draw .dhd button{min-width:72px;min-height:44px;font-size:17px;color:#9cb2cd}
+#draw .dhd{display:flex;align-items:center;min-height:60px;padding:0 20px}
+#draw .dhd button{text-align:left;min-height:44px;font-size:17px;color:#9cb2cd}
 #draw .dstage{position:relative;flex:1;min-height:0;overflow:hidden}
 #draw .dres,#draw .danim{position:absolute;inset:0}
 #draw .dres{display:flex;flex-direction:column;padding-bottom:calc(env(safe-area-inset-bottom) + 53px);animation:dfade .25s}
-#draw .dtext{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:8px 27px 30px;font-size:15px;line-height:2.1}
+#draw .dtext{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:8px 20px 30px;font-size:15px;line-height:2.1}
 #draw .dbody{white-space:pre-wrap}
 #draw .dend{display:flex;align-items:center;gap:6px;margin-top:28px;text-align:center;font:13px/1.6 system-ui,-apple-system,sans-serif;color:#8a8a8e}
 #draw .dend svg{flex:none;width:13px;height:13px;fill:none;stroke:#9cb2cd;stroke-width:2;stroke-linejoin:round;position:relative;top:-1px}
@@ -370,13 +373,14 @@ body::before,.bar{background:#1c1c1c}
     <input type="file" id="infile" hidden>
   </div>
 </div>
-<div id="full" hidden><header><button type="button">返回</button><button type="button" id="wipe" hidden></button></header><div class="rows"></div></div>
+<div id="full" hidden><header><button type="button">返回</button><h3></h3><button type="button" id="wipe" hidden></button></header><div class="rows"></div></div>
 <nav class="nav">
   <button type="button" class="on">Library</button>
   <button type="button">Saved</button>
   <button type="button"><span>More</span></button>
 </nav>
 <div id="edge" hidden></div>
+<button type="button" id="away" hidden>已在别处打开<span>点一下切换到这里</span></button>
 <div id="draw" role="dialog" aria-label="番外" hidden></div>
 <div class="mask" id="mask" hidden><div class="stage"><div class="sheet" id="sheet" role="dialog"></div></div></div>
 <script>
@@ -386,8 +390,10 @@ const $=id=>document.getElementById(id);
 /* 量出图标加文字的一半宽度，让它居中，点搜索框时能平滑滑到左边 */
 {const t=document.querySelector('.sph span');if(t.offsetWidth)t.parentNode.style.setProperty('--ph',(21+t.offsetWidth)/2+'px')}
 const clearSearch=()=>{if(!$('q').value)return;$('q').value='';render();scrollTo(0,0)};
+/* 网站和条目在列表里叫什么 */
+const siteName=x=>x.name||host(x.body)||host(x.site.api||'')||'未命名';
 /* 搜全部分区：名字、文件名、正文、网站备注、标签。拼音还没选字时不搜 */
-const hit=(x,k)=>[x.site?x.name||host(x.body)||host(x.site.api||'')||'未命名':isFont(x)?fontName(x):x.file?x.name:x.body,x.site&&x.site.note,...(x.tags||[])].some(v=>v&&v.toLowerCase().includes(k));
+const hit=(x,k)=>[x.site?siteName(x):isFont(x)?fontName(x):x.file?x.name:x.body,x.site&&x.site.note,...(x.tags||[])].some(v=>v&&v.toLowerCase().includes(k));
 const seek=e=>{if(e.isComposing)return;if(tabs[2].classList.contains('on'))mark(tabs[0]);render();scrollTo(0,0)};
 $('q').addEventListener('input',seek);
 $('q').addEventListener('compositionend',seek);
@@ -564,7 +570,8 @@ tabs.forEach(b=>b.onclick=()=>{mark(b);if(b!==tabs[2]){render();scrollTo(0,0)}})
 let fullTurn=0;
 const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;if(tag==='button')n.type='button';return n};
 const rows=()=>$('full').querySelector('.rows');
-function openFull(){
+function openFull(title){
+  $('full').querySelector('h3').textContent=title;
   rows().replaceChildren();rows().scrollTop=0;$('full').hidden=false;$('wipe').hidden=true;
   return ++fullTurn;
 }
@@ -575,7 +582,7 @@ function paintBin(){
   rows().replaceChildren(...list.map(x=>{
     const row=node('div','r del'),p=node('p'),foot=node('div','f'),back=node('button','','恢复');
     /* 文字条目显示正文，超过 150 字照主页折叠；文件、网站、字体显示名字 */
-    const text=x.name||x.body||'',chars=Array.from(text),long=!x.name&&chars.length>LIMIT;
+    const named=x.site?siteName(x):isFont(x)?fontName(x):x.file?x.name:'',text=named||x.body,chars=Array.from(text),long=!named&&chars.length>LIMIT;
     let open=false;
     const paint=()=>{
       p.textContent=long&&!open?fold(chars):text;
@@ -608,10 +615,10 @@ $('wipe').onclick=()=>{
   TRASH.length=0;persist();paintBin();
 };
 $('full').addEventListener('pointerdown',e=>{if(e.target!==$('wipe'))$('wipe').textContent='清空'});
-$('bin').onclick=()=>{openFull();paintBin()};
+$('bin').onclick=()=>{openFull('Recently Deleted');paintBin()};
 const gb=n=>n<1073741824/10?Math.round(n/1048576)+' MB':+(n/1073741824).toFixed(1)+' GB';
 $('space').onclick=async()=>{
-  const turn=openFull(),say=t=>{if(turn===fullTurn)rows().replaceChildren(node('p','',t))};
+  const turn=openFull('Storage'),say=t=>{if(turn===fullTurn)rows().replaceChildren(node('p','',t))};
   say('正在读取…');
   try{
     const c=cloud||(db&&await cloudRead());
@@ -642,7 +649,7 @@ $('space').onclick=async()=>{
 };
 
 /* 版本与更新：对比仓库网页和当前页面的更新时间，有新的就刷新 */
-const VERSION='1.0.69';
+const VERSION='1.0.80';
 $('ver').textContent=VERSION;
 $('upd').onclick=async()=>{
   const b=$('upd'),say=t=>b.textContent=t;
@@ -679,7 +686,8 @@ function close(){clearTimeout(draftTimer);flush=()=>{};dropSub();discard=true;cl
 function pick(i){only='';cur=i;persist();close();mark(tabs[0]);render();scrollTo(0,0)}
 
 /* 保存：存在本机浏览器的 IndexedDB 里，整份一起读写 */
-let db,failed=false,version=0;
+/* away：同时开着别的页面时只有一个能保存，这个页面已经让出去了 */
+let db,failed=false,version=0,away=false;
 const peers=window.BroadcastChannel?new BroadcastChannel('collection'):null;
 const openDB=()=>new Promise((ok,no)=>{
   const r=indexedDB.open('collection',1);
@@ -690,15 +698,15 @@ function saveFail(){
   if(failed)return;
   failed=true;alert('没有存上，关掉页面会丢失刚才的改动。请先把重要内容复制出来。');
 }
-function persist(){
+function persist(renamed){
   version++;
   unready();
-  if(!db)return;
+  if(!db||away)return;
   try{
     const t=db.transaction('kv','readwrite');
-    t.objectStore('kv').put({v:2,cur,libs:[...LIBS],items:ITEMS.map(({sec,body,ts,fav,tags,name,file,rules,site})=>({sec,body,ts,fav,tags,name,file,rules,site})),trash:TRASH.filter(kept).map(({sec,body,ts,fav,tags,name,file,rules,site,gone})=>({sec,body,ts,fav,tags,name,file,rules,site,gone}))},'data');
+    t.objectStore('kv').put({v:2,cur,libs:[...LIBS],items:ITEMS.map(({sec,body,ts,fav,tags,name,file,rules,site,font})=>({sec,body,ts,fav,tags,name,file,rules,site,font})),trash:TRASH.filter(kept).map(({sec,body,ts,fav,tags,name,file,rules,site,font,gone})=>({sec,body,ts,fav,tags,name,file,rules,site,font,gone}))},'data');
     if(t.commit)t.commit();
-    t.oncomplete=()=>{failed=false;cloudSoon();if(peers)peers.postMessage(1)};t.onabort=saveFail;
+    t.oncomplete=()=>{failed=false;cloudSoon();if(peers)peers.postMessage(renamed||1)};t.onabort=saveFail;
   }catch(e){saveFail()}
 }
 /* 旧版存的分区：去掉主页、网页改名网站、加上字体、重新排序 */
@@ -728,19 +736,41 @@ async function solid(data){
   for(const x of [...data.items,...(data.trash||[])])if(x.file)try{x.file=new Blob([await x.file.arrayBuffer()],{type:x.file.type})}catch(e){}
   return data;
 }
-if(peers)peers.onmessage=async()=>{
+/* 别的页面改了分区名：开着的添加、编辑页里跟着改；kind 记住原来的名字，正在填的内容行不换掉 */
+function follow([from,to]){
+  for(const o of document.querySelectorAll('#sheet select[aria-label="存到哪个分区"] option'))if(o.value===from){
+    o.dataset.kind=o.dataset.kind||from;o.value=o.text=to;
+    if(o.selected)$('sheet').querySelector('.chip em').textContent=to;
+  }
+}
+/* 后打开或刚点过来的页面接手，其余页面盖住、不再保存和上传 */
+const claim=()=>{if(peers)peers.postMessage('claim')};
+if(peers)peers.onmessage=async e=>{
+  if(e.data==='claim'){away=true;clearTimeout(cloudTimer);$('away').hidden=false;return}
   if(!db)return;
+  if(Array.isArray(e.data))follow(e.data);
   /* 读文件要时间：这期间又有新改动的话，这次读到的就过时了，不能用 */
   const mine=++version,data=await solid(await read(db));
   if(mine!==version)return;
   if(!$('mask').hidden&&!$('mask').classList.contains('compose'))close();
   unready();fill(data,LIBS[cur]);
 };
+$('away').onclick=async()=>{
+  claim();
+  /* 两个页面都还没存过东西时读出来是空的，照样要能切过来 */
+  const mine=++version,data=db&&await read(db);
+  if(data)await solid(data);
+  if(mine!==version)return;
+  if(!$('mask').hidden&&!$('mask').classList.contains('compose'))close();
+  if(data)fill(data,LIBS[cur]);
+  away=false;$('away').hidden=true;
+};
 /* 读完之前不让新增和改分区，免得空内容盖掉已存的 */
 async function load(){
   const lock=v=>{$('add').disabled=$('flt').disabled=v};
   lock(true);
   try{
+    claim();
     const conn=await openDB();
     const data=await read(conn);
     const old=data&&data.v!==2;
@@ -767,9 +797,9 @@ function fold(chars){
   const head=i>0&&Array.from(cut.slice(i+1)).length<10?cut.slice(0,i):cut;
   return head.replace(/[\s。，、；：.,;:]+$/,'');
 }
-/* 字体：字体文件，或字体分区里单独一个网址 */
+/* 字体：字体文件，或字体分区里单独一个网址。分区改名时给里面的链接记上 font，改名后还认得 */
 const FONT=/\.(ttf|otf|woff2?)$/i,LINK=/^https?:\/\/\S+$/i;
-const isFont=x=>!x.site&&(x.file?FONT.test(x.name):x.sec==='字体'&&LINK.test(x.body));
+const isFont=x=>!x.site&&(x.file?FONT.test(x.name):(x.font||x.sec==='字体')&&LINK.test(x.body));
 /* 网站：补上 https:// 再打开；列表里只显示域名 */
 const href=v=>/^https?:\/\//i.test(v)?v:'https://'+v;
 const host=v=>{try{return new URL(href(v)).hostname.replace(/^www\./,'')}catch(e){return v}};
@@ -797,7 +827,7 @@ const COPIES=[['url','官网'],['backup','备用官网'],['api','API'],['api2','
 function siteRows(x){
   const open=document.createElement('button'),name=document.createElement('span'),text=document.createElement('div');
   open.type='button';open.className='sname';open.onclick=()=>compose(x);
-  name.textContent=x.name||host(x.body)||host(x.site.api||'')||'未命名';text.className='stext';text.append(name);open.append(text);
+  name.textContent=siteName(x);text.className='stext';text.append(name);open.append(text);
   if(x.site.note)text.append(Object.assign(document.createElement('small'),{textContent:x.site.note}));
   const foot=document.createElement('div');foot.className='snote';
   const list=COPIES.filter(([k])=>x.site[k]);
@@ -875,6 +905,23 @@ function render(){
 }
 /* docx 是压缩包：拆开，正文在 word/document.xml */
 const DOC='word/document.xml',WNS='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+const lineText=l=>l.nodes.map(n=>n.localName==='t'?n.textContent.replace(/[\r\n]/g,' '):'\t').join('');
+function readLines(xml){
+  /* 一行 = 一个段落，段内的换行也算一行 */
+  const lines=[],inPara=n=>{while((n=n.parentNode)&&n.nodeType===1)if(n.localName==='p'&&n.namespaceURI===WNS)return n;return null};
+  for(const para of xml.getElementsByTagNameNS(WNS,'p')){
+    if(inPara(para))continue;
+    let line={p:para,br:null,nodes:[]};
+    for(const n of para.getElementsByTagNameNS(WNS,'*')){
+      if(n.parentNode.localName!=='r'||inPara(n)!==para)continue;
+      if(n.localName==='t'||n.localName==='tab')line.nodes.push(n);
+      else if(n.localName==='br'&&!n.getAttributeNS(WNS,'type')){lines.push(line);line={p:para,br:n,nodes:[]}}
+    }
+    lines.push(line);
+  }
+  lines.forEach(l=>l.text=lineText(l));
+  return lines;
+}
 async function openDocx(blob){
   const buf=await blob.arrayBuffer(),v=new DataView(buf),files=[];
   let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;
@@ -888,26 +935,15 @@ async function openDocx(blob){
   let data=new Blob([doc.data]);
   if(doc.method)data=await new Response(data.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();
   const xml=new DOMParser().parseFromString(await data.text(),'application/xml');
-  /* 一行 = 一个段落，段内的换行也算一行 */
-  const lines=[],inPara=n=>{while((n=n.parentNode)&&n.nodeType===1)if(n.localName==='p'&&n.namespaceURI===WNS)return n;return null};
-  for(const para of xml.getElementsByTagNameNS(WNS,'p')){
-    if(inPara(para))continue;
-    let line={p:para,br:null,nodes:[]};
-    for(const n of para.getElementsByTagNameNS(WNS,'*')){
-      if(n.parentNode.localName!=='r'||inPara(n)!==para)continue;
-      if(n.localName==='t'||n.localName==='tab')line.nodes.push(n);
-      else if(n.localName==='br'&&!n.getAttributeNS(WNS,'type')){lines.push(line);line={p:para,br:n,nodes:[]}}
-    }
-    lines.push(line);
-  }
+  const lines=readLines(xml);
   /* 一个段落都没有的空文档：补一个空段，不然打进去的字没处放 */
-  if(!lines.length){const p=xml.createElementNS(WNS,'w:p');xml.getElementsByTagNameNS(WNS,'body')[0].prepend(p);lines.push({p,br:null,nodes:[]})}
-  lines.forEach(l=>l.text=l.nodes.map(n=>n.localName==='t'?n.textContent.replace(/[\r\n]/g,' '):'\t').join(''));
+  if(!lines.length){const p=xml.createElementNS(WNS,'w:p');xml.getElementsByTagNameNS(WNS,'body')[0].prepend(p);lines.push({p,br:null,nodes:[],text:''})}
   return {files,doc,xml,lines};
 }
 /* 只改动过的地方：没动的段落原样不碰，改过的段落只换掉不同的那几个字 */
 function editDocx({xml,lines},text){
-  const next=text.split('\n'),el=n=>xml.createElementNS(WNS,'w:'+n);
+  /* 别处复制来的软换行（垂直制表、换页）当换行，其余写不进 Word 的字符去掉 */
+  const next=text.replace(/[\u000B\u000C]/g,'\n').replace(KEEP_CTRL,'').split('\n'),el=n=>xml.createElementNS(WNS,'w:'+n);
   const touched=new Set();
   const setText=(t,s)=>{t.textContent=s;t.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');touched.add(t)};
   const newRun=(line,s)=>{
@@ -919,6 +955,9 @@ function editDocx({xml,lines},text){
     const o=line.text;let a=0,b=0;
     while(a<o.length&&a<s.length&&o[a]===s[a])a++;
     while(b<o.length-a&&b<s.length-a&&o[o.length-1-b]===s[s.length-1-b])b++;
+    /* 表情这类字占两个位置，不能从中间切开，不然两半落在两段格式里，存出来的文件打不开 */
+    if(/[\uD800-\uDBFF]/.test(o.charAt(a-1)))a--;
+    if(/[\uDC00-\uDFFF]/.test(o.charAt(o.length-b)))b--;
     const end=o.length-b;let ins=s.slice(a,s.length-b),at=0;
     /* 插入点旁边没有文字节点（空行、制表符中间）时，就地补一个，免得新字跑到段尾 */
     let to0=0,prev=null,found=false;
@@ -1114,7 +1153,6 @@ function draw(){
   q('.dhd button').onclick=endDraw;
   /* 夜间：文件夹前面的壳压成浅黑 */
   if(matchMedia('(prefers-color-scheme:dark)').matches){q('.shell').setAttribute('filter','url(#dim)');q('.ghost').setAttribute('opacity','.12')}
-  box.classList.remove('res');
   box.hidden=false;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return reveal();
   drawT=[setTimeout(()=>q('.scene').classList.add('go'),250),setTimeout(reveal,1350)];
@@ -1127,7 +1165,6 @@ function reveal(){
   res.innerHTML='<div class="dtext"><div class="dbody"></div><div class="dend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span></span></div></div>';
   res.querySelector('.dbody').textContent=item.body;
   res.querySelector('.dend span').textContent=(item.tags||[]).join('\u2003')||'未添加标签';
-  $('draw').classList.add('res');
   q('.danim').replaceWith(res);
   const act=(text,run)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=()=>run(b);return b};
   q('.ddock').replaceChildren(
@@ -1202,8 +1239,8 @@ async function writeParts(pass){
   async function* plain(){
     const json=v=>{const b=enc.encode(JSON.stringify(v));return [u32(b.length),b]};
     yield* json({app:'collection-backup',libs,count:list.length});
-    for(const {sec,body,ts,fav,tags,name,file,rules,site} of list){
-      yield* json({sec,body,ts,fav,tags,name,rules,site,file:file&&{type:file.type,size:file.size}});
+    for(const {sec,body,ts,fav,tags,name,file,rules,site,font} of list){
+      yield* json({sec,body,ts,fav,tags,name,rules,site,font,file:file&&{type:file.type,size:file.size}});
       if(file)for(let o=0;o<file.size;o+=PART)yield await bytesOf(file.slice(o,o+PART));
     }
   }
@@ -1307,9 +1344,9 @@ async function readParts(file,pass){
 }
 const str=v=>typeof v==='string';
 function check(head){if(head.app!=='collection-backup'||!head.libs.length||!head.libs.every(str))throw 0}
-function entry({sec,body,ts,fav,tags,name,rules,site},file){
+function entry({sec,body,ts,fav,tags,name,rules,site,font},file){
   if(!str(sec)||!str(body)||(file&&!str(name)))throw 0;
-  const x={sec,body,ts,fav,tags,name,rules,site};
+  const x={sec,body,ts,fav,tags,name,rules,site,font};
   if(file)x.file=file;
   return x;
 }
@@ -1360,8 +1397,7 @@ function fromText({type,data}){
 }
 /* 加进现有内容：和手机里一模一样的跳过；返回要新增的那些。文件用指纹比，不把原文留在内存里 */
 async function fresh(items){
-  const mark=async f=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('');
-  const sign=async x=>JSON.stringify([x.ts,x.sec,x.body,x.name||'',x.site||0,x.file?await mark(x.file):0]);
+  const sign=async x=>JSON.stringify([x.ts,x.sec,x.body,x.name||'',x.site||0,x.file?await print(x.file):0]);
   const have=new Set();
   for(const x of ITEMS)have.add(await sign(x));
   const add=[];
@@ -1729,14 +1765,14 @@ async function partNames(pass,file,old){
    块的名字由内容和密码算出，传过的不再传，断了下次接着传 */
 async function cloudIndex(pass){
   const libs=LIBS.slice(1),list=[...ITEMS],items=[],files=new Map();
-  for(const {sec,body,ts,fav,tags,name,file,rules,site} of list){
+  for(const {sec,body,ts,fav,tags,name,file,rules,site,font} of list){
     let ref;
     if(file){
       const parts=await partNames(pass,file);
       ref={type:file.type,size:file.size,parts};
       files.set(parts.join(),{file,parts,raw:await packed(file)});
     }
-    items.push({sec,body,ts,fav,tags,name,rules,site,file:ref});
+    items.push({sec,body,ts,fav,tags,name,rules,site,font,file:ref});
   }
   return {text:new TextEncoder().encode(JSON.stringify({app:'collection-cloud',libs,items})),files:[...files.values()]};
 }
@@ -1876,7 +1912,7 @@ document.addEventListener('visibilitychange',stayOn);
 function cloudSoon(wait=CLOUD_WAIT){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudUp(),wait)}
 /* manual：点了「立即备份」；cover：确认用手机上的盖掉云端；check：打开云备份页，重新看一眼云端 */
 async function cloudUp(manual,cover,check){
-  if(!db)return;
+  if(!db||away)return;
   /* 正在下载云端内容时先不上传 */
   if(restoring){
     if(manual&&!cover)setTimeout(()=>cloudUp(true),1000);else cloudSoon();
@@ -2123,7 +2159,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&db)cloudR
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&db)cloudUp();else if(db)cloudRead().then(cloudPaint)});
 /* 导出成别的格式。下面到 convert 之前照搬「世界书转换器」 */
 /* ============ 核心：纯函数，不依赖浏览器 ============ */
-const KEEP_CTRL=/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g;
+/* Word 文件里不能出现的字符（控制符、落单的半个表情等），混进去整个文件就打不开 */
+const KEEP_CTRL=/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]|\p{Cs}/gu;
 function escXml(s){return String(s==null?'':s).replace(KEEP_CTRL,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 const XML_ENT={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"};
 function unXml(s){
@@ -2385,7 +2422,7 @@ async function convert(x,to){
     book=obj&&normalizeFromJson(obj);
     if(!book||!book.entries.length)throw {tip:'这个 JSON 里没认出世界书条目，只能按原格式导出'};
     /* 本来就是要的格式，直接给原文件 */
-    if(to==='litot'&&isLitot(obj)||to==='nuoji'&&!Array.isArray(obj)&&obj.entries)return x;
+    if(to==='litot'&&isLitot(obj)||to==='nuoji'&&!Array.isArray(obj)&&obj.entries&&!Array.isArray(obj.entries))return x;
     book.name=book.name||base;
     if(to==='txt')return plain(buildMd(book.entries,book.name));
     if(to==='docx')return done('docx',await newDocx(book.entries,book.name));
@@ -2393,7 +2430,6 @@ async function convert(x,to){
     let title='';
     if(ext==='docx'){
       const d=await openDocx(x.file);
-      if(to==='txt')return plain(d.lines.map(l=>l.text).join('\n'));
       const f=d.files.find(f=>new TextDecoder().decode(f.name)==='word/styles.xml');
       let styles='';
       if(f){let b=new Blob([f.data]);if(f.method)b=await new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();styles=await b.text()}
@@ -2405,6 +2441,7 @@ async function convert(x,to){
         while((n=n.parentNode)&&n.nodeType===1)if(n.localName==='p'&&n.namespaceURI===WNS)host=n;
         if(host){host.after(...frame.children);frame.remove()}
       }
+      if(to==='txt')return plain(readLines(xml).map(l=>l.text).join('\n'));
       const r=parseDocx(new XMLSerializer().serializeToString(xml),styles);
       text=r.text;title=r.title;
     }else text=decode(await x.file.arrayBuffer());
@@ -2434,8 +2471,7 @@ function patch(row,set){
 /* 条目设置页：盖在编辑页上面。列表 → 点进某一条；「选择」里可以批量改 */
 const dropSub=()=>document.querySelectorAll('.sub').forEach(n=>n.remove());
 function openRules(rows,titles,finish,litot){
-  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;if(tag==='button')n.type='button';return n};
-  const page=el('div','sheet sub');
+  const el=node,page=el('div','sheet sub');
   page.innerHTML='<div class="top"><div class="shd"><h2></h2><button type="button" class="cancel"></button><button type="button" class="save">完成</button></div></div><div class="in"></div>';
   const q=s=>page.querySelector(s),h=q('h2'),back=q('.cancel'),box=q('.in');
   const draft=rows.map(r=>r.read()),sel=new Set();
@@ -2555,11 +2591,11 @@ function openSections(){
     const v=inp.value.trim();
     if(adding){adding=false;inp.placeholder='';if(v){if(!LIBS.includes(v)){LIBS.push(v);sink();persist()}pick(LIBS.indexOf(v))}else name();return}
     if(v&&v!==LIBS[cur]&&LIBS.includes(v))alert('已经有叫「'+v+'」的分区了');
-    else if(v){ITEMS.forEach(x=>{if(x.sec===LIBS[cur])x.sec=v});LIBS[cur]=v;sink();if(LIBS[cur]!==v){pick(LIBS.indexOf(v));return}persist();render();sel.options[cur-1].text=v;em.textContent=v}
+    else if(v&&v!==LIBS[cur]){[...ITEMS,...TRASH].forEach(x=>{if(x.sec!==LIBS[cur])return;if(!x.file&&isFont(x))x.font=true;x.sec=v});const renamed=[LIBS[cur],v];LIBS[cur]=v;sink();if(LIBS[cur]!==v){pick(LIBS.indexOf(v));persist(renamed);return}persist(renamed);render();sel.options[cur-1].text=v;em.textContent=v}
     show(LIBS[cur]);
   };
   q('.add').onclick=()=>{clearTimeout(closing);adding=true;inp.placeholder='新分区名称';show('');inp.focus()};
-  confirmDel(del,()=>{LIBS.splice(cur,1);adopt();pick(1)});
+  confirmDel(del,()=>{[...ITEMS,...TRASH].forEach(x=>{if(x.sec===LIBS[cur])delete x.font});LIBS.splice(cur,1);adopt();pick(1)});
   /* 刚选了别的分区还没切过去就点删除：取消切换，删的和显示的是同一个 */
   del.onpointerdown=()=>{clearTimeout(closing);if(sel.selectedIndex!==cur-1)name()};
   /* 完成：确认输入并关闭；取消：丢掉没确认的输入 */
@@ -2568,6 +2604,8 @@ function openSections(){
   cancel.onclick=close;
   $('mask').hidden=false;
 }
+/* 存正文时去掉前面的空行和末尾空白，首行的全角缩进留着；单独一个网址则两头都去干净 */
+const tidy=v=>{const t=v.trim();return !t||LINK.test(t)?t:v.replace(/^(?:\s*\n)+/,'').replace(/^[ \t]+/,'').trimEnd()};
 function compose(item){
   remember();
   clearTimeout(closing);clearTimeout(draftTimer);flush=()=>{};
@@ -2599,7 +2637,8 @@ function compose(item){
     const n=q('.lname');n.value=n.defaultValue=fontName(item);n.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)n.blur()};
   }
   /* 网站（API 站）：一项一行。网站分区的添加页用它换掉 Content */
-  const siteOn=()=>item?!!item.site:sel.value==='网站';
+  const kind=()=>sel.options[sel.selectedIndex].dataset.kind||sel.value;
+  const siteOn=()=>item?!!item.site:kind()==='网站';
   const FIELDS=[['name','Name'],['url','官网'],['backup','备用官网'],['api','API'],['api2','备用 API'],['key','API 密钥'],['invite','邀请链接'],['note','备注']];
   const box={};
   if(!item||item.site)FIELDS.forEach(([k,t])=>{
@@ -2623,14 +2662,16 @@ function compose(item){
   const ts=item?item.ts:Date.now();
   const before=item&&item.site?{sec:item.sec,body:item.body,name:item.name,site:{...item.site},tags:[...(item.tags||[])]}:null;
   function filled(){return FIELDS.some(([k])=>box[k].value.trim())}
+  /* 选的分区在别的页面改名或删掉了：沿用这条现在的分区，免得跑到第一个分区 */
+  const into=()=>{const x=!LIBS.includes(sel.value)&&ITEMS.find(y=>y.ts===ts);return x?x.sec:sel.value};
   function data(){
     const site={};FIELDS.slice(1).forEach(([k])=>site[k]=box[k].value.trim());
-    return {sec:sel.value,body:site.url,name:box.name.value.trim(),site,tags:[...tags]};
+    return {sec:into(),body:site.url,name:box.name.value.trim(),site,tags:[...tags]};
   }
-  let dropped=false;
+  let dropped=false,edited=false;
   function keep(){
     clearTimeout(draftTimer);
-    if(dropped||!box.url)return;
+    if(dropped||!box.url||!edited)return;
     const i=ITEMS.findIndex(x=>x.ts===ts);
     if(!item&&(!siteOn()||!filled())){if(i<0)return;ITEMS.splice(i,1)}
     else if(i>=0)Object.assign(ITEMS[i],data());
@@ -2638,7 +2679,7 @@ function compose(item){
     else return;
     adopt();persist();render();
   }
-  function auto(){if(!box.url)return;clearTimeout(draftTimer);draftTimer=setTimeout(keep,300)}
+  function auto(){if(!box.url)return;edited=true;clearTimeout(draftTimer);draftTimer=setTimeout(keep,300)}
   function grow(f){
     if(f!==text){f.style.height='24px';f.style.height=Math.min(f.scrollHeight||24,216)+'px';return}
     /* Content 最长到离屏幕底 134px 的地方 */
@@ -2676,15 +2717,15 @@ function compose(item){
   const name=()=>em.textContent=sel.options[sel.selectedIndex].text;
   /* 世界书的添加页：上传的文件整个存下来 */
   let picked=[],opened=null,area=null;
-  const whole=()=>!item&&(sel.value==='世界书'||sel.value==='字体'),accept=file.accept;
+  const whole=()=>!item&&(kind()==='世界书'||kind()==='字体'),accept=file.accept;
   /* 字体分区的添加页：这一行填链接；选了文件就显示回 Content */
-  const label=()=>q('.to.body>span').textContent=!item&&sel.value==='字体'&&!picked.length?'Link:':'Content:';
+  const label=()=>q('.to.body>span').textContent=!item&&kind()==='字体'&&!picked.length?'Link:':'Content:';
   sel.onchange=()=>{
     if(picked.length){picked=[];q('.fname').remove();text.hidden=false;update()}
-    label();name();paintTags();file.accept=sel.value==='字体'&&!item?'':whole()?'.docx,.txt,.json':accept;file.multiple=whole();
+    label();name();paintTags();file.accept=kind()==='字体'&&!item?'':whole()?'.docx,.txt,.json':accept;file.multiple=whole();
     q('.to.body').hidden=siteOn();$('sheet').querySelectorAll('.sf').forEach(r=>r.hidden=!siteOn());update()};
   sel.onchange();
-  if(box.url){sel.addEventListener('change',keep);flush=keep}
+  if(box.url){sel.addEventListener('change',()=>{edited=true;keep()});flush=keep}
   function update(){
     if(siteOn()){save.disabled=!item&&!filled();return}
     save.disabled=!(item&&item.file)&&!picked.length&&!text.value.trim();
@@ -2697,12 +2738,12 @@ function compose(item){
     const list=[...file.files],f=list[0];if(!f)return;
     file.value='';
     if(whole()){
-      const into=sel.value,fonts=into==='字体';
+      const at=sel.selectedIndex,fonts=kind()==='字体';
       try{
         if(!list.every(n=>(fonts?FONT:/\.(docx|txt|json)$/i).test(n.name)))throw 0;
         const got=await Promise.all(list.map(async n=>({name:n.name,file:new Blob([await n.arrayBuffer()],{type:n.type})})));
         /* 读的时候页面关了或换了分区：这次选的不要了 */
-        if(gone()||sel.value!==into)return;
+        if(gone()||sel.selectedIndex!==at)return;
         picked=got;
       }catch(e){alert(fonts?'只能导入读得出来的字体文件（ttf、otf、woff、woff2）':'只能导入读得出来的 Word（.docx）、TXT 和 JSON 文件');return}
       let box=q('.fname');
@@ -2722,10 +2763,18 @@ function compose(item){
     update();
   };
   /* 字体分区一次贴几行链接：一行存成一个；夹着别的字就还是一整条 */
-  const links=v=>{const l=v.split('\n').map(n=>n.trim()).filter(Boolean);return sel.value==='字体'&&l.length>1&&l.every(n=>LINK.test(n))?l:[v]};
+  const links=v=>{const l=v.split('\n').map(n=>n.trim()).filter(Boolean);return kind()==='字体'&&l.length>1&&l.every(n=>LINK.test(n))?l:[v]};
+  /* 另一个页面删掉的条目放回来，最近删除里那份一起拿掉 */
+  const revive=()=>{
+    const x={...item},i=TRASH.findIndex(y=>y.ts===x.ts);
+    if(i>=0)TRASH.splice(i,1);
+    ITEMS.unshift(x);return x;
+  };
   save.onclick=async()=>{
     commit();
-    const body=item&&item.file?item.body:text.value.trim();
+    const body=item&&item.file?item.body:tidy(text.value);
+    /* 网站也一样：另一个页面删掉了，点「完成」就放回来再改 */
+    if(item&&item.site&&!ITEMS.some(x=>x.ts===ts))revive();
     if(box.url)keep();
     if(siteOn()){close();render();return}
     let made;
@@ -2736,7 +2785,7 @@ function compose(item){
     }
     /* 等写文件的工夫，另一个页面可能换过数据，所以到这里才找；被删掉了就放回来再改 */
     let old=item&&ITEMS.find(x=>x.ts===item.ts);
-    if(item&&!old)ITEMS.unshift(old={...item});
+    if(item&&!old)old=revive();
     if(made)old.file=made;
     if(old&&old.file){
       /* 文件名：编辑时不显示后缀，保存时补回去；留空就用原来的 */
@@ -2744,7 +2793,8 @@ function compose(item){
       let v=q('.fname').value.trim();
       if(v){if(!v.toLowerCase().endsWith(ext.toLowerCase()))v+=ext;old.name=v}
     }
-    if(old)Object.assign(old,{sec:sel.value,body,tags});
+    if(old&&old.sec!==into())delete old.font;
+    if(old)Object.assign(old,{sec:into(),body,tags});
     if(old&&link){const n=q('.lname'),v=n.value.trim();if(!v)delete old.name;else if(v!==n.defaultValue)old.name=v}
     else if(picked.length){
       const now=Date.now(),add=picked.map((n,i)=>({sec:sel.value,body:'',...n,tags:[...tags],ts:now+i}));
@@ -2759,7 +2809,7 @@ function compose(item){
     if(box.url){
       clearTimeout(draftTimer);dropped=true;
       const i=ITEMS.findIndex(x=>x.ts===ts);
-      if(i>=0){if(!item)ITEMS.splice(i,1);else Object.assign(ITEMS[i],before);adopt();persist();render()}
+      if(i>=0&&edited){if(!item)ITEMS.splice(i,1);else Object.assign(ITEMS[i],before,LIBS.includes(before.sec)?{}:{sec:ITEMS[i].sec});adopt();persist();render()}
     }
     close();
   };
@@ -2888,7 +2938,8 @@ new MutationObserver(()=>{
 }).observe($('mask'),{attributeFilter:['hidden']});
 /* 认 theme-color 的旧系统和浏览器，一起换色 */
 const bars=[...document.querySelectorAll('meta[name=theme-color]')];
-new MutationObserver(()=>bars.forEach((m,i)=>m.content=($('mask').hidden?['#ffffff','#1c1c1c']:['#999999','#111111'])[i])).observe($('mask'),{attributeFilter:['hidden']});
+const paintBars=()=>bars.forEach((m,i)=>m.content=(!$('mask').hidden?['#999999','#111111']:!$('full').hidden?['#f7f7f7','#252527']:['#ffffff','#1c1c1c'])[i]);
+for(const id of ['mask','full'])new MutationObserver(paintBars).observe($(id),{attributeFilter:['hidden']});
 $('mask').onpointerdown=e=>{if(e.target===$('mask'))e.preventDefault()};
 $('mask').onclick=e=>{if(e.target===$('mask')&&!$('mask').classList.contains('compose'))close()};
 </script>
